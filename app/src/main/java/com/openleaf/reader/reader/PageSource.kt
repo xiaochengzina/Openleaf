@@ -32,6 +32,7 @@ interface PageSource : AutoCloseable {
 class FolderPageSource(
     private val context: Context,
     val uris: List<String>,
+    private val config32: Boolean = true,
 ) : PageSource {
 
     override val pageCount: Int get() = uris.size
@@ -48,7 +49,7 @@ class FolderPageSource(
         val uri = Uri.parse(uris[page])
         return try {
             context.contentResolver.openInputStream(uri)?.use { input ->
-                readBitmap(input, reqWidth, sub)
+                readBitmap(input, reqWidth, sub, config32)
             }
         } catch (_: Exception) {
             null
@@ -136,6 +137,7 @@ class ArchivePageSource private constructor(
     private val zip: ZipFile,
     private val owned: ParcelFileDescriptor?,
     private val entries: List<ZipEntry>,
+    private val config32: Boolean = true,
 ) : PageSource {
 
     override val pageCount: Int get() = entries.size
@@ -147,7 +149,7 @@ class ArchivePageSource private constructor(
     }
 
     override suspend fun decode(page: Int, reqWidth: Int, sub: Rect?): Bitmap? =
-        entryStream(page)?.use { readBitmap(it, reqWidth, sub) }
+        entryStream(page)?.use { readBitmap(it, reqWidth, sub, config32) }
 
     private fun entryStream(page: Int): InputStream? =
         entries.getOrNull(page)?.let { runCatching { zip.getInputStream(it) }.getOrNull() }
@@ -158,7 +160,12 @@ class ArchivePageSource private constructor(
     }
 
     companion object {
-        operator fun invoke(context: Context, archiveUri: String, maxCacheGb: Int = 2): ArchivePageSource? {
+        operator fun invoke(
+            context: Context,
+            archiveUri: String,
+            maxCacheGb: Int = 2,
+            config32: Boolean = true,
+        ): ArchivePageSource? {
             val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
             ArchiveCache.enforceLimit(context, maxCacheGb)
             val zip = runCatching { ZipFile(file) }.getOrNull() ?: return null
@@ -166,7 +173,7 @@ class ArchivePageSource private constructor(
                 .filter { !it.isDirectory && it.name.substringAfterLast('.', "").lowercase() in IMAGE_EXTS }
                 .sortedWith(compareBy { naturalKey(it.name) })
                 .toList()
-            return ArchivePageSource(zip, null, entries)
+            return ArchivePageSource(zip, null, entries, config32)
         }
 
         /** 按给定条目名顺序建源（EPUB 用 spine 定序，而不是按文件名排） */
@@ -175,6 +182,7 @@ class ArchivePageSource private constructor(
             archiveUri: String,
             entryNames: List<String>,
             maxCacheGb: Int = 2,
+            config32: Boolean = true,
         ): ArchivePageSource? {
             if (entryNames.isEmpty()) return null
             val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
@@ -182,7 +190,7 @@ class ArchivePageSource private constructor(
             val zip = runCatching { ZipFile(file) }.getOrNull() ?: return null
             val entries = entryNames.mapNotNull { zip.getEntry(it) }
             if (entries.isEmpty()) { runCatching { zip.close() }; return null }
-            return ArchivePageSource(zip, null, entries)
+            return ArchivePageSource(zip, null, entries, config32)
         }
 
         private val IMAGE_EXTS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "avif")
@@ -213,7 +221,7 @@ class ArchivePageSource private constructor(
  *   这样长图不会一次性按原始分辨率进内存（对应旧包"原图显示"关闭时的省内存行为）。
  * - sub 非空时用 BitmapRegionDecoder 只解一块，供长图分屏 / 裁剪白边使用。
  */
-private fun readBitmap(input: InputStream, reqWidth: Int, sub: Rect?): Bitmap? {
+private fun readBitmap(input: InputStream, reqWidth: Int, sub: Rect?, config32: Boolean = true): Bitmap? {
     val bytes = input.readBytes()
     if (bytes.isEmpty()) return null
 
@@ -222,7 +230,8 @@ private fun readBitmap(input: InputStream, reqWidth: Int, sub: Rect?): Bitmap? {
     if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
     val opts = BitmapFactory.Options().apply {
-        inPreferredConfig = Bitmap.Config.ARGB_8888
+        // 关 32 位就是 RGB_565：省一半内存，代价是渐变带会出现可见色阶
+        inPreferredConfig = if (config32) Bitmap.Config.ARGB_8888 else Bitmap.Config.RGB_565
         if (reqWidth > 0) {
             inSampleSize = max(1, (bounds.outWidth / reqWidth))
         }

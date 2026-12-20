@@ -147,6 +147,7 @@ class ReaderController(private val repo: Repository) : ViewModel() {
             path = ch.path,
             loadNestedImages = cfg.loadNestedImages,
             maxArchiveCacheGb = maxArchiveCacheGb,
+            config32 = cfg.decode32BitColor,
         )
         source?.close()
         source = src

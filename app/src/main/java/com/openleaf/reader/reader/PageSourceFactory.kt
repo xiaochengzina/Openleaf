@@ -24,12 +24,13 @@ object PageSourceFactory {
         path: String,
         loadNestedImages: Boolean = false,
         maxArchiveCacheGb: Int = 2,
+        config32: Boolean = true,
     ): PageSource = when (type) {
-        TYPE_FOLDER -> FolderPageSource(context, pagesOfFolder(context, path, loadNestedImages))
-        TYPE_ARCHIVE -> ArchivePageSource(context, path, maxArchiveCacheGb)
+        TYPE_FOLDER -> FolderPageSource(context, pagesOfFolder(context, path, loadNestedImages), config32)
+        TYPE_ARCHIVE -> ArchivePageSource(context, path, maxArchiveCacheGb, config32)
             ?: FolderPageSource(context, emptyList())
         TYPE_PDF -> PdfPageSource(context, path) ?: FolderPageSource(context, emptyList())
-        TYPE_EPUB -> EpubPageSource(context, path, maxArchiveCacheGb)
+        TYPE_EPUB -> EpubPageSource(context, path, maxArchiveCacheGb, config32)
             ?: FolderPageSource(context, emptyList())
         else -> FolderPageSource(context, emptyList())
     }

@@ -10,13 +10,13 @@ import java.util.zip.ZipFile
  */
 object EpubPageSource {
 
-    operator fun invoke(context: Context, archiveUri: String, maxCacheGb: Int = 2): PageSource? {
+    operator fun invoke(context: Context, archiveUri: String, maxCacheGb: Int = 2, config32: Boolean = true): PageSource? {
         val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
         ArchiveCache.enforceLimit(context, maxCacheGb)
 
         val pages = runCatching { pagesOf(file) }.getOrDefault(emptyList())
-        return ArchivePageSource.fromEntries(context, archiveUri, pages, maxCacheGb)
-            ?: ArchivePageSource(context, archiveUri, maxCacheGb)
+        return ArchivePageSource.fromEntries(context, archiveUri, pages, maxCacheGb, config32)
+            ?: ArchivePageSource(context, archiveUri, maxCacheGb, config32)
     }
 
     /** container.xml -> OPF -> spine 图片；缺件或无图时返回空表 */
