@@ -55,6 +55,7 @@ fun ReaderScreen(
     state: ReaderUiState,
     cache: PageCache,
     onBack: () -> Unit,
+    onEdgeTap: () -> Unit = {},
 ) {
     when {
         state.loading -> Center { CircularProgressIndicator() }
@@ -66,8 +67,8 @@ fun ReaderScreen(
             }
         }
 
-        state.isVertical -> VerticalReader(controller, state, cache)
-        else -> HorizontalReader(controller, state, cache)
+        state.isVertical -> VerticalReader(controller, state, cache, onEdgeTap)
+        else -> HorizontalReader(controller, state, cache, onEdgeTap)
     }
 }
 
@@ -77,7 +78,7 @@ private fun Center(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun VerticalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache) {
+private fun VerticalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache, onEdgeTap: () -> Unit) {
     val listState = rememberLazyListState()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
@@ -107,6 +108,9 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, c
             .pointerInput(state.pageCount, state.config.clickFlip, viewport.width, viewport.height) {
                 detectTapGestures { pos ->
                     if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                    if (inCenterBand(pos.x, pos.y, viewport.width, viewport.height)) {
+                        onEdgeTap(); return@detectTapGestures
+                    }
                     val step = when (state.config.autoFlipLength) {
                         AutoFlipLength.ImageHeight -> viewport.height
                         AutoFlipLength.HalfScreen -> viewport.height / 2
@@ -142,7 +146,7 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, c
 }
 
 @Composable
-private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache) {
+private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache, onEdgeTap: () -> Unit) {
     val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     val scope = rememberCoroutineScope()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
@@ -168,6 +172,9 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
             .pointerInput(state.pageCount, state.config.clickFlip, viewport.width, viewport.height) {
                 detectTapGestures { pos ->
                     if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                    if (inCenterBand(pos.x, pos.y, viewport.width, viewport.height)) {
+                        onEdgeTap(); return@detectTapGestures
+                    }
                     val rtl = state.config.scrollMode == ScrollMode.HorizontalLeft
                     val target = Pager(state.pageCount, rtl, pagerState.currentPage).pageForTap(
                         x = pos.x.toInt(), y = pos.y.toInt(),
@@ -259,6 +266,10 @@ private fun PageNumber(state: ReaderUiState, modifier: Modifier) {
         modifier = modifier.padding(12.dp),
     )
 }
+
+/** 屏幕中间 40% 区域用于唤出/隐藏工具栏，避免和点击翻页冲突 */
+private fun inCenterBand(x: Float, y: Float, w: Int, h: Int): Boolean =
+    x > w * 0.3f && x < w * 0.7f && y > h * 0.3f && y < h * 0.7f
 
 /** 内容宽度 = 视口宽度 - 两侧边距；边距非正时回退为整个视口 */
 private fun contentWidth(viewportPx: Int, sideMarginPx: Int): Int {

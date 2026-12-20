@@ -159,6 +159,10 @@ class ReaderController(private val repo: Repository) : ViewModel() {
         scheduleSave()
     }
 
+    suspend fun bookmarkNow(comicId: Long, chapterId: Long, page: Int, offset: Int) {
+        repo.addBookmark(comicId, chapterId, page, offset, source?.let { "p$page" })
+    }
+
     /** 退到后台时立即落库，不等防抖窗口 */
     suspend fun flushNow() {
         saveJob?.cancel()

@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +23,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.openleaf.reader.OpenleafApp
 import com.openleaf.reader.data.Repository
 import com.openleaf.reader.ui.reader.ReaderController
+import com.openleaf.reader.ui.reader.ReaderScaffold
 import com.openleaf.reader.ui.reader.ReaderScreen
 import com.openleaf.reader.util.PageCache
 import kotlinx.coroutines.launch
@@ -52,12 +57,30 @@ class ReaderActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val state by controller.state.collectAsStateWithLifecycle()
                     applyWindowFlags(state.config.keepScreenOn, state.config.screenOrientation)
-                    ReaderScreen(
-                        controller = controller,
+                    var toolbar by remember { mutableStateOf(state.config.showToolbarOnOpen) }
+                    ReaderScaffold(
                         state = state,
-                        cache = cache,
+                        toolbarVisible = toolbar,
+                        onToggleToolbar = { toolbar = !toolbar },
                         onBack = { finish() },
-                    )
+                        onOpenSettings = { toolbar = false },
+                        onBookmark = {
+                            val s = controller.state.value
+                            lifecycleScope.launch {
+                                controller.bookmarkNow(s.comic?.id ?: return@launch,
+                                    s.chapter?.id ?: 0L, s.page, s.offset)
+                            }
+                        },
+                        onSelectChapter = { controller.selectChapter(it) },
+                    ) {
+                        ReaderScreen(
+                            controller = controller,
+                            state = state,
+                            cache = cache,
+                            onBack = { finish() },
+                            onEdgeTap = { toolbar = !toolbar },
+                        )
+                    }
                 }
             }
         }
