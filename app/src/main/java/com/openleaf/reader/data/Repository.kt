@@ -142,6 +142,11 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
 
     suspend fun isFavorite(comicId: Long) = db.favoriteDao().find(comicId) != null
 
+    suspend fun renameComic(comicId: Long, name: String) {
+        val c = db.comicDao().byId(comicId) ?: return
+        db.comicDao().update(c.copy(name = name, sortName = NaturalSort.key(name)))
+    }
+
     fun observeShelfComics(tabId: Long) = db.comicDao().observeByTab(tabId)
     fun observeComicTags(comicId: Long) = db.tagDao().observeByComic(comicId)
     fun observeTaggedComics(tagId: Long) = db.tagDao().observeComicsByTag(tagId)

@@ -9,6 +9,7 @@ import com.openleaf.reader.data.Chapter
 import com.openleaf.reader.data.Comic
 import com.openleaf.reader.data.Progress
 import com.openleaf.reader.data.Repository
+import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.data.Tag
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,7 @@ data class DetailUiState(
     val bookmarks: List<Bookmark> = emptyList(),
     val tags: List<Tag> = emptyList(),
     val allTags: List<Tag> = emptyList(),
+    val config: ReaderConfig = ReaderConfig(),
     val message: String? = null,
 ) {
     /** 阅读记录落在哪一章；找不到（章节被删）时按第一章算 */
@@ -50,6 +52,7 @@ class DetailController(private val repo: Repository) : ViewModel() {
         viewModelScope.launch { repo.observeBookmarks(id).collect { b -> _state.value = _state.value.copy(bookmarks = b) } }
         viewModelScope.launch { repo.observeComicTags(id).collect { t -> _state.value = _state.value.copy(tags = t) } }
         viewModelScope.launch { repo.observeTags().collect { t -> _state.value = _state.value.copy(allTags = t) } }
+        viewModelScope.launch { repo.readerConfig(null).collect { c -> _state.value = _state.value.copy(config = c) } }
     }
 
     /** 进度是阅读页写的，这里每次回到详情都重新读一次 */
@@ -83,6 +86,12 @@ class DetailController(private val repo: Repository) : ViewModel() {
         if (id == 0L) return false
         viewModelScope.launch { repo.deleteComic(id) }
         return true
+    }
+
+    fun saveConfig(c: ReaderConfig) = viewModelScope.launch { repo.saveReaderConfig(null, c) }
+
+    fun rename(name: String) = viewModelScope.launch {
+        if (comicId != 0L && name.isNotBlank()) repo.renameComic(comicId, name.trim())
     }
 
     fun chapterName(chapterId: Long): String? = _state.value.chapters.firstOrNull { it.id == chapterId }?.name

@@ -51,6 +51,21 @@
     <string name="catalog">目录</string>
     <string name="just_now">刚刚</string>
 
+
+    <!-- 详情页 -->
+    <string name="back">返回</string>
+    <string name="delete">删除</string>
+    <string name="edit">编辑</string>
+    <string name="rename">重命名</string>
+    <string name="comic_update">更新</string>
+    <string name="child_count">共%d章</string>
+    <string name="delete_comic_history">删除阅读记录</string>
+    <string name="delete_history_message">此操作将删除本漫画阅读记录</string>
+    <string name="tag_title">标签</string>
+    <string name="add_tag">添加标签</string>
+    <string name="tag_existing">已有</string>
+    <string name="tag_remove">移除标签</string>
+
     <!-- 阅读页 -->
     <string name="loading_child_tip">章节加载中, 请稍后…</string>
     <string name="loading_image_tip">图片加载中, 请稍后…</string>

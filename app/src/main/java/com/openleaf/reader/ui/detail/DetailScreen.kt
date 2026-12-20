@@ -1,9 +1,8 @@
 package com.openleaf.reader.ui.detail
 
-import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,31 +14,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,16 +39,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.openleaf.reader.ui.ComicCoverImage
+import com.openleaf.reader.R
 import com.openleaf.reader.data.Chapter
+import com.openleaf.reader.ui.ComicCoverImage
+import com.openleaf.reader.ui.settings.ReaderSettingsPanel
+import com.openleaf.reader.ui.theme.Spacing
 
 /**
- * 漫画详情：封面 + 进度 + 书签 + 章节列表。文案沿用旧包（共%d章 / 共%d书签 / 简介 / 收藏），
- * 保持"操作体验一致"。
+ * 漫画详情。照旧包 `fragment_comic_detail` 与实拍截图：
+ * 顶部只有返回键和收藏圆钮；正文是「封面+书名 / 更新·阅读两列 / 标签 / 目录卡片」；
+ * 底部一颗居中的胶囊工具条。
+ *
+ * 尺寸来自实拍（1dp = 1.75px）：封面 114x174dp、章节行高 60dp、
+ * 当前章 #D6C7E1（secondaryContainer）、其余 #E8E0E8（surfaceContainerHighest）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,223 +68,418 @@ fun DetailScreen(
     onOpenTag: (Long) -> Unit = {},
 ) {
     val state by controller.state.collectAsStateWithLifecycle()
-    var menu by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmHistory by remember { mutableStateOf(false) }
+    var addingTag by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf(false) }
+    var settings by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text(state.comic?.name ?: "", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回") }
-                },
-                actions = {
-                    IconButton(onClick = { controller.toggleFavorite() }) {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(Spacing.toolBarHeight),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(onClick = onBack, modifier = Modifier.padding(start = Spacing.paddingMedium)) {
+                    Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.back))
+                }
+                Spacer(Modifier.weight(1f))
+                Surface(
+                    onClick = { controller.toggleFavorite() },
+                    shape = CircleShape,
+                    color = if (state.favorite) MaterialTheme.colorScheme.secondaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    modifier = Modifier.padding(end = Spacing.paddingMedium).size(40.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            if (state.favorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                            contentDescription = "收藏",
+                            painterResource(if (state.favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_border),
+                            contentDescription = stringResource(R.string.favorite),
                         )
                     }
-                    IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = "更多") }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("删除阅读记录") }, onClick = { menu = false; confirmHistory = true })
-                        DropdownMenuItem(text = { Text("删除漫画") }, onClick = { menu = false; confirmDelete = true })
-                    }
-                },
-            )
+                }
+            }
         },
-    ) { pad ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(pad),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item { Header(state) }
-            item {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = {
+        bottomBar = {
+            Box(Modifier.fillMaxWidth().padding(bottom = Spacing.paddingLarge), contentAlignment = Alignment.Center) {
+                DetailActionBar(
+                    onSettings = { settings = true },
+                    onRead = {
                         val ch = state.chapters.getOrNull(state.currentChapterIndex)
                         onRead(ch?.id ?: 0L, state.readPages, state.progress?.startLoc ?: 0)
-                    }) {
-                        Text(if (state.progress == null) "开始阅读" else "继续阅读")
-                    }
-                    OutlinedButton(onClick = onBack) { Text("返回") }
-                }
-            }
-            item { TagBlock(state = state, controller = controller, onOpenTag = onOpenTag) }
-            state.comic?.summary?.takeIf { it.isNotBlank() }?.let { sum ->
-                item { SectionTitle("简介"); Text(sum, style = MaterialTheme.typography.bodyMedium) }
-            }
-            if (state.bookmarks.isNotEmpty()) {
-                item { SectionTitle("书签（共${state.bookmarks.size}书签）") }
-                items(state.bookmarks, key = { it.id }) { bm ->
-                    BookmarkRow(
-                        chapter = controller.chapterName(bm.chapterId) ?: "-",
-                        page = bm.page,
-                        onDelete = { controller.deleteBookmark(bm.id) },
-                        onOpen = {
-                            val ch = state.chapters.firstOrNull { it.id == bm.chapterId }
-                            onRead(ch?.id ?: 0L, bm.page, bm.startLoc)
-                        },
-                    )
-                }
-            }
-            item { SectionTitle("章节（共${state.chapters.size}章）") }
-            items(state.chapters, key = { it.id }) { ch ->
-                ChapterRow(
-                    chapter = ch,
-                    current = ch.id == state.progress?.chapterId,
-                    onClick = { onRead(ch.id, 0, 0) },
+                    },
+                    onRename = { renaming = true },
+                    onDelete = { confirmDelete = true },
+                    onClearHistory = { confirmHistory = true },
                 )
             }
-            item { Spacer(Modifier.height(24.dp)) }
+        },
+    ) { pad ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(pad)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.paddingLarge),
+        ) {
+            Header(state)
+            StatsRow(state)
+            TagBlock(
+                state = state,
+                controller = controller,
+                onAdd = { addingTag = true },
+                onOpenTag = onOpenTag,
+            )
+            ChapterCard(state = state, onRead = onRead)
+            Spacer(Modifier.height(104.dp))
         }
     }
 
     if (confirmHistory) {
         Confirm(
-            title = "删除阅读记录",
-            body = "此操作将删除本漫画阅读记录",
+            title = stringResource(R.string.delete_comic_history),
+            body = stringResource(R.string.delete_history_message),
             onDismiss = { confirmHistory = false },
             onConfirm = { confirmHistory = false; controller.clearProgress() },
         )
     }
     if (confirmDelete) {
         Confirm(
-            title = "删除漫画",
+            title = stringResource(R.string.delete_comic),
             body = "仅从书架移除本漫画的记录，不会删除磁盘上的文件。",
             onDismiss = { confirmDelete = false },
             onConfirm = { confirmDelete = false; controller.deleteComic(); onBack() },
         )
     }
-}
-
-@Composable
-private fun TagBlock(state: DetailUiState, controller: DetailController, onOpenTag: (Long) -> Unit) {
-    var adding by remember { mutableStateOf(false) }
-    var text by remember { mutableStateOf("") }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SectionTitle("标签")
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            state.tags.forEach { tag ->
-                FilterChip(
-                    selected = false,
-                    onClick = { onOpenTag(tag.id) },
-                    label = { Text(tag.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    trailingIcon = {
-                        Icon(
-                            Icons.Filled.Close,
-                            contentDescription = "移除标签",
-                            modifier = Modifier.size(16.dp).clickable { controller.removeTag(tag.id) },
-                        )
-                    },
-                )
-            }
-            OutlinedButton(onClick = { adding = true }) { Text("添加标签") }
-        }
-        if (state.tags.isEmpty()) {
-            Text("还没有标签", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+    if (addingTag) {
+        TagDialog(state = state, controller = controller, onDismiss = { addingTag = false })
     }
-    if (adding) {
-        AlertDialog(
-            onDismissRequest = { adding = false },
-            title = { Text("添加标签") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true, label = { Text("名称") })
-                    val suggestions = state.allTags.filter { it.id !in state.tags.map { t -> t.id } }.take(8)
-                    if (suggestions.isNotEmpty()) {
-                        Text("已有", style = MaterialTheme.typography.bodySmall)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            suggestions.forEach { t ->
-                                FilterChip(selected = false, onClick = { text = t.name }, label = { Text(t.name) })
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    if (text.isNotBlank()) controller.addTag(text)
-                    text = ""; adding = false
-                }) { Text("添加") }
-            },
-            dismissButton = { TextButton(onClick = { text = ""; adding = false }) { Text("取消") } },
-        )
+    if (renaming) {
+        RenameDialog(state = state, controller = controller, onDismiss = { renaming = false })
+    }
+    if (settings) {
+        ModalBottomSheet(onDismissRequest = { settings = false }) {
+            ReaderSettingsPanel(config = state.config, onChange = { controller.saveConfig(it) })
+        }
     }
 }
 
 @Composable
 private fun Confirm(title: String, body: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AlertDialog(onDismissRequest = onDismiss, title = { Text(title) }, text = { Text(body) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("删除") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } })
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(body) },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.delete)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 @Composable
-private fun SectionTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.titleSmall)
+private fun RenameDialog(state: DetailUiState, controller: DetailController, onDismiss: () -> Unit) {
+    var text by remember { mutableStateOf(state.comic?.name ?: "") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.rename)) },
+        text = { OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true) },
+        confirmButton = {
+            TextButton(onClick = { controller.rename(text); onDismiss() }) {
+                Text(stringResource(R.string.add))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
+@Composable
+private fun TagDialog(state: DetailUiState, controller: DetailController, onDismiss: () -> Unit) {
+    var text by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.add_tag)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.paddingMedium)) {
+                OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true)
+                val mine = state.tags.map { it.id }.toSet()
+                val suggestions = state.allTags.filter { it.id !in mine }.take(8)
+                if (suggestions.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.tag_existing),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.paddingSmall)) {
+                        suggestions.forEach { t ->
+                            Surface(
+                                onClick = { text = t.name },
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            ) {
+                                Text(
+                                    t.name,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                if (text.isNotBlank()) controller.addTag(text)
+                onDismiss()
+            }) { Text(stringResource(R.string.add)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** 封面 114x174dp（实拍 200x304px），书名在右侧粗体 */
 @Composable
 private fun Header(state: DetailUiState) {
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.paddingLarge)) {
+        val comic = state.comic
         Box(
-            Modifier.size(width = 96.dp, height = 132.dp).clip(RoundedCornerShape(6.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+            Modifier
+                .width(114.dp)
+                .height(174.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
         ) {
-            val comic = state.comic
-            if (comic != null) {
-                ComicCoverImage(comic = comic, modifier = Modifier.fillMaxSize())
-            }
+            if (comic != null) ComicCoverImage(comic = comic, modifier = Modifier.fillMaxSize())
         }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(state.comic?.name ?: "", style = MaterialTheme.typography.titleMedium)
-            Text("共${state.chapters.size}章", style = MaterialTheme.typography.bodyMedium)
-            val total = state.chapters.getOrNull(state.currentChapterIndex)?.imageCount ?: 0
+        Text(
+            text = state.comic?.name ?: "",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            maxLines = 6,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = Spacing.paddingSmall),
+        )
+    }
+}
+
+/** 两列统计，中间一条竖分割线：更新 / 阅读 */
+@Composable
+private fun StatsRow(state: DetailUiState) {
+    val total = state.chapters.getOrNull(state.currentChapterIndex)?.imageCount ?: 0
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.paddingLarge),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Stat(
+            label = stringResource(R.string.comic_update),
+            value = state.comic?.let { relativeTime(it.updateDate) } ?: "-",
+            modifier = Modifier.weight(1f),
+        )
+        Box(
+            Modifier
+                .width(1.dp)
+                .height(28.dp)
+                .background(MaterialTheme.colorScheme.outlineVariant),
+        )
+        Stat(
+            label = stringResource(R.string.history_read),
+            value = if (state.progress == null) stringResource(R.string.unread)
+            else "${state.readPages + 1}" + if (total > 0) " / $total" else "",
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun Stat(label: String, value: String, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            value,
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+private fun relativeTime(ts: Long): String {
+    val diff = System.currentTimeMillis() - ts
+    return when {
+        diff < 60_000 -> stringNow()
+        diff < 3_600_000 -> "${diff / 60_000} 分钟前"
+        diff < 86_400_000 -> "${diff / 3_600_000} 小时前"
+        diff < 30L * 86_400_000 -> "${diff / 86_400_000} 天前"
+        else -> "${diff / (30L * 86_400_000)} 个月前"
+    }
+}
+
+private fun stringNow(): String = "刚刚"
+
+/** 目录卡片：外框描边，标题「目录」+「共N章」，章节行是 filled 小卡 */
+@Composable
+private fun ChapterCard(state: DetailUiState, onRead: (chapterId: Long, page: Int, offset: Int) -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.paddingLarge),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(Spacing.paddingMedium)) {
             Text(
-                text = if (state.progress == null) "未阅读"
-                else "已读 ${state.readPages + 1}" + if (total > 0) " / $total" else "",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                stringResource(R.string.catalog),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
             )
+            Text(
+                stringResource(R.string.child_count, state.chapters.size),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(
+                    top = Spacing.paddingSmall,
+                    bottom = Spacing.paddingMedium,
+                ),
+            )
+            state.chapters.forEach { ch ->
+                ChapterRow(
+                    chapter = ch,
+                    current = ch.id == state.progress?.chapterId,
+                    onClick = { onRead(ch.id, 0, 0) },
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun ChapterRow(chapter: Chapter, current: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(vertical = Spacing.paddingSmall),
+        shape = RoundedCornerShape(12.dp),
+        color = if (current) MaterialTheme.colorScheme.secondaryContainer
+        else MaterialTheme.colorScheme.surfaceContainerHighest,
     ) {
-        Text(
-            chapter.name,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-        )
-        Text("${chapter.imageCount}页", style = MaterialTheme.typography.bodySmall)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(60.dp)
+                .clickable(onClick = onClick)
+                .padding(horizontal = Spacing.paddingLarge),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                text = chapter.name,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
     }
 }
 
 @Composable
-private fun BookmarkRow(chapter: String, page: Int, onDelete: () -> Unit, onOpen: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text("章节  :  $chapter", maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text("页数  :  ${page + 1}", style = MaterialTheme.typography.bodySmall)
+private fun TagBlock(
+    state: DetailUiState,
+    controller: DetailController,
+    onAdd: () -> Unit,
+    onOpenTag: (Long) -> Unit,
+) {
+    Column(Modifier.padding(top = Spacing.paddingLarge)) {
+        Text(
+            stringResource(R.string.tag_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.paddingSmall),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.paddingSmall),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            state.tags.forEach { tag ->
+                Surface(
+                    onClick = { onOpenTag(tag.id) },
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                ) {
+                    Row(
+                        Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(tag.name, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                        Icon(
+                            Icons.Filled.Close,
+                            contentDescription = stringResource(R.string.tag_remove),
+                            modifier = Modifier
+                                .padding(start = Spacing.paddingSmall)
+                                .size(16.dp)
+                                .clickable { controller.removeTag(tag.id) },
+                        )
+                    }
+                }
+            }
+            Surface(
+                onClick = onAdd,
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.paddingSmall),
+                ) {
+                    Icon(painterResource(R.drawable.ic_add), null, Modifier.size(18.dp))
+                    Text(stringResource(R.string.add_tag), style = MaterialTheme.typography.labelLarge)
+                }
+            }
         }
-        IconButton(onClick = onDelete) { Icon(Icons.Filled.Delete, contentDescription = "删除书签") }
+    }
+}
+
+/**
+ * 底部胶囊工具条。旧包五枚：设置 / 目录 / 播放 / 编辑 / 删除。
+ * 「目录」在旧包是滚到章节卡片，这里页面本身就带章节卡片，所以把
+ * 它接成「删除阅读记录」的入口会误导，宁可少一枚——见 docs/UI_PARITY.md。
+ */
+@Composable
+private fun DetailActionBar(
+    onSettings: () -> Unit,
+    onRead: () -> Unit,
+    onRename: () -> Unit,
+    onDelete: () -> Unit,
+    onClearHistory: () -> Unit,
+) {
+    Surface(
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = Spacing.paddingMedium, vertical = Spacing.paddingSmall),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.paddingSmall),
+        ) {
+            PillIcon(R.drawable.ic_setting, stringResource(R.string.search_bar_setting), onSettings)
+            PillIcon(R.drawable.ic_history, stringResource(R.string.delete_comic_history), onClearHistory)
+            Surface(
+                onClick = onRead,
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(48.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.ic_play), stringResource(R.string.history_read))
+                }
+            }
+            PillIcon(R.drawable.ic_edit, stringResource(R.string.rename), onRename)
+            PillIcon(R.drawable.ic_delete, stringResource(R.string.delete), onDelete)
+        }
+    }
+}
+
+@Composable
+private fun PillIcon(icon: Int, desc: String, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.size(44.dp)) {
+        Icon(painterResource(icon), contentDescription = desc)
     }
 }
