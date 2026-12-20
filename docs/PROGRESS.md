@@ -111,3 +111,8 @@
 - `EdgeAnalysis` 在 UI 线程外的协程里对整页做降采样测量，页面很多时可能拖慢首屏，
   后续应把测量结果也缓存（当前只缓存了裁剪后的位图）。
 - `ReaderConfig` 的 per-comic 覆盖未接（需要先实现"以全局为基底叠加"的合并语义）。
+- 以下配置项**存在于 `ReaderConfig` 但没有生效路径**，也都没有出现在设置面板里
+  （面板只列真正生效的项）：`mouseWheelFlip`、`flingPower`、`crossAxisResistance`、
+  `imageScaleMode`、`firstImageMode`、`splitCount`（分屏固定按宽高比 2..4）、
+  `trimAlgorithm`（只有一种测量实现）。接哪个要先定旧包对应行为，别照字段名猜。
+- 主题色 `themeAccent` 只存不用：Material3 基线配色已经和旧包观感一致，改色需要先有取色表。
