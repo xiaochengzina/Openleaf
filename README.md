@@ -3,22 +3,37 @@
 An offline comic / image-novel reader for Android. Local files only — no network
 permission, no accounts, no licence checks, no feature limits.
 
-## Features (target)
+## Features
 
-* Libraries: image folders, ZIP/CBZ, PDF, EPUB (MOBI/CBR planned)
-* Reading modes: continuous vertical scroll, horizontal LTR and RTL paging
-* Long-strip splitting, white-edge trimming, prefetch tuning
-* Zoom by double tap / long press with configurable anchor
-* Click regions (left-right or diagonal), volume-key and mouse-wheel paging
-* Per-comic and global reading configuration
-* Shelves, tags, favourites, history, bookmarks, search, cache management
-* Light / dark theme and accent colour
+Verified on an Android 14 emulator (see [`docs/PROGRESS.md`](docs/PROGRESS.md) for
+how each line was checked):
+
+* **Sources** — image folders, ZIP/CBZ, PDF, image-based EPUB. Selected through
+  the system file picker (SAF), so external SD cards and other providers work.
+* **Reading modes** — continuous vertical strip, horizontal left-to-right and
+  right-to-left paging.
+* **Paging input** — tap regions (left/right or either diagonal, with the
+  up/down swap), swipe, volume keys, and chapter rollover at both ends.
+* **Zoom** — double tap or long press around the finger as anchor, drag to pan,
+  tap to reset; the pan clamp is derived from the real content size, so a page
+  taller than the screen can still be dragged to its end.
+* **Image pipeline** — white-edge trimming (downsampled measurement, optional
+  side protection and 10% per-edge cap), long-strip splitting into display
+  pages, prefetch window, original-size decoding, memory cache keyed by every
+  setting that changes pixels.
+* **Library** — shelves, favourites, bookmarks with jump, search, per-comic
+  history, resume position, and a detail page with the chapter list.
+* **Settings** — global reading configuration plus app-level options (light/dark,
+  skip detail, toolbar on open, cache budget with usage display and cleanup).
+
+Not supported: text-only EPUB reflow, MOBI/CBR, and network sources — this app
+holds no `INTERNET` permission.
 
 ## Status
 
-Early development. The project skeleton, data layer and reading configuration
-model are in place; feature work is tracked by the checklist in
-[`docs/UX_SPEC.md`](docs/UX_SPEC.md).
+Usable offline reader. The remaining gaps are tracked in
+[`docs/PROGRESS.md`](docs/PROGRESS.md); release signing and build notes live in
+[`docs/RELEASE.md`](docs/RELEASE.md).
 
 ## Requirements
 
