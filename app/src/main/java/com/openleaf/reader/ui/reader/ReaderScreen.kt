@@ -3,6 +3,7 @@ package com.openleaf.reader.ui.reader
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
@@ -37,7 +38,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -49,6 +52,7 @@ import com.openleaf.reader.reader.ReaderBackground
 import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.reader.ScrollMode
 import com.openleaf.reader.reader.ZoomMath
+import androidx.compose.animation.core.tween
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -82,6 +86,7 @@ private fun Center(content: @Composable () -> Unit) {
 @Composable
 private fun VerticalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
     val listState = rememberLazyListState()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
@@ -130,7 +135,16 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
                         state.config.clickFlip, state.config.clickFlipSwapVertical,
                     ) ?: return@detectTapGestures
                     val delta = if (target > state.page) step else -step
-                    scope.launch { listState.scrollBy(delta.toFloat()) }
+                    if (state.config.hapticFeedback) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                    scope.launch {
+                        if (state.config.flipAnimation) {
+                            listState.animateScrollBy(delta.toFloat(), tween(state.config.flipAnimationMs))
+                        } else {
+                            listState.scrollBy(delta.toFloat())
+                        }
+                    }
                 }
             },
     ) {
@@ -154,6 +168,7 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
 @Composable
 private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
     val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var transform by remember { mutableStateOf(ZoomMath.Transform(1f, 0f, 0f)) }
@@ -186,6 +201,39 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
     fun contentW() = if (contentSize.width > 0) contentSize.width.toFloat() else viewport.width.toFloat()
     fun contentH() = if (contentSize.height > 0) contentSize.height.toFloat() else viewport.height.toFloat()
 
+    /** 双击/长按共用：已放大就回到 1x，否则以手指为锚点放大到设定倍率 */
+    fun zoomAt(px: Float, py: Float) {
+        if (viewport.width == 0 || viewport.height == 0) return
+        val page = pagerState.currentPage
+        val cur = if (zoomedPage == page) transform else ZoomMath.Transform(1f, 0f, 0f)
+        val next = ZoomMath.toggleScale(cur.scale, state.config.zoomFactor)
+        if (next <= 1.01f) {
+            transform = ZoomMath.Transform(1f, 0f, 0f)
+            zoomedPage = null
+        } else {
+            transform = ZoomMath.zoomAt(
+                cur, next, px, py,
+                viewport.width.toFloat(), viewport.height.toFloat(),
+                contentW(), contentH(),
+            )
+            zoomedPage = page
+        }
+    }
+
+    /** 点击/音量键翻页统一走这里，好让「翻页动画」和「震动反馈」两个开关真正生效 */
+    fun flipTo(target: Int) {
+        if (state.config.hapticFeedback) {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+        scope.launch {
+            if (state.config.flipAnimation) {
+                pagerState.animateScrollToPage(target, animationSpec = tween(state.config.flipAnimationMs))
+            } else {
+                pagerState.scrollToPage(target)
+            }
+        }
+    }
+
     Box(
         Modifier
             .fillMaxSize()
@@ -213,29 +261,13 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
                             state.config.clickFlip, state.config.clickFlipSwapVertical,
                         ) ?: return@detectTapGestures
                         when {
-                            target in 0 until state.pageCount -> scope.launch { pagerState.animateScrollToPage(target) }
+                            target in 0 until state.pageCount -> flipTo(target)
                             target < 0 && state.canPrevChapter -> controller.prevChapter()
                             target >= state.pageCount && state.canNextChapter -> controller.nextChapter()
                         }
                     },
-                    onDoubleTap = { pos ->
-                        if (!state.config.doubleTapZoom) return@detectTapGestures
-                        if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
-                        val page = pagerState.currentPage
-                        val cur = if (zoomedPage == page) transform else ZoomMath.Transform(1f, 0f, 0f)
-                        val next = ZoomMath.toggleScale(cur.scale, state.config.zoomFactor)
-                        if (next <= 1.01f) {
-                            transform = ZoomMath.Transform(1f, 0f, 0f)
-                            zoomedPage = null
-                        } else {
-                            transform = ZoomMath.zoomAt(
-                                cur, next, pos.x, pos.y,
-                                viewport.width.toFloat(), viewport.height.toFloat(),
-                                contentW(), contentH(),
-                            )
-                            zoomedPage = page
-                        }
-                    },
+                    onDoubleTap = { pos -> if (state.config.doubleTapZoom) zoomAt(pos.x, pos.y) },
+                    onLongPress = { pos -> if (state.config.longPressZoom) zoomAt(pos.x, pos.y) },
                 )
             }
             .pointerInput(viewport.width, viewport.height) {
