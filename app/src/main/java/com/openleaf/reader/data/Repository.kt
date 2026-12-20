@@ -95,6 +95,10 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
     suspend fun chapters(comicId: Long) = db.chapterDao().listByComic(comicId)
     suspend fun progress(comicId: Long) = db.progressDao().byComic(comicId)
 
+    /** 「上次阅读」按钮的目标；漫画已被删就返回 null */
+    suspend fun lastRead(): Comic? =
+        db.progressDao().latest()?.let { db.comicDao().byId(it.comicId) }
+
     suspend fun saveProgress(comicId: Long, chapterId: Long, page: Int, startLoc: Int) {
         db.progressDao().save(
             Progress(comicId = comicId, chapterId = chapterId, page = page,

@@ -62,6 +62,15 @@ class MainActivity : ComponentActivity() {
             Repository(this@MainActivity, OpenleafApp.of().db).appSettings()
                 .collect { skipDetail = it.skipDetail }
         }
+        // 「上次阅读 / 随机」由 ViewModel 选好书，这里只负责拉起
+        lifecycleScope.launch {
+            vm.pendingOpen.collect { id ->
+                if (id != null) {
+                    vm.consumePendingOpen()
+                    openComic(id)
+                }
+            }
+        }
         setContent {
             val home by vm.state.collectAsStateWithLifecycle()
             OpenleafTheme(darkMode = home.appSettings.darkMode) {
@@ -83,6 +92,7 @@ class MainActivity : ComponentActivity() {
                         BackHandler { finish() }
                         HomeScreen(
                             state = home,
+                            onOpenComic = { openComic(it) },
                             onEvent = { event ->
                                 when (event) {
                                     HomeEvent.PickLibrary -> pickTree.launch(null)

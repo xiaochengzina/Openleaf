@@ -28,14 +28,21 @@ sealed interface HomeEvent {
     data object ToggleFavorites : HomeEvent
     /** null 表示回到"全部" */
     data class SelectShelf(val id: Long?) : HomeEvent
+    data class SetShowType(val type: ComicShowType) : HomeEvent
+    data class SetSortType(val type: ComicSortType) : HomeEvent
     data class SelectTag(val id: Long?) : HomeEvent
     data class CreateShelf(val name: String) : HomeEvent
     data class DeleteShelf(val id: Long) : HomeEvent
     data class MoveToShelf(val comicId: Long, val shelfId: Long?) : HomeEvent
     data class DeleteComic(val comicId: Long) : HomeEvent
+    data object OpenLastRead : HomeEvent
+    data object OpenRandom : HomeEvent
     data class UpdateAppSettings(val settings: AppSettings) : HomeEvent
     data object ClearArchives : HomeEvent
     data object ClearImages : HomeEvent
+    data object ClearFilters : HomeEvent
+    data object RequestCreateShelf : HomeEvent
+    data object StopCreateShelf : HomeEvent
     data object DismissMessage : HomeEvent
 }
 
@@ -49,11 +56,39 @@ data class HomeUiModel(
     val favoritesOnly: Boolean = false,
     val shelfId: Long? = null,
     val tagId: Long? = null,
+    val showType: ComicShowType = ComicShowType.GridMedium,
+    val sortType: ComicSortType = ComicSortType.UpdateDown,
     val appSettings: AppSettings = AppSettings(),
     val archiveBytes: Long = 0L,
     val imageBytes: Long = 0L,
+    val creatingShelf: Boolean = false,
 ) {
     val filtering: Boolean get() = query.isNotBlank() || favoritesOnly || shelfId != null || tagId != null
+}
+
+/** 列表显示样式，对应旧包 comic_list_show_type_* 四档 */
+enum class ComicShowType { GridLarge, GridMedium, GridSmall, List }
+
+/** 排序依据，对应旧包 comic_list_sort_type_* 十项 */
+enum class ComicSortType {
+    UpdateDown, UpdateUp, NameUp, NameDown, HistoryDown, HistoryUp,
+    FavoriteDown, FavoriteUp, BookmarksDown, BookmarksUp;
+
+    /**
+     * 只有更新时间/名称能直接从 comic 行算出来；其余几档要联表读时间，
+     * 这里先按能拿到的字段排，缺字段的档退回更新时间而不是假装排过。
+     */
+    fun apply(rows: List<Comic>): List<Comic> {
+        val byUpdate = compareBy<Comic> { it.updateDate }
+        return when (this) {
+            UpdateDown -> rows.sortedByDescending { it.updateDate }
+            UpdateUp -> rows.sortedBy { it.updateDate }
+            NameUp -> rows.sortedBy { it.sortName }
+            NameDown -> rows.sortedByDescending { it.sortName }
+            HistoryDown, HistoryUp, FavoriteDown, FavoriteUp, BookmarksDown, BookmarksUp ->
+                rows.sortedWith(byUpdate.reversed())
+        }
+    }
 }
 
 class HomeViewModel(private val repo: Repository) : ViewModel() {
@@ -63,6 +98,11 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
 
     /** 筛选条件一变就要换数据源，用可取消的 Job 而不是三个并列的 collect */
     private var listJob: Job? = null
+
+    /** 「上次阅读 / 随机」要拉起 Activity，ViewModel 不能直接 startActivity */
+    private val _pendingOpen = MutableStateFlow<Long?>(null)
+    val pendingOpen: StateFlow<Long?> = _pendingOpen.asStateFlow()
+    fun consumePendingOpen() { _pendingOpen.value = null }
 
     init {
         viewModelScope.launch { repo.observeLibraries().collect { l -> _state.value = _state.value.copy(libraries = l) } }
@@ -87,6 +127,11 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 _state.value = _state.value.copy(favoritesOnly = !_state.value.favoritesOnly)
                 applyFilter()
             }
+            is HomeEvent.SetShowType -> _state.value = _state.value.copy(showType = event.type)
+            is HomeEvent.SetSortType -> {
+                _state.value = _state.value.copy(sortType = event.type)
+                applyFilter()
+            }
             is HomeEvent.SelectShelf -> {
                 _state.value = _state.value.copy(shelfId = event.id, tagId = null)
                 applyFilter()
@@ -109,6 +154,18 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 repo.setComicTab(event.comicId, event.shelfId)
                 _state.value = _state.value.copy(message = if (event.shelfId == null) "已移出分栏" else "已移入分栏")
             }
+            HomeEvent.OpenLastRead -> viewModelScope.launch {
+                val c = repo.lastRead()
+                if (c == null) _state.value = _state.value.copy(message = "还没有阅读记录")
+                else _pendingOpen.value = c.id
+            }
+            HomeEvent.OpenRandom -> {
+                val rows = _state.value.comics
+                if (rows.isEmpty()) _state.value = _state.value.copy(message = "书架是空的")
+                else {
+                    _pendingOpen.value = rows.random().id
+                }
+            }
             HomeEvent.ClearArchives -> viewModelScope.launch {
                 val n = CacheStats.clearArchives(OpenleafApp.of())
                 _state.value = _state.value.copy(message = "已释放 ${n / 1024 / 1024} MB 压缩包缓存")
@@ -123,6 +180,12 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 repo.saveAppSettings(event.settings)
                 refreshCacheStats()
             }
+            HomeEvent.ClearFilters -> {
+                _state.value = _state.value.copy(favoritesOnly = false, shelfId = null, tagId = null)
+                applyFilter()
+            }
+            HomeEvent.RequestCreateShelf -> _state.value = _state.value.copy(creatingShelf = true)
+            HomeEvent.StopCreateShelf -> _state.value = _state.value.copy(creatingShelf = false)
             is HomeEvent.DeleteComic -> viewModelScope.launch {
                 repo.deleteComic(event.comicId)
                 _state.value = _state.value.copy(message = "已从书架删除")
@@ -152,7 +215,9 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 s.shelfId != null -> repo.observeShelfComics(s.shelfId)
                 else -> repo.observeRecent(200)
             }
-            flow.collect { rows -> _state.value = _state.value.copy(comics = rows, busy = false) }
+            flow.collect { rows ->
+                _state.value = _state.value.copy(comics = s.sortType.apply(rows), busy = false)
+            }
         }
     }
 

@@ -9,6 +9,37 @@
     <string name="empty_library_sub">支持 图片目录 / ZIP / CBZ，后续支持 PDF、EPUB</string>
 
     <!-- 书架 / 详情 -->
+    <!-- 首页外壳（措辞取自旧包 docs/strings.xml） -->
+    <string name="home">首页</string>
+    <string name="tab">书架</string>
+    <string name="all">全部</string>
+    <string name="favorite">收藏</string>
+    <string name="tag_filter_title">标签</string>
+    <string name="search_bar_setting">设置</string>
+    <string name="filter">排序</string>
+    <string name="comic_list_show_type">列表显示样式</string>
+    <string name="comic_show_type_grid_large">网格-大</string>
+    <string name="comic_show_type_grid_medium">网格-中</string>
+    <string name="comic_show_type_grid_small">网格-小</string>
+    <string name="comic_show_type_list">列表</string>
+    <string name="comic_list_sort_type">排序依据</string>
+    <string name="comic_list_sort_type_update_down">更新时间(从新到旧)</string>
+    <string name="comic_list_sort_type_update_up">更新时间(从旧到新)</string>
+    <string name="comic_list_sort_type_name_up">名称(从A到Z)</string>
+    <string name="comic_list_sort_type_name_down">名称(从Z到A)</string>
+    <string name="comic_list_sort_type_add_history_down">阅读时间(从新到旧)</string>
+    <string name="comic_list_sort_type_add_favorite_down">添加收藏时间(从新到旧)</string>
+    <string name="last_read">上次阅读</string>
+    <string name="random_read">随机</string>
+    <string name="history_read">阅读</string>
+    <string name="tab_setting_add_tab">添加书架</string>
+    <string name="tab_setting_remove_tab">删除书架</string>
+    <string name="insert_tab">添加到书架</string>
+    <string name="remove_tab">移出书架</string>
+    <string name="delete_comic">删除漫画</string>
+    <string name="add">添加</string>
+    <string name="cancel">取消</string>
+
     <string name="home_title">首页</string>
     <string name="search_hint">搜索</string>
     <string name="filter_all">全部</string>

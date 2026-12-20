@@ -95,6 +95,9 @@ interface ProgressDao {
     @Query("SELECT * FROM progress ORDER BY date DESC LIMIT :limit")
     fun observeRecent(limit: Int): Flow<List<Progress>>
 
+    @Query("SELECT * FROM progress ORDER BY date DESC LIMIT 1")
+    suspend fun latest(): Progress?
+
     @Query("DELETE FROM progress WHERE comicId = :comicId")
     suspend fun clear(comicId: Long)
 }
