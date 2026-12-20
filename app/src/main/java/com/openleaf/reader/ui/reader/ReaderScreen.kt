@@ -46,14 +46,12 @@ import com.openleaf.reader.reader.Pager
 import com.openleaf.reader.reader.ReaderBackground
 import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.reader.ScrollMode
-import com.openleaf.reader.util.PageCache
 import kotlinx.coroutines.launch
 
 @Composable
 fun ReaderScreen(
     controller: ReaderController,
     state: ReaderUiState,
-    cache: PageCache,
     onBack: () -> Unit,
     onEdgeTap: () -> Unit = {},
 ) {
@@ -67,8 +65,8 @@ fun ReaderScreen(
             }
         }
 
-        state.isVertical -> VerticalReader(controller, state, cache, onEdgeTap)
-        else -> HorizontalReader(controller, state, cache, onEdgeTap)
+        state.isVertical -> VerticalReader(controller, state, onEdgeTap)
+        else -> HorizontalReader(controller, state, onEdgeTap)
     }
 }
 
@@ -78,7 +76,7 @@ private fun Center(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun VerticalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache, onEdgeTap: () -> Unit) {
+private fun VerticalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val listState = rememberLazyListState()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
@@ -134,7 +132,6 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, c
                 PageImage(
                     controller = controller,
                     page = page,
-                    cache = cache,
                     widthPx = width,
                     config = state.config,
                     horizontalPadding = state.config.sideMarginDp.dp,
@@ -146,7 +143,7 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, c
 }
 
 @Composable
-private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, cache: PageCache, onEdgeTap: () -> Unit) {
+private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     val scope = rememberCoroutineScope()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
@@ -200,7 +197,6 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
                 PageImage(
                     controller = controller,
                     page = page,
-                    cache = cache,
                     widthPx = width,
                     config = state.config,
                     horizontalPadding = 0.dp,
@@ -215,7 +211,6 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
 private fun PageImage(
     controller: ReaderController,
     page: Int,
-    cache: PageCache,
     widthPx: Int,
     config: ReaderConfig,
     horizontalPadding: Dp,
@@ -224,15 +219,10 @@ private fun PageImage(
     // reqWidth == 0 表示原图解码（旧包"原图显示"）
     val reqWidth = if (config.showOriginalImage) 0 else widthPx
 
-    LaunchedEffect(page, reqWidth) {
+    LaunchedEffect(page, reqWidth, config.trimWhiteEdges, config.trimBlur, config.trimIgnoreSides, config.trimProtect) {
         if (page < 0 || reqWidth < 0) return@LaunchedEffect
         if (reqWidth == 0 && widthPx == 0) return@LaunchedEffect
-        cache.get(page, reqWidth)?.let { bitmap = it; return@LaunchedEffect }
-        val decoded = controller.decode(page, reqWidth, null)
-        if (decoded != null) {
-            cache.put(page, reqWidth, decoded)
-            bitmap = decoded
-        }
+        bitmap = controller.pageBitmap(page, reqWidth, config)
     }
 
     val bmp = bitmap

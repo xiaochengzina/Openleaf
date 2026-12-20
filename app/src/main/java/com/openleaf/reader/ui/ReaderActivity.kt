@@ -28,7 +28,6 @@ import androidx.compose.material3.ModalBottomSheet
 import com.openleaf.reader.ui.reader.ReaderScaffold
 import com.openleaf.reader.ui.settings.ReaderSettingsPanel
 import com.openleaf.reader.ui.reader.ReaderScreen
-import com.openleaf.reader.util.PageCache
 import kotlinx.coroutines.launch
 
 class ReaderActivity : ComponentActivity() {
@@ -41,9 +40,6 @@ class ReaderActivity : ComponentActivity() {
             },
         )[ReaderController::class.java]
     }
-
-    /** 阅读页专用缓存：Activity 销毁即释放，不跨书共享 */
-    private val cache by lazy { PageCache() }
 
     private var lastKeepScreenOn: Boolean? = null
     private var lastOrientation: Int? = null
@@ -81,7 +77,6 @@ class ReaderActivity : ComponentActivity() {
                         ReaderScreen(
                             controller = controller,
                             state = state,
-                            cache = cache,
                             onBack = { finish() },
                             onEdgeTap = { toolbar = !toolbar },
                         )

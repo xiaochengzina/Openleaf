@@ -13,6 +13,8 @@ import com.openleaf.reader.reader.PageSource
 import com.openleaf.reader.reader.PageSourceFactory
 import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.reader.ScrollMode
+import com.openleaf.reader.util.PageCache
+import com.openleaf.reader.util.EdgeAnalysis
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +48,8 @@ class ReaderController(private val repo: Repository) : ViewModel() {
     val state: StateFlow<ReaderUiState> = _state.asStateFlow()
 
     private var source: PageSource? = null
+    /** 位图缓存由控制器持有：切章节、改配置都要整体失效 */
+    val cache = PageCache()
     private var saveJob: Job? = null
     private var comicId: Long = 0L
 
@@ -150,6 +154,34 @@ class ReaderController(private val repo: Repository) : ViewModel() {
     suspend fun decode(page: Int, reqWidth: Int, sub: Rect?): Bitmap? =
         source?.decode(page, reqWidth, sub)
 
+    /**
+     * 取一页的最终显示位图：解码 -> 按配置裁白边 -> 入缓存。
+     * 缓存键包含裁剪相关配置，否则改完开关会读到上一次的图。
+     */
+    suspend fun pageBitmap(page: Int, reqWidth: Int, cfg: ReaderConfig): Bitmap? {
+        val key = cacheKey(page, reqWidth, cfg)
+        cache.get(key)?.let { return it }
+        val raw = source?.decode(page, reqWidth, null) ?: return null
+        val out = if (cfg.trimWhiteEdges) {
+            val ins = EdgeAnalysis.measure(raw, cfg.trimBlur, cfg.trimIgnoreSides, cfg.trimProtect)
+            if (ins != null && !ins.isEmpty) {
+                val w = raw.width - ins.left - ins.right
+                val h = raw.height - ins.top - ins.bottom
+                if (w > 0 && h > 0) Bitmap.createBitmap(raw, ins.left, ins.top, w, h)
+                    .also { if (it !== raw) raw.recycle() }
+                else raw
+            } else raw
+        } else raw
+        cache.put(key, out)
+        return out
+    }
+
+    private fun cacheKey(page: Int, reqWidth: Int, cfg: ReaderConfig): String =
+        "$page@$reqWidth#${if (cfg.trimWhiteEdges) "t${cfg.trimBlur}_${cfg.trimIgnoreSides}${cfg.trimProtect}" else "0"}"
+
+    /** 换配置或换章节时清掉位图缓存，避免旧裁剪结果占着预算 */
+    fun invalidateBitmaps() = cache.clear()
+
     suspend fun bounds(page: Int): Pair<Int, Int>? = source?.bounds(page)
 
     fun onPage(page: Int, offset: Int) {
@@ -166,7 +198,13 @@ class ReaderController(private val repo: Repository) : ViewModel() {
     /** 退到后台时立即落库，不等防抖窗口 */
     /** 设置面板改动即写回全局配置；Flow 会把它推回 state */
     fun updateConfig(c: ReaderConfig) {
+        val old = _state.value.config
         _state.value = _state.value.copy(config = c)
+        // 影响画面结果的开关一变，旧位图就不能再复用
+        if (old.trimWhiteEdges != c.trimWhiteEdges || old.trimBlur != c.trimBlur ||
+            old.trimIgnoreSides != c.trimIgnoreSides || old.trimProtect != c.trimProtect ||
+            old.showOriginalImage != c.showOriginalImage
+        ) cache.clear()
         viewModelScope.launch { repo.saveReaderConfig(null, c) }
     }
 
@@ -189,6 +227,7 @@ class ReaderController(private val repo: Repository) : ViewModel() {
 
     override fun onCleared() {
         saveJob?.cancel()
+        cache.clear()
         source?.close()
         source = null
         super.onCleared()

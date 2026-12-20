@@ -14,13 +14,11 @@ class PageCache(maxBytes: Int = defaultMaxBytes()) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
     }
 
-    fun key(page: Int, reqWidth: Int) = "$page@$reqWidth"
+    fun get(key: String): Bitmap? = cache.get(key)
 
-    fun get(page: Int, reqWidth: Int): Bitmap? = cache.get(key(page, reqWidth))
-
-    fun put(page: Int, reqWidth: Int, bitmap: Bitmap) {
+    fun put(key: String, bitmap: Bitmap) {
         if (bitmap.isRecycled) return
-        cache.put(key(page, reqWidth), bitmap)
+        cache.put(key, bitmap)
     }
 
     /** 切章节时调用，避免旧章节占着预算 */
