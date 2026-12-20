@@ -1,41 +1,98 @@
 package com.openleaf.reader.ui
 
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalView
-import com.openleaf.reader.reader.ReaderConfig
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.openleaf.reader.OpenleafApp
+import com.openleaf.reader.data.Repository
+import com.openleaf.reader.ui.reader.ReaderController
+import com.openleaf.reader.ui.reader.ReaderScreen
+import com.openleaf.reader.util.PageCache
+import kotlinx.coroutines.launch
 
-/**
- * 阅读页。窗口行为（常亮、方向、沉浸）在这里落地，绘制交给 ReaderCanvas。
- */
 class ReaderActivity : ComponentActivity() {
 
-    private var config by mutableStateOf(ReaderConfig())
+    private val controller: ReaderController by lazy {
+        ViewModelProvider(
+            this,
+            viewModelFactory {
+                initializer { ReaderController(Repository(application, OpenleafApp.of().db)) }
+            },
+        )[ReaderController::class.java]
+    }
+
+    /** 阅读页专用缓存：Activity 销毁即释放，不跨书共享 */
+    private val cache by lazy { PageCache() }
+
+    private var lastKeepScreenOn: Boolean? = null
+    private var lastOrientation: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val comicId = intent.getLongExtra(EXTRA_COMIC_ID, 0L)
-        val chapterId = intent.getLongExtra(EXTRA_CHAPTER_ID, 0L)
+        val chapterId = intent.getLongExtra(EXTRA_CHAPTER_ID, -1L).takeIf { it >= 0 }
         if (comicId == 0L) { finish(); return }
+        controller.open(comicId, chapterId)
 
-        // TODO: 从 DataStore 读取该漫画/全局配置
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    val view = LocalView.current
-                    view.keepScreenOn = config.keepScreenOn
-                    // TODO: ReaderScreen(comicId, chapterId, config)
+                    val state by controller.state.collectAsStateWithLifecycle()
+                    applyWindowFlags(state.config.keepScreenOn, state.config.screenOrientation)
+                    ReaderScreen(
+                        controller = controller,
+                        state = state,
+                        cache = cache,
+                        onBack = { finish() },
+                    )
                 }
             }
         }
+    }
+
+    /** 只在值变化时改窗口属性，避免每帧重复请求系统窗口 */
+    private fun applyWindowFlags(keepScreenOn: Boolean, orientation: Int) {
+        if (lastKeepScreenOn != keepScreenOn) {
+            if (keepScreenOn) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            lastKeepScreenOn = keepScreenOn
+        }
+        if (lastOrientation != orientation) {
+            requestedOrientation = when (orientation) {
+                2 -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                3 -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+                else -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            }
+            lastOrientation = orientation
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (controller.state.value.config.volumeKeysFlip && event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_VOLUME_DOWN -> { controller.nextPageOrChapter(); return true }
+                KeyEvent.KEYCODE_VOLUME_UP -> { controller.prevPageOrChapter(); return true }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lifecycleScope.launch { controller.flushNow() }
     }
 
     companion object {
