@@ -1,0 +1,18 @@
+<com.google.android.material.listitem.ListItemLayout android:id="@id/root_ly" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.listitem.ListItemCardView android:id="@id/card_v" android:layout_width="-1" android:layout_height="-2" app:contentPaddingLeft="0dip" app:contentPaddingRight="0dip" style="?attr/listItemCardViewSegmentedStyle">
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+      <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2" android:minHeight="?attr/minTouchTargetSize" android:paddingHorizontal="@dimen/padding_large">
+        <FrameLayout android:id="@id/left_ly" android:visibility="2" android:layout_width="-2" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        </FrameLayout>
+        <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/title_tv" android:layout_width="0dip" android:layout_height="-2" android:maxLines="2" android:layout_marginEnd="@dimen/padding_large" app:layout_constraintBottom_toTopOf="@id/summary_tv" app:layout_constraintEnd_toStartOf="@id/right_ly" app:layout_constraintStart_toEndOf="@id/left_ly" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_chainStyle="2" app:layout_goneMarginEnd="0dip" app:layout_goneMarginStart="0dip" style="@style/Widget.Material3.TextView.ListItem.LabelText">
+        </com.google.android.material.textview.MaterialTextView>
+        <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/summary_tv" android:visibility="2" android:layout_width="0dip" android:layout_height="-2" android:maxLines="4" android:lineHeight="16sp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="@id/title_tv" app:layout_constraintStart_toStartOf="@id/title_tv" app:layout_constraintTop_toBottomOf="@id/title_tv" style="@style/Widget.Material3.TextView.ListItem.SupportingText">
+        </com.google.android.material.textview.MaterialTextView>
+        <FrameLayout android:id="@id/right_ly" android:visibility="2" android:layout_width="-2" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0">
+        </FrameLayout>
+      </androidx.constraintlayout.widget.ConstraintLayout>
+      <FrameLayout android:id="@id/bottom_ly" android:visibility="2" android:layout_width="-1" android:layout_height="-2">
+      </FrameLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+  </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

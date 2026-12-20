@@ -1,0 +1,6 @@
+<selector>
+  <item android:state_checked="false" android:drawable="@drawable/ic_home">
+  </item>
+  <item android:state_checked="true" android:drawable="@drawable/ic_home_f">
+  </item>
+</selector>

@@ -1,0 +1,8 @@
+<view android:layout_gravity="0x00000050" android:layout_width="-1" android:layout_height="-2" class="com.google.android.material.snackbar.SnackbarContentLayout">
+  <TextView android:layout_gravity="0x00800013" android:id="@id/snackbar_text" android:layout_width="-2" android:layout_height="-2" android:layout_weight="1" style="?attr/snackbarTextViewStyle">
+  </TextView>
+  <Button android:layout_gravity="0x00800015" android:id="@id/snackbar_action" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:minWidth="48dip" style="?attr/snackbarButtonStyle">
+  </Button>
+  <Button android:layout_gravity="0x00800015" android:id="@id/mtrl_snackbar_close" android:visibility="2" android:layout_width="-2" android:layout_height="-2" style="?attr/snackbarCloseButtonStyle">
+  </Button>
+</view>

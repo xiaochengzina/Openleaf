@@ -1,0 +1,8 @@
+<LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/drag_handle" android:layout_width="-1" android:layout_height="-2">
+  </com.google.android.material.bottomsheet.BottomSheetDragHandleView>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/bottom_sheet_title_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_medium" android:layout_marginHorizontal="@dimen/list_item_margin_horizontal" style="@style/TextAppearance.Material3.BodySmall">
+  </com.google.android.material.textview.MaterialTextView>
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/bottom_sheet_list" android:layout_width="-1" android:layout_height="0dip" android:layout_weight="1">
+  </androidx.recyclerview.widget.RecyclerView>
+</LinearLayout>

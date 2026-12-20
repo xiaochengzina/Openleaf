@@ -1,0 +1,8 @@
+<menu>
+  <item android:id="@id/remove_tab" android:title="@string/tab_setting_remove_tab" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/rename_tab" android:title="@string/rename" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/hide_tab" android:title="@string/tab_setting_hide_tab" app:showAsAction="0x00000000">
+  </item>
+</menu>

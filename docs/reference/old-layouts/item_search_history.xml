@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?0x0101030e" android:layout_width="-1" android:layout_height="@dimen/one_list_item_height" android:paddingHorizontal="@dimen/list_item_margin_horizontal">
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/menu_iv" android:layout_width="25dip" android:layout_height="25dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_history">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/menu_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="@id/menu_iv" app:layout_constraintStart_toEndOf="@id/menu_iv" app:layout_constraintTop_toTopOf="@id/menu_iv" style="@style/TextAppearance.Material3.BodyLarge">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

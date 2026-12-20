@@ -1,0 +1,10 @@
+<LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.card.MaterialCardView android:id="@id/title_card_v" android:visibility="2" android:clickable="true" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_small" android:minHeight="?attr/minTouchTargetSize" app:cardBackgroundColor="@color/child_card_view_color" style="?attr/materialCardViewFilledStyle">
+    <com.google.android.material.textview.MaterialTextView android:textColor="?attr/colorPrimary" android:ellipsize="3" android:layout_gravity="0x00000010" android:id="@id/title_tv" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" android:paddingHorizontal="@dimen/padding_large" style="@style/TextAppearance.Material3.TitleSmall.Emphasized">
+    </com.google.android.material.textview.MaterialTextView>
+  </com.google.android.material.card.MaterialCardView>
+  <com.google.android.material.card.MaterialCardView android:id="@id/card_v" android:clickable="true" android:layout_width="-1" android:layout_height="-2" android:checkable="true" app:cardBackgroundColor="@color/child_card_view_color" app:checkedIcon="@null" style="?attr/materialCardViewFilledStyle">
+    <com.google.android.material.textview.MaterialTextView android:textColor="?attr/colorOnSurface" android:ellipsize="3" android:gravity="0x00000010" android:id="@id/name_tv" android:layout_width="-1" android:layout_height="60dip" android:maxLines="2" android:paddingHorizontal="@dimen/padding_large" style="@style/TextAppearance.Material3.BodyLarge">
+    </com.google.android.material.textview.MaterialTextView>
+  </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

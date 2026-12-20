@@ -1,0 +1,26 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <com.mhdh.mh_ark.widget.view.lottie.MHEmptyView android:id="@id/empty_view" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" android:layout_marginStart="@dimen/navigation_rail_width" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="@id/root_ly" app:layout_constraintStart_toStartOf="@id/root_ly" app:layout_constraintTop_toTopOf="0" app:lottie_autoPlay="true" app:lottie_loop="false">
+  </com.mhdh.mh_ark.widget.view.lottie.MHEmptyView>
+  <com.google.android.material.navigationrail.NavigationRailView android:id="@id/navigation_rail" android:fitsSystemWindows="false" android:layout_width="-2" android:layout_height="-1" app:labelVisibilityMode="0" app:layout_constraintStart_toStartOf="0" app:menu="@menu/main_bottom_navigation" app:menuGravity="17">
+  </com.google.android.material.navigationrail.NavigationRailView>
+  <FrameLayout android:id="@id/app_icon_ly" android:layout_width="0dip" android:layout_height="@dimen/toolBarHeight" app:layout_constraintEnd_toEndOf="@id/navigation_rail" app:layout_constraintStart_toStartOf="@id/navigation_rail" app:layout_constraintTop_toTopOf="@id/navigation_rail">
+    <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="0x00000011" android:layout_width="36dip" android:layout_height="36dip" app:srcCompat="@drawable/color_icon">
+    </androidx.appcompat.widget.AppCompatImageView>
+  </FrameLayout>
+  <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/root_ly" android:layout_width="-1" android:layout_height="-1">
+    <com.mhdh.mh_ark.widget.view.MHAppBarLayout android:id="@id/app_bar_ly" android:background="@null" android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-2" android:layout_marginStart="@dimen/navigation_rail_width" android:stateListAnimator="@null">
+      <com.google.android.material.search.SearchBar android:id="@id/search_bar" android:layout_width="-1" android:layout_height="@dimen/searchbar_container_height" android:layout_marginTop="9dip" android:hint="@string/main_search_bar_hint" android:layout_marginHorizontal="@dimen/padding_large" app:defaultMarginsEnabled="false" app:menu="@menu/main_search_bar" app:navigationIcon="@drawable/ic_search" app:navigationIconTint="?attr/colorOnSurface" style="@style/Widget.Material3Expressive.SearchBar">
+      </com.google.android.material.search.SearchBar>
+    </com.mhdh.mh_ark.widget.view.MHAppBarLayout>
+    <androidx.fragment.app.FragmentContainerView android:id="@id/fragment_ly" android:layout_width="-1" android:layout_height="-1" android:layout_marginStart="@dimen/navigation_rail_width">
+    </androidx.fragment.app.FragmentContainerView>
+    <com.mhdh.floatingactionbuttonspeeddial.SpeedDialOverlayLayout android:id="@id/play_action_btn_overlay" android:layout_width="-1" android:layout_height="-1">
+    </com.mhdh.floatingactionbuttonspeeddial.SpeedDialOverlayLayout>
+    <com.mhdh.floatingactionbuttonspeeddial.SpeedDialView android:layout_gravity="0x00800055" android:id="@id/play_action_btn" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:layout_behavior="@string/speeddial_scrolling_view_snackbar_behavior" app:sdMainFabOpenedBackgroundColor="@color/mh_color_3" app:sdMainFabOpenedIconColor="@color/black" app:sdMainFabOpenedSrc="@drawable/ic_close" app:sdOverlayLayout="@id/play_action_btn_overlay">
+    </com.mhdh.floatingactionbuttonspeeddial.SpeedDialView>
+    <com.google.android.material.search.SearchView android:id="@id/search_v" android:layout_width="-1" android:layout_height="-1" android:hint="@string/main_search_bar_hint" app:layout_anchor="@id/search_bar">
+      <androidx.fragment.app.FragmentContainerView android:name="com.mhdh.mh_ark.ui.fragment.SearchFragment" android:id="@id/search_fragment" android:background="?attr/colorSurface" android:layout_width="-1" android:layout_height="-1">
+      </androidx.fragment.app.FragmentContainerView>
+    </com.google.android.material.search.SearchView>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

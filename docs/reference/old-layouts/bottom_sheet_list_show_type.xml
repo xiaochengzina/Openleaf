@@ -1,0 +1,6 @@
+<LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/drag_handle" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.bottomsheet.BottomSheetDragHandleView>
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/list_v" android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large">
+  </androidx.recyclerview.widget.RecyclerView>
+</LinearLayout>

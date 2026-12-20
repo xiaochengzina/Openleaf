@@ -1,0 +1,26 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <View android:id="@id/left_v" android:background="?attr/colorPrimary" android:layout_width="0dip" android:layout_height="0dip" android:alpha="0.95" app:layout_constraintBottom_toTopOf="@id/bottom_guide_line" app:layout_constraintEnd_toEndOf="@id/left_guide_line" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/top_guide_line">
+  </View>
+  <View android:id="@id/bottom_v" android:background="?attr/colorPrimary" android:layout_width="0dip" android:layout_height="0dip" android:alpha="0.95" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/bottom_guide_line">
+  </View>
+  <View android:id="@id/right_v" android:background="?attr/colorTertiary" android:layout_width="0dip" android:layout_height="0dip" android:alpha="0.95" app:layout_constraintBottom_toTopOf="@id/bottom_guide_line" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/right_guide_line" app:layout_constraintTop_toBottomOf="@id/top_guide_line">
+  </View>
+  <View android:id="@id/top_v" android:background="?attr/colorTertiary" android:layout_width="0dip" android:layout_height="0dip" android:alpha="0.95" app:layout_constraintBottom_toTopOf="@id/top_guide_line" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </View>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000011" android:id="@id/left_tv" android:layout_width="0dip" android:layout_height="-2" android:text="@string/after_page" app:layout_constraintBottom_toBottomOf="@id/left_v" app:layout_constraintEnd_toEndOf="@id/left_v" app:layout_constraintStart_toStartOf="@id/left_v" app:layout_constraintTop_toTopOf="@id/left_v" style="@style/TextAppearance.Material3.HeadlineMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000011" android:id="@id/bottom_tv" android:layout_width="0dip" android:layout_height="-2" android:text="@string/after_page" app:layout_constraintBottom_toBottomOf="@id/bottom_v" app:layout_constraintEnd_toEndOf="@id/bottom_v" app:layout_constraintStart_toStartOf="@id/bottom_v" app:layout_constraintTop_toTopOf="@id/bottom_v" style="@style/TextAppearance.Material3.HeadlineMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000011" android:id="@id/right_tv" android:layout_width="0dip" android:layout_height="-2" android:text="@string/before_page" app:layout_constraintBottom_toBottomOf="@id/right_v" app:layout_constraintEnd_toEndOf="@id/right_v" app:layout_constraintStart_toStartOf="@id/right_v" app:layout_constraintTop_toTopOf="@id/right_v" style="@style/TextAppearance.Material3.HeadlineMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000011" android:id="@id/top_tv" android:layout_width="0dip" android:layout_height="-2" android:text="@string/before_page" app:layout_constraintBottom_toBottomOf="@id/top_v" app:layout_constraintEnd_toEndOf="@id/top_v" app:layout_constraintStart_toStartOf="@id/top_v" app:layout_constraintTop_toTopOf="@id/top_v" style="@style/TextAppearance.Material3.HeadlineMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <androidx.constraintlayout.widget.Guideline android:orientation="1" android:id="@id/left_guide_line" android:layout_width="-2" android:layout_height="-2" app:layout_constraintGuide_percent="0.35">
+  </androidx.constraintlayout.widget.Guideline>
+  <androidx.constraintlayout.widget.Guideline android:orientation="1" android:id="@id/right_guide_line" android:layout_width="-2" android:layout_height="-2" app:layout_constraintGuide_percent="0.65">
+  </androidx.constraintlayout.widget.Guideline>
+  <androidx.constraintlayout.widget.Guideline android:orientation="0" android:id="@id/top_guide_line" android:layout_width="-2" android:layout_height="-2" app:layout_constraintGuide_percent="0.3">
+  </androidx.constraintlayout.widget.Guideline>
+  <androidx.constraintlayout.widget.Guideline android:orientation="0" android:id="@id/bottom_guide_line" android:layout_width="-2" android:layout_height="-2" app:layout_constraintGuide_percent="0.7">
+  </androidx.constraintlayout.widget.Guideline>
+</androidx.constraintlayout.widget.ConstraintLayout>

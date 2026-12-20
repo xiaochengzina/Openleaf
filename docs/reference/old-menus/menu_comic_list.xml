@@ -1,0 +1,6 @@
+<menu>
+  <item android:id="@id/action_show_type" android:title="@string/comic_list_show_type" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/action_sort_type" android:title="@string/comic_list_sort_type" app:showAsAction="0x00000000">
+  </item>
+</menu>

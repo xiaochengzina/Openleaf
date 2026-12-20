@@ -1,0 +1,4 @@
+<merge>
+  <View android:id="@id/circle_center" android:layout_width="1px" android:layout_height="1px" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </View>
+</merge>

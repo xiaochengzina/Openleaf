@@ -1,0 +1,10 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-2" android:layout_height="-2">
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/ic_iv" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/ic_right_iv" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_small" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toEndOf="@id/ic_iv" app:layout_constraintTop_toTopOf="0" app:layout_goneMarginStart="0dip" app:srcCompat="@drawable/ic_right">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="1dip" android:layout_height="0dip" android:layout_marginStart="@dimen/padding_medium" android:layout_marginVertical="@dimen/padding_medium" app:layout_constraintBottom_toBottomOf="@id/icon_btn" app:layout_constraintStart_toEndOf="@id/ic_right_iv" app:layout_constraintTop_toTopOf="@id/icon_btn">
+  </com.google.android.material.divider.MaterialDivider>
+  <com.google.android.material.button.MaterialButton android:id="@id/icon_btn" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_medium" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toEndOf="@id/line_v" app:layout_constraintTop_toTopOf="0" app:layout_goneMarginStart="0dip" style="?attr/materialIconButtonStyle">
+  </com.google.android.material.button.MaterialButton>
+</androidx.constraintlayout.widget.ConstraintLayout>

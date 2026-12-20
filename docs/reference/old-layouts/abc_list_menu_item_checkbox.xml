@@ -1,0 +1,2 @@
+<CheckBox android:layout_gravity="0x00000010" android:id="@id/checkbox" android:focusable="false" android:clickable="false" android:duplicateParentState="true" android:layout_width="-2" android:layout_height="-2">
+</CheckBox>

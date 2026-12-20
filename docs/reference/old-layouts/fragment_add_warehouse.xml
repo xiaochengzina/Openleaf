@@ -1,0 +1,26 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <androidx.core.widget.NestedScrollView android:id="@id/scroll_v" android:layout_width="0dip" android:layout_height="0dip" app:layout_constraintBottom_toTopOf="@id/line_v" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintWidth_max="@dimen/pad_ui_max_width">
+    <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+      <com.google.android.material.textfield.TextInputLayout android:id="@id/name_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:hint="@string/warehouse_set_name_hint" android:paddingHorizontal="@dimen/padding_large" app:counterEnabled="true" app:counterMaxLength="30" app:endIconMode="2" app:errorEnabled="true">
+        <com.google.android.material.textfield.TextInputEditText android:id="@id/name_et" android:layout_width="-1" android:layout_height="-2" android:maxLength="30" android:inputType="0x00000001">
+        </com.google.android.material.textfield.TextInputEditText>
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout android:id="@id/cover_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large_large" android:hint="@string/warehouse_set_cover_name_hint" android:paddingHorizontal="@dimen/padding_large" app:counterEnabled="true" app:counterMaxLength="10" app:endIconMode="2" app:helperText="@string/warehouse_set_cover_name_helper" app:helperTextEnabled="true" app:suffixText="@string/warehouse_set_cover_name_suffix">
+        <com.google.android.material.textfield.TextInputEditText android:id="@id/cover_et" android:layout_width="-1" android:layout_height="-2" android:maxLength="10" android:inputType="0x00000001">
+        </com.google.android.material.textfield.TextInputEditText>
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.google.android.material.textfield.TextInputLayout android:id="@id/tab_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:hint="@string/warehouse_set_to_tab_hint" android:paddingHorizontal="@dimen/padding_large" app:helperText="@string/warehouse_set_to_tab_helper" app:helperTextEnabled="true" style="?attr/textInputFilledExposedDropdownMenuStyle">
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@id/tab_et" android:layout_width="-1" android:layout_height="-2" android:inputType="0x00000000">
+        </com.google.android.material.textfield.MaterialAutoCompleteTextView>
+      </com.google.android.material.textfield.TextInputLayout>
+      <com.mhdh.mh_ark.widget.view.listitem.MHSwitchItem android:id="@id/is_stream_read_switch" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:summary="@string/warehouse_is_stream_read_summary" app:title="@string/warehouse_is_stream_read">
+      </com.mhdh.mh_ark.widget.view.listitem.MHSwitchItem>
+      <com.mhdh.mh_ark.widget.view.listitem.MHSliderItem android:id="@id/thread_count_slider" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:sliderMax="4" app:sliderMin="1" app:sliderStep="1" app:summary="@string/warehouse_thread_count_summary" app:title="@string/warehouse_thread_count_title">
+      </com.mhdh.mh_ark.widget.view.listitem.MHSliderItem>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+  <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_medium" app:layout_constraintBottom_toTopOf="@id/save_btn">
+  </com.google.android.material.divider.MaterialDivider>
+  <com.google.android.material.button.MaterialButton android:id="@id/save_btn" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_medium" android:text="@string/save" android:layout_marginHorizontal="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="0" style="@style/Widget.Material3Expressive.Button">
+  </com.google.android.material.button.MaterialButton>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,6 @@
+<selector>
+  <item android:state_checked="true" android:drawable="@drawable/abc_btn_check_to_on_mtrl_015">
+  </item>
+  <item android:drawable="@drawable/abc_btn_check_to_on_mtrl_000">
+  </item>
+</selector>

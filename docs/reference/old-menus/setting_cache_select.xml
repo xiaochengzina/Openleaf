@@ -1,0 +1,6 @@
+<menu>
+  <item android:id="@id/cache_remote_warehouse" android:title="@string/remote_warehouse_cache" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/cache_image" android:title="@string/image_cache" app:showAsAction="0x00000000">
+  </item>
+</menu>

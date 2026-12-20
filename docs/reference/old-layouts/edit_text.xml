@@ -1,0 +1,6 @@
+<FrameLayout android:paddingTop="?attr/dialogPreferredPadding" android:layout_width="-1" android:layout_height="-2" android:paddingStart="?attr/dialogPreferredPadding" android:paddingEnd="?attr/dialogPreferredPadding">
+  <com.google.android.material.textfield.TextInputLayout android:id="@id/text_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_margin="4dip">
+    <com.google.android.material.textfield.TextInputEditText android:id="@id/text1" android:layout_width="-1" android:layout_height="-2">
+    </com.google.android.material.textfield.TextInputEditText>
+  </com.google.android.material.textfield.TextInputLayout>
+</FrameLayout>

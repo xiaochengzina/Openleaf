@@ -1,0 +1,2 @@
+<com.airbnb.lottie.LottieAnimationView android:id="@id/lottie_v" android:layout_width="-1" android:layout_height="-1" app:lottie_autoPlay="false" app:lottie_loop="false">
+</com.airbnb.lottie.LottieAnimationView>

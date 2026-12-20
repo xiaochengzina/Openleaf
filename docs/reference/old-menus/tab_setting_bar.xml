@@ -1,0 +1,4 @@
+<menu>
+  <item android:id="@id/action_default_tab" android:title="@string/default_tab" app:showAsAction="0x00000000">
+  </item>
+</menu>

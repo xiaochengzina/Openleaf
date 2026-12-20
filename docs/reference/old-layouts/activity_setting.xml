@@ -1,0 +1,12 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?attr/colorSurfaceContainer" android:layout_width="-1" android:layout_height="-1">
+  <androidx.constraintlayout.widget.Guideline android:orientation="0" android:id="@id/action_bar_line" android:layout_width="-1" android:layout_height="-2" app:layout_constraintGuide_begin="?attr/actionBarSize">
+  </androidx.constraintlayout.widget.Guideline>
+  <com.mhdh.mh_ark.widget.view.lottie.MHEmptyView android:id="@id/empty_view" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="@id/setting_frame_ly" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/action_bar_line" app:lottie_autoPlay="true" app:lottie_loop="false">
+  </com.mhdh.mh_ark.widget.view.lottie.MHEmptyView>
+  <androidx.fragment.app.FragmentContainerView android:name="androidx.navigation.fragment.NavHostFragment" android:id="@id/setting_frame_ly" android:layout_width="-1" android:layout_height="-1" app:defaultNavHost="true" app:navGraph="@navigation/md_setting">
+  </androidx.fragment.app.FragmentContainerView>
+  <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/action_btn_ly" android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-1">
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="0x00800055" android:id="@id/action_btn" android:visibility="1" android:layout_width="-2" android:layout_height="-2" android:layout_margin="16dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:srcCompat="@drawable/ic_add">
+    </com.google.android.material.floatingactionbutton.FloatingActionButton>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

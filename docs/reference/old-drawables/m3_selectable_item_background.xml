@@ -1,0 +1,6 @@
+<ripple android:color="@color/m3_control_ripple_color_selector">
+  <item android:id="@0x0102002e">
+    <color android:color="@android:color/black">
+    </color>
+  </item>
+</ripple>

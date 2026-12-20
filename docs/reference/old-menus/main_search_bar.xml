@@ -1,0 +1,4 @@
+<menu>
+  <item android:icon="@drawable/ic_setting_2" android:id="@id/action_settings" android:title="@string/search_bar_setting" app:iconTint="?attr/colorOnSurface" app:showAsAction="0x00000001">
+  </item>
+</menu>

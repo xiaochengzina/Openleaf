@@ -1,0 +1,38 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <HorizontalScrollView android:id="@id/chip_root_ly" android:layout_width="0dip" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="@id/more_btn" app:layout_constraintEnd_toStartOf="@id/more_btn" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@id/more_btn">
+    <com.google.android.material.chip.ChipGroup android:id="@id/chip_group" android:layout_width="-2" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large" app:singleLine="true">
+      <com.google.android.material.chip.Chip android:id="@id/random_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/random" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/sort_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/filter" android:checkable="false" app:closeIcon="@drawable/ic_down_for_list" app:closeIconVisible="true" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/read_type_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/read_type" android:checkable="false" app:closeIcon="@drawable/ic_down_for_list" app:closeIconVisible="true" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/warehouse_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/warehouse" android:checkable="false" app:closeIcon="@drawable/ic_down_for_list" app:closeIconVisible="true" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/tab_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/tab" android:checkable="false" app:closeIcon="@drawable/ic_down_for_list" app:closeIconVisible="true" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/tag_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/tag" android:checkable="false" app:closeIcon="@drawable/ic_down_for_list" app:closeIconVisible="true" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/favorite_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/favorite" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/bookmarks_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/bookmarks" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+      <com.google.android.material.chip.Chip android:id="@id/st_chip" android:layout_width="-2" android:layout_height="-2" android:text="@string/st_search" style="@style/Widget.Material3.Chip.Suggestion">
+      </com.google.android.material.chip.Chip>
+    </com.google.android.material.chip.ChipGroup>
+  </HorizontalScrollView>
+  <com.google.android.material.button.MaterialButton android:id="@id/more_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_more" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+  </com.google.android.material.button.MaterialButton>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/search_history_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:text="@string/history_search" android:layout_marginStart="@dimen/padding_large" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/chip_root_ly" style="@style/TextAppearance.Material3.TitleSmall">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.button.MaterialButton android:id="@id/search_clear_history_bt" android:layout_width="-2" android:layout_height="-2" android:text="@string/clear_history_search" android:layout_marginEnd="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="@id/search_history_tv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="@id/search_history_tv" style="@style/Widget.Material3Expressive.Button.TextButton">
+  </com.google.android.material.button.MaterialButton>
+  <com.mhdh.mh_ark.widget.view.lottie.MHSearchEmptyView android:id="@id/empty_view" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="@id/search_list_v" app:layout_constraintTop_toTopOf="@id/search_list_v">
+  </com.mhdh.mh_ark.widget.view.lottie.MHSearchEmptyView>
+  <com.mhdh.mh_ark.widget.view.comic.BaseComicListView android:id="@id/search_list_v" android:paddingTop="@dimen/padding_medium" android:layout_width="-1" android:layout_height="0dip" app:isInitShowType="false" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/search_clear_history_bt">
+  </com.mhdh.mh_ark.widget.view.comic.BaseComicListView>
+  <com.mhdh.mh_ark.widget.view.MHSearchHistoryView android:id="@id/search_history_v" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" android:layout_marginTop="@dimen/padding_small" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/search_history_tv">
+  </com.mhdh.mh_ark.widget.view.MHSearchHistoryView>
+  <androidx.constraintlayout.widget.Group android:id="@id/search_history_group" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:constraint_referenced_ids="search_history_tv,search_history_v,search_clear_history_bt">
+  </androidx.constraintlayout.widget.Group>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.imageview.ShapeableImageView android:id="@id/v_cover_iv" android:background="@android:color/transparent" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" android:scaleType="6" app:backgroundTint="@color/material_on_surface_emphasis_medium" app:backgroundTintMode="16" app:layout_constraintDimensionRatio="0.69:1" app:layout_constraintTop_toTopOf="0" app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium" style="@style/MHImage">
+  </com.google.android.material.imageview.ShapeableImageView>
+  <com.google.android.material.loadingindicator.LoadingIndicator android:id="@id/v_loading_v" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="@id/v_cover_iv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.loadingindicator.LoadingIndicator>
+</androidx.constraintlayout.widget.ConstraintLayout>

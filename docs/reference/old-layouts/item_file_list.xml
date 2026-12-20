@@ -1,0 +1,6 @@
+<LinearLayout android:gravity="0x00000010" android:orientation="0" android:background="?0x0101030e" android:layout_width="-1" android:layout_height="50dip" android:paddingHorizontal="@dimen/list_item_margin_horizontal">
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/type_iv" android:layout_width="30dip" android:layout_height="30dip" android:tint="?attr/colorPrimary" android:layout_marginEnd="@dimen/padding_large">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/name_tv" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" style="?attr/textAppearanceBodyLarge">
+  </com.google.android.material.textview.MaterialTextView>
+</LinearLayout>

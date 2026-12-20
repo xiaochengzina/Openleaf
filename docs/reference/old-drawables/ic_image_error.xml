@@ -1,0 +1,14 @@
+<vector android:tint="?attr/colorControlNormal" android:height="5.46175e+12dip" android:width="3.09888e+12dip" android:viewportWidth="24.21" android:viewportHeight="42.67">
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M7.99,26.62c-0.32,0 -0.6,-0.12 -0.83,-0.35 -0.23,-0.23 -0.35,-0.51 -0.35,-0.83v-8.23c0,-0.32 0.12,-0.6 0.35,-0.83 0.23,-0.23 0.51,-0.35 0.83,-0.35h8.23c0.32,0 0.6,0.12 0.83,0.35s0.35,0.51 0.35,0.83v8.23c0,0.32 -0.12,0.6 -0.35,0.83 -0.23,0.23 -0.51,0.35 -0.83,0.35H7.99ZM8.58,21.67l2.35,-2.35 2.35,2.35 2.35,-2.35 0.59,0.59v-2.69H7.99v3.86l0.59,0.59ZM7.99,25.45h8.23v-3.88l-0.59,-0.59 -2.35,2.35 -2.35,-2.35 -2.35,2.35 -0.59,-0.59v2.7ZM7.99,25.45v-3.88,1.18 -5.52,8.23Z">
+  </path>
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M0,0h1v42.67h-1z">
+  </path>
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M0,41.67h24.21v1h-24.21z">
+  </path>
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M23.21,0h1v42.67h-1z">
+  </path>
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M0,0h24.21v1h-24.21z">
+  </path>
+  <path android:fillColor="?attr/colorControlNormal" android:pathData="M0,0h1v1h-1z">
+  </path>
+</vector>

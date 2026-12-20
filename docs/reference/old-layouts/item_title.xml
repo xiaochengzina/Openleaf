@@ -1,0 +1,4 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.textview.MaterialTextView android:textColor="?attr/colorPrimary" android:id="@id/title_tv" android:layout_width="-2" android:layout_height="-2" android:paddingVertical="@dimen/padding_large" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.TitleSmall">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

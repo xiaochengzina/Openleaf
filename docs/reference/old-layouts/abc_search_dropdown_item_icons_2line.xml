@@ -1,0 +1,12 @@
+<RelativeLayout android:layout_width="-1" android:layout_height="58dip" style="@style/RtlOverlay.Widget.AppCompat.Search.DropDown">
+  <ImageView android:id="@0x01020007" android:visibility="1" android:layout_width="@dimen/abc_dropdownitem_icon_width" android:layout_height="48dip" android:scaleType="7" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" style="@style/RtlOverlay.Widget.AppCompat.Search.DropDown.Icon1">
+  </ImageView>
+  <ImageView android:id="@id/edit_query" android:background="?attr/selectableItemBackground" android:visibility="2" android:layout_width="48dip" android:layout_height="48dip" android:scaleType="7" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" style="@style/RtlOverlay.Widget.AppCompat.Search.DropDown.Query">
+  </ImageView>
+  <ImageView android:id="@0x01020008" android:visibility="2" android:layout_width="48dip" android:layout_height="48dip" android:scaleType="7" android:layout_alignParentTop="true" android:layout_alignParentBottom="true" android:layout_alignWithParentIfMissing="true" style="@style/RtlOverlay.Widget.AppCompat.Search.DropDown.Icon2">
+  </ImageView>
+  <TextView android:textAppearance="?attr/textAppearanceSearchResultSubtitle" android:gravity="0x00000030" android:id="@0x01020015" android:paddingBottom="4dip" android:visibility="2" android:layout_width="-1" android:layout_height="29dip" android:singleLine="true" android:layout_alignParentBottom="true" android:layout_alignWithParentIfMissing="true" style="?0x01010086">
+  </TextView>
+  <TextView android:textAppearance="?attr/textAppearanceSearchResultTitle" android:id="@0x01020014" android:layout_width="-1" android:layout_height="-2" android:singleLine="true" android:layout_above="@0x01020015" android:layout_centerVertical="true" style="?0x01010086">
+  </TextView>
+</RelativeLayout>

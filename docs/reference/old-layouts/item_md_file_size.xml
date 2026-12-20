@@ -1,0 +1,12 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.textview.MaterialTextView android:id="@id/left_tv" android:layout_width="-2" android:layout_height="-2" android:text="@string/used" app:layout_constraintBaseline_toBaselineOf="@id/cache_size_tv" app:layout_constraintStart_toStartOf="0" style="@style/TextAppearance.Material3.BodyMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:textSize="35sp" android:id="@id/cache_size_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_small" app:layout_constraintStart_toEndOf="@id/left_tv" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.TitleLarge.Emphasized">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/right_tv" android:layout_width="0dip" android:layout_height="-2" android:maxLines="1" android:layout_marginStart="@dimen/padding_small" android:layout_marginEnd="@dimen/padding_medium" app:layout_constraintBaseline_toBaselineOf="@id/left_tv" app:layout_constraintEnd_toStartOf="@id/all_cache_size_tv" app:layout_constraintStart_toEndOf="@id/cache_size_tv" style="@style/TextAppearance.Material3.BodyMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/all_cache_size_tv" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBaseline_toBaselineOf="@id/left_tv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="@id/left_tv" style="@style/TextAppearance.Material3.BodyMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@id/progress_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:max="100" app:indicatorTrackGapSize="0dip" app:layout_constraintTop_toBottomOf="@id/left_tv" app:trackThickness="40dip">
+  </com.google.android.material.progressindicator.LinearProgressIndicator>
+</androidx.constraintlayout.widget.ConstraintLayout>

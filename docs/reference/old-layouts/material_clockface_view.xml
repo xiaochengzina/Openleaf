@@ -1,0 +1,4 @@
+<merge android:layout_gravity="0x00000011" android:id="@id/material_clock_face" android:layout_width="256dip" android:layout_height="256dip">
+  <com.google.android.material.timepicker.ClockHandView android:id="@id/material_clock_hand" android:tag="skip" android:layout_width="-1" android:layout_height="-1" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:selectorSize="24dip">
+  </com.google.android.material.timepicker.ClockHandView>
+</merge>

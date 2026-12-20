@@ -1,0 +1,8 @@
+<LinearLayout android:orientation="0" android:id="@id/material_clock_display" android:layout_width="-2" android:layout_height="-2" android:baselineAligned="false" android:layoutDirection="0">
+  <include android:id="@id/material_hour_tv" layout="@layout/material_time_chip">
+  </include>
+  <include layout="@layout/material_clock_display_divider">
+  </include>
+  <include android:id="@id/material_minute_tv" layout="@layout/material_time_chip">
+  </include>
+</LinearLayout>

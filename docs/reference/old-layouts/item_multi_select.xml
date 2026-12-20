@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?attr/selectableItemBackground" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/checkbox_v" android:clickable="false" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.checkbox.MaterialCheckBox>
+  <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/title_tv" android:clickable="false" android:layout_width="0dip" android:layout_height="-2" android:maxLines="3" android:includeFontPadding="false" android:layout_marginEnd="@dimen/padding_large" android:layout_marginVertical="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/checkbox_v" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.BodyLarge">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

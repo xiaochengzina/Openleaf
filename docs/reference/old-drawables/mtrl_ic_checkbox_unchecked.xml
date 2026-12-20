@@ -1,0 +1,6 @@
+<vector android:height="32dip" android:width="32dip" android:viewportWidth="32" android:viewportHeight="32">
+  <group>
+    <path android:fillColor="@android:color/white" android:pathData="@string/mtrl_checkbox_button_path_unchecked">
+    </path>
+  </group>
+</vector>

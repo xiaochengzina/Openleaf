@@ -1,0 +1,68 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@id/detail_root_ly" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toTopOf="0">
+    <com.google.android.material.appbar.AppBarLayout android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-2">
+      <LinearLayout android:orientation="0" android:layout_width="-1" android:layout_height="-2">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@id/tool_bar" android:layout_width="0dip" android:layout_height="?attr/actionBarSize" android:layout_weight="1" app:navigationIcon="@drawable/ic_back">
+        </com.google.android.material.appbar.MaterialToolbar>
+        <com.google.android.material.button.MaterialButton android:layout_gravity="0x00000010" android:id="@id/favorite_bt" android:layout_width="-2" android:layout_height="-2" android:checkable="true" android:layout_marginEnd="@dimen/padding_medium" app:icon="@drawable/ic_favorite" style="@style/Widget.Material3Expressive.Button.IconButton.Filled">
+        </com.google.android.material.button.MaterialButton>
+      </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="-1" android:layout_height="-1" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+      <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/detail_ly" android:layout_width="-1" android:layout_height="-1" android:paddingHorizontal="@dimen/padding_large">
+        <LinearLayout android:orientation="1" android:layout_width="0dip" android:layout_height="-1" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintWidth_max="@dimen/pad_ui_max_width">
+          <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/basic_info_ly" android:layout_width="-1" android:layout_height="-2">
+            <com.mhdh.mh_ark.widget.view.MHImageView android:id="@id/cover_iv" android:layout_width="120dip" android:layout_height="-2" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            </com.mhdh.mh_ark.widget.view.MHImageView>
+            <com.google.android.material.textview.MaterialTextView android:textStyle="0x00000001" android:ellipsize="3" android:id="@id/name_tv" android:layout_width="0dip" android:layout_height="-2" android:maxLines="10" android:layout_marginStart="@dimen/padding_large" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/cover_iv" app:layout_constraintTop_toTopOf="@id/cover_iv" style="@style/TextAppearance.Material3.TitleLarge">
+            </com.google.android.material.textview.MaterialTextView>
+          </androidx.constraintlayout.widget.ConstraintLayout>
+          <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/simpler_info_ly" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large">
+            <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="1dip" android:layout_height="20dip" app:layout_constraintBottom_toBottomOf="@id/left_bottom_tv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            </com.google.android.material.divider.MaterialDivider>
+            <com.google.android.material.textview.MaterialTextView android:id="@id/left_top_tv" android:layout_width="-2" android:layout_height="-2" android:text="@string/comic_update" app:layout_constraintBottom_toTopOf="@id/left_bottom_tv" app:layout_constraintEnd_toStartOf="@id/line_v" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@id/line_v" app:layout_constraintVertical_chainStyle="2" style="@style/TextAppearance.Material3.BodySmall">
+            </com.google.android.material.textview.MaterialTextView>
+            <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/left_bottom_tv" android:layout_width="-2" android:layout_height="-2" android:maxLines="1" app:layout_constraintBottom_toBottomOf="@id/line_v" app:layout_constraintEnd_toEndOf="@id/left_top_tv" app:layout_constraintStart_toStartOf="@id/left_top_tv" app:layout_constraintTop_toBottomOf="@id/left_top_tv" style="@style/TextAppearance.Material3.LabelSmall">
+            </com.google.android.material.textview.MaterialTextView>
+            <com.google.android.material.textview.MaterialTextView android:id="@id/right_top_tv" android:layout_width="-2" android:layout_height="-2" android:text="@string/history_read" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/line_v" app:layout_constraintTop_toTopOf="@id/left_top_tv" style="@style/TextAppearance.Material3.LabelSmall">
+            </com.google.android.material.textview.MaterialTextView>
+            <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/right_bottom_tv" android:layout_width="-2" android:layout_height="-2" android:maxLines="1" app:layout_constraintEnd_toEndOf="@id/right_top_tv" app:layout_constraintStart_toStartOf="@id/right_top_tv" app:layout_constraintTop_toBottomOf="@id/right_top_tv" style="@style/TextAppearance.Material3.LabelSmall">
+            </com.google.android.material.textview.MaterialTextView>
+          </androidx.constraintlayout.widget.ConstraintLayout>
+          <LinearLayout android:orientation="1" android:id="@id/info_ly" android:paddingBottom="@dimen/floatingToolbarMargin" android:layout_width="-1" android:layout_height="-2">
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/summary_ly" android:visibility="2" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_small">
+              <com.google.android.material.textview.MaterialTextView android:id="@id/summary_title_tv" android:layout_width="-2" android:layout_height="-2" android:text="@string/comic_detail" app:layout_constraintBottom_toBottomOf="@id/summary_iv" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@id/summary_iv" style="@style/TextAppearance.Material3.TitleMedium.Emphasized">
+              </com.google.android.material.textview.MaterialTextView>
+              <com.google.android.material.button.MaterialButton android:id="@id/summary_iv" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_line_right" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+              </com.google.android.material.button.MaterialButton>
+              <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/summary_tv" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_small" android:maxLines="3" app:layout_constraintTop_toBottomOf="@id/summary_iv" style="@style/TextAppearance.Material3.BodyMedium">
+              </com.google.android.material.textview.MaterialTextView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <com.google.android.material.chip.ChipGroup android:id="@id/tag_ly" android:visibility="2" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:chipSpacingVertical="@dimen/padding_medium">
+            </com.google.android.material.chip.ChipGroup>
+            <com.mhdh.mh_ark.widget.view.MHInfoCardView android:id="@id/child_card" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:titleStr="@string/child_list" style="@style/Widget.Material3.CardView.Outlined">
+            </com.mhdh.mh_ark.widget.view.MHInfoCardView>
+          </LinearLayout>
+        </LinearLayout>
+      </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.material.floatingtoolbar.FloatingToolbarLayout android:layout_gravity="0x00000051" android:id="@id/floating_toolbar" android:layout_width="-2" android:layout_height="@dimen/floatingToolbarHeight" android:layout_margin="@dimen/padding_large" app:layout_behavior="com.google.android.material.behavior.HideViewOnScrollBehavior" style="@style/Widget.Material3.FloatingToolbar.Vibrant">
+      <com.google.android.material.overflow.OverflowLinearLayout android:layout_gravity="0x00000011" android:orientation="0" android:id="@id/floating_toolbar_child" android:layout_width="-2" android:layout_height="-2">
+        <com.google.android.material.button.MaterialButton android:id="@id/config_f_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_setting" style="?attr/materialIconButtonStyle">
+        </com.google.android.material.button.MaterialButton>
+        <com.google.android.material.button.MaterialButton android:id="@id/child_f_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_comic_list" style="?attr/materialIconButtonStyle">
+        </com.google.android.material.button.MaterialButton>
+        <com.google.android.material.button.MaterialButton android:id="@id/play_f_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_play" style="?attr/materialIconButtonFilledStyle">
+        </com.google.android.material.button.MaterialButton>
+        <com.google.android.material.button.MaterialButton android:id="@id/edit_f_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_edit" style="?attr/materialIconButtonStyle">
+        </com.google.android.material.button.MaterialButton>
+        <com.google.android.material.button.MaterialButton android:id="@id/delete_f_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_delete" style="?attr/materialIconButtonStyle">
+        </com.google.android.material.button.MaterialButton>
+      </com.google.android.material.overflow.OverflowLinearLayout>
+    </com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+  <com.google.android.material.loadingindicator.LoadingIndicator android:id="@id/load_v" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.Material3.LoadingIndicator.Contained">
+  </com.google.android.material.loadingindicator.LoadingIndicator>
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/load_iv" android:background="?attr/colorSurface" android:visibility="2" android:layout_width="-1" android:layout_height="-1">
+  </androidx.appcompat.widget.AppCompatImageView>
+</androidx.constraintlayout.widget.ConstraintLayout>

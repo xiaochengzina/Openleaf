@@ -1,0 +1,10 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.card.MaterialCardView android:id="@id/card_v" android:focusable="true" android:clickable="true" android:layout_width="0dip" android:layout_height="65dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.Material3.CardView.Filled">
+    <androidx.constraintlayout.widget.ConstraintLayout android:padding="@dimen/padding_large" android:layout_width="-1" android:layout_height="-1">
+      <com.google.android.material.textview.MaterialTextView android:ellipsize="4" android:gravity="0x00000010" android:id="@id/tv" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="0dip" android:layout_height="0dip" android:maxLines="1" android:singleLine="true" android:marqueeRepeatLimit="1" android:layout_marginEnd="@dimen/padding_small" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toStartOf="@id/iv" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:layout_goneMarginEnd="0dip" style="@style/TextAppearance.Material3.TitleSmall">
+      </com.google.android.material.textview.MaterialTextView>
+      <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_all">
+      </androidx.appcompat.widget.AppCompatImageView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

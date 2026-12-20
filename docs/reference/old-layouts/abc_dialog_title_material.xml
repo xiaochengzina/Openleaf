@@ -1,0 +1,6 @@
+<androidx.appcompat.widget.FitWindowsLinearLayout android:orientation="1" android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-1">
+  <TextView android:ellipsize="3" android:layout_gravity="0x00800003" android:id="@id/title" android:paddingLeft="?attr/dialogPreferredPadding" android:paddingTop="@dimen/abc_dialog_padding_top_material" android:paddingRight="?attr/dialogPreferredPadding" android:layout_width="-1" android:layout_height="-2" android:singleLine="true" android:textAlignment="5" style="?0x0101005b">
+  </TextView>
+  <include android:layout_width="-1" android:layout_height="-2" android:layout_weight="1" layout="@layout/abc_screen_content_include">
+  </include>
+</androidx.appcompat.widget.FitWindowsLinearLayout>

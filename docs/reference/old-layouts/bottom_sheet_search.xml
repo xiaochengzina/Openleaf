@@ -1,0 +1,14 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <View android:layout_width="-1" android:layout_height="-1">
+  </View>
+  <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar_ly" android:background="@android:color/transparent" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@id/tool_bar" android:layout_width="-1" android:layout_height="-2" app:navigationIcon="@drawable/ic_close" app:navigationIconTint="?attr/colorOnSurface">
+    </com.google.android.material.appbar.MaterialToolbar>
+  </com.google.android.material.appbar.AppBarLayout>
+  <com.google.android.material.textfield.TextInputEditText android:textSize="@dimen/search_text_size" android:id="@id/search_bottom_et" android:background="@null" android:paddingTop="@dimen/padding_medium" android:paddingBottom="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2" android:hint="@string/search" android:maxLines="1" android:inputType="0x00000001" android:paddingHorizontal="@dimen/padding_large" app:layout_constraintTop_toBottomOf="@id/app_bar_ly">
+  </com.google.android.material.textfield.TextInputEditText>
+  <com.google.android.material.divider.MaterialDivider android:id="@id/search_bottom_line_v" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toBottomOf="@id/search_bottom_et">
+  </com.google.android.material.divider.MaterialDivider>
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/search_bottom_list_v" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/search_bottom_line_v">
+  </androidx.recyclerview.widget.RecyclerView>
+</androidx.constraintlayout.widget.ConstraintLayout>

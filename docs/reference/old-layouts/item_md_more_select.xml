@@ -1,0 +1,2 @@
+<androidx.appcompat.widget.AppCompatCheckBox android:layout_gravity="0x00000010" android:id="@id/check_box" android:clickable="false" android:layout_width="-2" android:layout_height="-2">
+</androidx.appcompat.widget.AppCompatCheckBox>

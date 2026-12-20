@@ -1,0 +1,8 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?0x0101030e" android:layout_width="-1" android:layout_height="@dimen/one_list_item_height" android:paddingHorizontal="@dimen/list_item_margin_horizontal">
+  <com.google.android.material.textview.MaterialTextView android:id="@id/item_tv" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.BodyLarge">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.radiobutton.MaterialRadioButton android:id="@id/item_radio_bt" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.radiobutton.MaterialRadioButton>
+  <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/item_check_box_bt" android:background="@null" android:focusable="false" android:visibility="2" android:clickable="false" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.checkbox.MaterialCheckBox>
+</androidx.constraintlayout.widget.ConstraintLayout>

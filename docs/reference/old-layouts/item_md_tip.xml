@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_about">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/tip_tv" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:layout_constraintTop_toBottomOf="@id/iv" style="@style/TextAppearance.Material3.BodyMedium">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

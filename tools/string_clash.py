@@ -8,7 +8,7 @@ aapt2 dump 的每个资源块形如：
 import io
 import re
 
-dump = io.open('D:/App/work/apkres.txt', encoding='utf-8', errors='replace').read()
+dump = io.open('apkres.txt', encoding='utf-8', errors='replace').read()
 mine = {}
 src = io.open('D:/Dev/openleaf/app/src/main/res/values/strings.xml', encoding='utf-8').read()
 for name, val in re.findall(r'<string name="([^"]+)"[^>]*>([^<]*)</string>', src):

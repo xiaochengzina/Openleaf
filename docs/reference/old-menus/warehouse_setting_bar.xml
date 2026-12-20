@@ -1,0 +1,4 @@
+<menu>
+  <item android:icon="@drawable/ic_help" android:id="@id/warehouse_help" android:title="@string/help" app:showAsAction="0x00000001">
+  </item>
+</menu>

@@ -1,0 +1,4 @@
+<menu>
+  <item android:icon="@drawable/ic_reinit" android:id="@id/reinit" android:title="@string/reinit" app:showAsAction="0x00000001">
+  </item>
+</menu>

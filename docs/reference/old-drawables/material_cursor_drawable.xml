@@ -1,0 +1,8 @@
+<shape>
+  <padding android:top="@dimen/material_cursor_inset" android:bottom="@dimen/material_cursor_inset">
+  </padding>
+  <size android:width="@dimen/material_cursor_width">
+  </size>
+  <solid android:color="?attr/colorPrimary">
+  </solid>
+</shape>

@@ -1,0 +1,6 @@
+<LinearLayout android:gravity="0x00000001" android:orientation="1" android:id="@id/mtrl_picker_fullscreen" android:layout_width="-1" android:layout_height="-1">
+  <include layout="@layout/mtrl_picker_header_fullscreen">
+  </include>
+  <androidx.fragment.app.FragmentContainerView android:id="@id/mtrl_calendar_frame" android:paddingLeft="@dimen/mtrl_calendar_content_padding" android:paddingRight="@dimen/mtrl_calendar_content_padding" android:layout_width="-1" android:layout_height="-2" android:paddingStart="@dimen/mtrl_calendar_content_padding" android:paddingEnd="@dimen/mtrl_calendar_content_padding">
+  </androidx.fragment.app.FragmentContainerView>
+</LinearLayout>

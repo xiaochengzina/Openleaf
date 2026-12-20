@@ -1,0 +1,18 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <View android:layout_width="-1" android:layout_height="-1">
+  </View>
+  <com.google.android.material.appbar.MaterialToolbar android:id="@id/tool_bar" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0" app:navigationIcon="@drawable/ic_close">
+  </com.google.android.material.appbar.MaterialToolbar>
+  <com.google.android.material.button.MaterialButtonToggleGroup android:id="@id/toggle_button" android:layout_width="-2" android:layout_height="-2" app:checkedButton="@id/left_bt" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/tool_bar" app:selectionRequired="true" app:singleSelection="true">
+    <com.google.android.material.button.MaterialButton android:id="@id/left_bt" android:layout_width="-2" android:layout_height="-2" android:text="@string/child_list" style="?attr/materialButtonOutlinedStyle">
+    </com.google.android.material.button.MaterialButton>
+    <com.google.android.material.button.MaterialButton android:id="@id/center_bt" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:text="@string/file_child_list" style="?attr/materialButtonOutlinedStyle">
+    </com.google.android.material.button.MaterialButton>
+    <com.google.android.material.button.MaterialButton android:id="@id/right_bt" android:layout_width="-2" android:layout_height="-2" android:text="@string/bookmarks" style="?attr/materialButtonOutlinedStyle">
+    </com.google.android.material.button.MaterialButton>
+  </com.google.android.material.button.MaterialButtonToggleGroup>
+  <com.mhdh.mh_ark.widget.view.lottie.MHEmptyView android:id="@id/empty_view" android:visibility="2" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="@id/list_view" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@id/list_view">
+  </com.mhdh.mh_ark.widget.view.lottie.MHEmptyView>
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/list_view" android:layout_width="-1" android:layout_height="0dip" android:layout_marginTop="@dimen/padding_medium" android:paddingHorizontal="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/toggle_button">
+  </androidx.recyclerview.widget.RecyclerView>
+</androidx.constraintlayout.widget.ConstraintLayout>

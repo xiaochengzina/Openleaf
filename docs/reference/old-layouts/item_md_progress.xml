@@ -1,0 +1,12 @@
+<com.google.android.material.listitem.ListItemLayout android:id="@id/root_ly" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.listitem.ListItemCardView android:layout_width="-1" android:layout_height="-2" app:contentPaddingLeft="0dip" app:contentPaddingRight="0dip" style="?attr/listItemCardViewSegmentedStyle">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2" android:minHeight="?attr/minTouchTargetSize" android:paddingHorizontal="@dimen/padding_large">
+      <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/title_tv" android:layout_width="0dip" android:layout_height="-2" android:maxLines="1" android:layout_marginEnd="@dimen/padding_large" app:layout_constraintBottom_toTopOf="@id/progress_v" app:layout_constraintEnd_toStartOf="@id/size_tv" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:layout_constraintVertical_chainStyle="2" style="@style/Widget.Material3.TextView.ListItem.LabelText">
+      </com.google.android.material.textview.MaterialTextView>
+      <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/size_tv" android:layout_width="-2" android:layout_height="-2" android:maxLines="1" app:layout_constraintBottom_toBottomOf="@id/title_tv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="@id/title_tv" style="@style/Widget.Material3.TextView.ListItem.SupportingText">
+      </com.google.android.material.textview.MaterialTextView>
+      <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@id/progress_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" android:max="100" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/title_tv">
+      </com.google.android.material.progressindicator.LinearProgressIndicator>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

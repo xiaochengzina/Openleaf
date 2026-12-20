@@ -1,0 +1,4 @@
+<FrameLayout android:layout_width="-1" android:layout_height="-1">
+  <androidx.fragment.app.FragmentContainerView android:name="androidx.navigation.fragment.NavHostFragment" android:id="@id/comic_fragment_ly" android:layout_width="-1" android:layout_height="-1" app:defaultNavHost="true" app:navGraph="@navigation/comic">
+  </androidx.fragment.app.FragmentContainerView>
+</FrameLayout>

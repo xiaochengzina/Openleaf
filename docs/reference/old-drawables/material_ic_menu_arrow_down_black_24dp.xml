@@ -1,0 +1,4 @@
+<vector android:height="24dip" android:width="24dip" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:name="path" android:fillColor="31:4278190080" android:pathData="M 7 10 L 12 15 L 17 10 Z" android:strokeWidth="1">
+  </path>
+</vector>

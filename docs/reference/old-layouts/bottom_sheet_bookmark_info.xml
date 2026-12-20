@@ -1,0 +1,20 @@
+<LinearLayout android:orientation="1" android:paddingBottom="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/drag_handle" android:layout_width="-1" android:layout_height="-2">
+  </com.google.android.material.bottomsheet.BottomSheetDragHandleView>
+  <androidx.core.widget.NestedScrollView android:id="@id/scroll_ly" android:layout_width="-1" android:layout_height="0dip" android:layout_weight="1" android:paddingHorizontal="@dimen/padding_large">
+    <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-1">
+      <com.google.android.material.textview.MaterialTextView android:id="@id/comic_title_tv" android:layout_width="-2" android:layout_height="-2" android:text="@string/in_comic" style="@style/TextAppearance.Material3.TitleLarge">
+      </com.google.android.material.textview.MaterialTextView>
+      <com.mhdh.mh_ark.widget.view.MHComicCard android:id="@id/comic_card" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large">
+      </com.mhdh.mh_ark.widget.view.MHComicCard>
+      <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large">
+      </com.google.android.material.divider.MaterialDivider>
+      <com.google.android.material.textview.MaterialTextView android:id="@id/bookmark_title_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:text="@string/bookmark_info" style="@style/TextAppearance.Material3.TitleLarge">
+      </com.google.android.material.textview.MaterialTextView>
+      <com.mhdh.mh_ark.widget.view.MHComicCard android:id="@id/bookmark_card" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large">
+      </com.mhdh.mh_ark.widget.view.MHComicCard>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+  <com.google.android.material.button.MaterialButton android:layout_gravity="0x00800005" android:id="@id/delete_bookmark_btn" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:text="@string/delete_bookmark" android:layout_marginHorizontal="@dimen/padding_large" style="@style/Widget.Material3Expressive.Button">
+  </com.google.android.material.button.MaterialButton>
+</LinearLayout>

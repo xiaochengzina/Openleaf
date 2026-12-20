@@ -1,0 +1,4 @@
+<merge>
+  <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="0x00800015" android:id="@id/sd_fab_fill" android:layout_width="-2" android:layout_height="-2" app:fabSize="1" app:maxImageSize="40dip" app:tint="@null" app:useCompatPadding="true">
+  </com.google.android.material.floatingactionbutton.FloatingActionButton>
+</merge>

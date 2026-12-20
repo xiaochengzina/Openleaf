@@ -1,0 +1,2 @@
+<TextView android:textAppearance="?attr/textAppearanceListItemSmall" android:textColor="?attr/textColorAlertDialogListItem" android:ellipsize="4" android:gravity="0x00000010" android:id="@0x01020014" android:paddingLeft="?attr/listPreferredItemPaddingLeft" android:paddingRight="?attr/listPreferredItemPaddingRight" android:layout_width="-1" android:layout_height="-2" android:minHeight="?attr/listPreferredItemHeightSmall">
+</TextView>

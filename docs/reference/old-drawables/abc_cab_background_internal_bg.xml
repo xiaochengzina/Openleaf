@@ -1,0 +1,4 @@
+<shape android:shape="0">
+  <solid android:color="@android:color/black">
+  </solid>
+</shape>

@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <com.airbnb.lottie.LottieAnimationView android:id="@id/v_empty_view" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toTopOf="@id/v_empty_tv" app:layout_constraintTop_toTopOf="0" app:lottie_autoPlay="true" app:lottie_loop="false">
+  </com.airbnb.lottie.LottieAnimationView>
+  <com.google.android.material.textview.MaterialTextView android:layout_gravity="0x00000001" android:id="@id/v_empty_tv" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" style="@style/TextAppearance.AppCompat.Medium">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/list_view" android:paddingTop="@dimen/padding_large" android:layout_width="-1" android:layout_height="-1">
+  </androidx.recyclerview.widget.RecyclerView>
+  <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="-1" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0">
+  </com.google.android.material.divider.MaterialDivider>
+</androidx.constraintlayout.widget.ConstraintLayout>

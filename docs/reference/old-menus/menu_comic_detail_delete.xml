@@ -1,0 +1,8 @@
+<menu>
+  <item android:id="@id/action_delete_comic" android:title="@string/delete_comic" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/action_delete_child" android:title="@string/delete_child" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/action_delete_cache" android:title="@string/delete_cache" app:showAsAction="0x00000000">
+  </item>
+</menu>

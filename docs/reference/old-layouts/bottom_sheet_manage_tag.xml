@@ -1,0 +1,20 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <View android:layout_width="-1" android:layout_height="-1">
+  </View>
+  <com.google.android.material.appbar.MaterialToolbar android:id="@id/tool_bar" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0" app:navigationIcon="@drawable/ic_close">
+  </com.google.android.material.appbar.MaterialToolbar>
+  <com.google.android.material.card.MaterialCardView android:id="@id/list_ly" android:layout_width="-1" android:layout_height="0dip" android:layout_marginBottom="@dimen/padding_large" android:layout_marginHorizontal="@dimen/padding_large" app:layout_constraintBottom_toTopOf="@id/btn_group" app:layout_constraintTop_toBottomOf="@id/tool_bar" style="@style/Widget.Material3.CardView.Outlined">
+    <LinearLayout android:orientation="1" android:background="?attr/colorSurface" android:layout_width="-1" android:layout_height="-1">
+      <com.google.android.material.textview.MaterialTextView android:id="@id/title_tv" android:layout_width="-2" android:layout_height="-2" android:layout_margin="@dimen/padding_large" android:text="@string/current_tag" android:layout_marginVertical="@dimen/padding_medium" style="@style/TextAppearance.Material3.TitleMedium">
+      </com.google.android.material.textview.MaterialTextView>
+      <androidx.recyclerview.widget.RecyclerView android:id="@id/list_v" android:layout_width="-1" android:layout_height="-1">
+      </androidx.recyclerview.widget.RecyclerView>
+    </LinearLayout>
+  </com.google.android.material.card.MaterialCardView>
+  <com.google.android.material.button.MaterialButtonGroup android:id="@id/btn_group" android:layout_width="-2" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="@id/list_ly">
+    <com.google.android.material.button.MaterialButton android:id="@id/add_tag_btn" android:layout_width="-2" android:layout_height="-2" android:text="@string/tag_setting_add_tag" style="@style/Widget.Material3Expressive.Button.OutlinedButton">
+    </com.google.android.material.button.MaterialButton>
+    <com.google.android.material.button.MaterialButton android:id="@id/select_btn" android:layout_width="-2" android:layout_height="-2" android:text="@string/select_tag" style="@style/Widget.Material3Expressive.Button">
+    </com.google.android.material.button.MaterialButton>
+  </com.google.android.material.button.MaterialButtonGroup>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,14 @@
+<androidx.core.widget.NestedScrollView android:layout_width="-1" android:layout_height="-1">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/app_icon_iv" android:layout_width="90dip" android:layout_height="90dip" android:layout_marginTop="@dimen/padding_large_large" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/color_icon" style="@style/MHImage">
+    </androidx.appcompat.widget.AppCompatImageView>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/list_view" android:layout_width="0dip" android:layout_height="-1" android:layout_marginTop="@dimen/padding_large_large" android:nestedScrollingEnabled="false" android:layout_marginHorizontal="@dimen/padding_large" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/app_icon_iv" app:layout_constraintWidth_max="@dimen/pad_ui_max_width">
+    </androidx.recyclerview.widget.RecyclerView>
+    <com.google.android.material.button.MaterialButtonGroup android:gravity="0x00000001" android:id="@id/btn_group" android:layout_width="0dip" android:layout_height="-2" android:paddingVertical="@dimen/padding_large" app:layout_constraintEnd_toEndOf="@id/list_view" app:layout_constraintStart_toStartOf="@id/list_view" app:layout_constraintTop_toBottomOf="@id/list_view">
+      <com.google.android.material.button.MaterialButton android:layout_gravity="0x00000001" android:id="@id/qq_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_qq" app:iconSize="35dip" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:layout_gravity="0x00000001" android:id="@id/web_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_web" app:iconSize="35dip" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+    </com.google.android.material.button.MaterialButtonGroup>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

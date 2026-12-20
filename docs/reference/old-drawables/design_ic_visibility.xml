@@ -1,0 +1,4 @@
+<vector android:height="24dip" android:width="24dip" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="@android:color/black" android:pathData="@string/path_password_eye">
+  </path>
+</vector>

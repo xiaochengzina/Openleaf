@@ -1,0 +1,16 @@
+<layer-list>
+  <item android:gravity="0x00000077">
+    <color android:color="?attr/windowSplashScreenBackground">
+    </color>
+  </item>
+  <item android:gravity="0x00000011" android:height="@dimen/splashscreen_icon_size_no_background" android:width="@dimen/splashscreen_icon_size_no_background" android:drawable="?attr/windowSplashScreenAnimatedIcon">
+  </item>
+  <item android:gravity="0x00000011" android:height="@dimen/splashscreen_icon_mask_size_no_background" android:width="@dimen/splashscreen_icon_mask_size_no_background">
+    <shape android:shape="1">
+      <solid android:color="@android:color/transparent">
+      </solid>
+      <stroke android:width="@dimen/splashscreen_icon_mask_stroke_no_background" android:color="?attr/windowSplashScreenBackground">
+      </stroke>
+    </shape>
+  </item>
+</layer-list>

@@ -1,0 +1,10 @@
+<LinearLayout android:orientation="0" android:id="@id/month_navigation_bar" android:paddingTop="@dimen/mtrl_calendar_navigation_top_padding" android:paddingBottom="@dimen/mtrl_calendar_navigation_bottom_padding" android:layout_width="-1" android:layout_height="-2">
+  <FrameLayout android:layout_width="0dip" android:layout_height="-1" android:layout_weight="1">
+    <com.google.android.material.button.MaterialButton android:gravity="0x00800013" android:layout_gravity="0x00800003" android:id="@id/month_navigation_fragment_toggle" android:layout_width="-2" android:layout_height="@dimen/mtrl_calendar_navigation_height" android:insetTop="0dip" android:insetBottom="0dip" android:accessibilityLiveRegion="1" app:icon="@drawable/material_ic_menu_arrow_down_black_24dp" app:iconGravity="0x00000004" app:iconPadding="4dip" style="?attr/materialCalendarYearNavigationButton">
+    </com.google.android.material.button.MaterialButton>
+  </FrameLayout>
+  <com.google.android.material.button.MaterialButton android:gravity="0x00000011" android:id="@id/month_navigation_previous" android:layout_width="@dimen/mtrl_min_touch_target_size" android:layout_height="@dimen/mtrl_calendar_navigation_height" android:insetTop="0dip" android:insetBottom="0dip" android:contentDescription="@string/mtrl_picker_a11y_prev_month" app:icon="@drawable/material_ic_keyboard_arrow_previous_black_24dp" style="?attr/materialCalendarMonthNavigationButton">
+  </com.google.android.material.button.MaterialButton>
+  <com.google.android.material.button.MaterialButton android:gravity="0x00000011" android:id="@id/month_navigation_next" android:layout_width="@dimen/mtrl_min_touch_target_size" android:layout_height="@dimen/mtrl_calendar_navigation_height" android:insetTop="0dip" android:insetBottom="0dip" android:contentDescription="@string/mtrl_picker_a11y_next_month" app:icon="@drawable/material_ic_keyboard_arrow_next_black_24dp" style="?attr/materialCalendarMonthNavigationButton">
+  </com.google.android.material.button.MaterialButton>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<com.google.android.material.textfield.TextInputLayout android:layout_width="-2" android:layout_height="-2" app:errorIconDrawable="@null" app:hintEnabled="false">
+  <com.google.android.material.textfield.TextInputEditText android:layout_width="@dimen/material_clock_display_width" android:layout_height="@dimen/material_clock_display_height" android:textCursorDrawable="@drawable/material_cursor_drawable">
+  </com.google.android.material.textfield.TextInputEditText>
+  <TextView android:id="@id/material_label" android:focusable="false" android:layout_width="@dimen/material_clock_display_width" android:layout_height="-2">
+  </TextView>
+</com.google.android.material.textfield.TextInputLayout>

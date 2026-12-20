@@ -1,0 +1,22 @@
+<LinearLayout android:orientation="0" android:id="@id/search_bar" android:layout_width="-1" android:layout_height="-1">
+  <TextView android:textAppearance="?0x01010041" android:textColor="?0x01010036" android:gravity="0x00000010" android:id="@id/search_badge" android:visibility="2" android:layout_width="-2" android:layout_height="-1" android:layout_marginBottom="2dip" android:drawablePadding="0dip">
+  </TextView>
+  <ImageView android:layout_gravity="0x00000010" android:id="@id/search_button" android:focusable="true" android:layout_width="-2" android:layout_height="-1" android:contentDescription="@string/abc_searchview_description_search" style="?attr/actionButtonStyle">
+  </ImageView>
+  <LinearLayout android:orientation="0" android:id="@id/search_edit_frame" android:layout_width="-2" android:layout_height="-1" android:layout_marginLeft="8dip" android:layout_marginRight="8dip" android:layout_weight="1" android:layoutDirection="3">
+    <ImageView android:layout_gravity="0x00000010" android:id="@id/search_mag_icon" android:visibility="2" android:layout_width="@dimen/abc_dropdownitem_icon_width" android:layout_height="-2" android:scaleType="7" style="@style/RtlOverlay.Widget.AppCompat.SearchView.MagIcon">
+    </ImageView>
+    <LinearLayout android:layout_gravity="0x00000010" android:orientation="0" android:id="@id/search_plate" android:layout_width="-2" android:layout_height="-1" android:layout_weight="1">
+      <view android:ellipsize="3" android:layout_gravity="0x00000010" android:id="@id/search_src_text" android:background="@null" android:paddingLeft="@dimen/abc_dropdownitem_text_padding_left" android:paddingRight="@dimen/abc_dropdownitem_text_padding_right" android:layout_width="0dip" android:layout_height="36dip" android:singleLine="true" android:layout_weight="1" android:inputType="0x00090001" android:dropDownAnchor="@id/search_edit_frame" android:imeOptions="0x00000003" android:dropDownHeight="-2" android:dropDownHorizontalOffset="0dip" android:dropDownVerticalOffset="0dip" class="androidx.appcompat.widget.SearchView$SearchAutoComplete">
+      </view>
+      <ImageView android:layout_gravity="0x00000010" android:id="@id/search_close_btn" android:background="?attr/selectableItemBackgroundBorderless" android:paddingLeft="8dip" android:paddingRight="8dip" android:focusable="true" android:layout_width="-2" android:layout_height="-1" android:contentDescription="@string/abc_searchview_description_clear">
+      </ImageView>
+    </LinearLayout>
+    <LinearLayout android:orientation="0" android:id="@id/submit_area" android:layout_width="-2" android:layout_height="-1">
+      <ImageView android:layout_gravity="0x00000010" android:id="@id/search_go_btn" android:background="?attr/selectableItemBackgroundBorderless" android:paddingLeft="16dip" android:paddingRight="16dip" android:focusable="true" android:visibility="2" android:layout_width="-2" android:layout_height="-1" android:contentDescription="@string/abc_searchview_description_submit">
+      </ImageView>
+      <ImageView android:layout_gravity="0x00000010" android:id="@id/search_voice_btn" android:background="?attr/selectableItemBackgroundBorderless" android:paddingLeft="16dip" android:paddingRight="16dip" android:focusable="true" android:visibility="2" android:layout_width="-2" android:layout_height="-1" android:contentDescription="@string/abc_searchview_description_voice">
+      </ImageView>
+    </LinearLayout>
+  </LinearLayout>
+</LinearLayout>

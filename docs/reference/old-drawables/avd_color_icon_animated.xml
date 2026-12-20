@@ -1,0 +1,14 @@
+<animated-vector android:drawable="@drawable/ic_color_icon_stroked">
+  <target android:name="path_1" android:animation="@0x7f080000">
+  </target>
+  <target android:name="path_2" android:animation="@drawable/$avd_color_icon_animated__1">
+  </target>
+  <target android:name="path_4" android:animation="@drawable/$avd_color_icon_animated__2">
+  </target>
+  <target android:name="path_5" android:animation="@drawable/$avd_color_icon_animated__3">
+  </target>
+  <target android:name="path_3_1" android:animation="@drawable/$avd_color_icon_animated__4">
+  </target>
+  <target android:name="path_3_2" android:animation="@drawable/$avd_color_icon_animated__5">
+  </target>
+</animated-vector>

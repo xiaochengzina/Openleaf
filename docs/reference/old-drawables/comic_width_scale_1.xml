@@ -1,0 +1,18 @@
+<vector android:height="600dip" android:width="300dip" android:viewportWidth="300" android:viewportHeight="600">
+  <path android:fillColor="#FF000000" android:pathData="M0,0h300v130h-300z">
+  </path>
+  <path android:fillColor="#FF000000" android:pathData="M0,470h300v130h-300z">
+  </path>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M0,130 h300 v340 h-300 z">
+  </path>
+  <path android:fillColor="#FFFFFFFF" android:pathData="M30,156.39h240v287.22h-240z" android:strokeColor="#FF000000" android:strokeWidth="2">
+  </path>
+  <path android:fillColor="#00000000" android:pathData="M42.03,194.87a28.5,19.5 0,1 0,57 0a28.5,19.5 0,1 0,-57 0z" android:strokeColor="#FF000000" android:strokeWidth="2">
+  </path>
+  <path android:fillColor="#00000000" android:pathData="M55.55,185.86L79,185.86" android:strokeColor="#FF000000" android:strokeWidth="2">
+  </path>
+  <path android:fillColor="#00000000" android:pathData="M55.55,195.11L74,195.11" android:strokeColor="#FF000000" android:strokeWidth="2">
+  </path>
+  <path android:fillColor="#00000000" android:pathData="M55.55,203.36L70,203.36" android:strokeColor="#FF000000" android:strokeWidth="2">
+  </path>
+</vector>

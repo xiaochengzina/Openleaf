@@ -1,0 +1,16 @@
+<com.google.android.material.card.MaterialCardView android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_large" app:layout_constraintTop_toTopOf="0" style="?attr/materialCardViewFilledStyle">
+  <androidx.constraintlayout.widget.ConstraintLayout android:paddingTop="@dimen/padding_large" android:paddingBottom="@dimen/padding_medium" android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large">
+    <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/note_tv" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" app:layout_constraintTop_toTopOf="0" style="?attr/textAppearanceTitleMedium">
+    </com.google.android.material.textview.MaterialTextView>
+    <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/child_tv" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" android:maxLines="1" app:layout_constraintTop_toBottomOf="@id/note_tv" style="?attr/textAppearanceBodyMedium">
+    </com.google.android.material.textview.MaterialTextView>
+    <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/page_tv" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_small" android:maxLines="1" app:layout_constraintTop_toBottomOf="@id/child_tv" style="?attr/textAppearanceBodyMedium">
+    </com.google.android.material.textview.MaterialTextView>
+    <com.google.android.material.button.MaterialButtonToggleGroup android:gravity="0x00000010" android:id="@id/split_btn" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" android:spacing="@dimen/padding_small" app:innerCornerSize="@dimen/padding_medium" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toBottomOf="@id/page_tv">
+      <com.google.android.material.button.MaterialButton android:id="@id/edit_btn" android:layout_width="-2" android:layout_height="-2" android:text="@string/edit_note" android:backgroundTint="?attr/colorSurfaceContainerLow" style="?attr/materialSplitButtonLeadingFilledTonalStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:gravity="0x00000011" android:id="@id/delete_btn" android:layout_width="-2" android:layout_height="-2" android:minWidth="48dip" android:backgroundTint="?attr/colorSurfaceContainerLow" app:icon="@drawable/ic_delete" style="?attr/materialSplitButtonIconFilledTonalStyle">
+      </com.google.android.material.button.MaterialButton>
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

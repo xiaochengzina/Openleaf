@@ -1,0 +1,2 @@
+<objectAnimator android:interpolator="?attr/motionEasingEmphasizedAccelerateInterpolator" android:duration="@integer/m3_sys_motion_duration_short3" android:valueFrom="1" android:valueTo="0.6" android:valueType="0" android:propertyName="scaleY">
+</objectAnimator>

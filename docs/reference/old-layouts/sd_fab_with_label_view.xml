@@ -1,0 +1,6 @@
+<merge>
+  <com.google.android.material.chip.Chip android:layout_gravity="0x00000010" android:id="@id/sd_chip" android:layout_width="-2" android:layout_height="-2" app:ensureMinTouchTargetSize="true" style="@style/SpeedDial.FabLabelStyle">
+  </com.google.android.material.chip.Chip>
+  <com.google.android.material.floatingactionbutton.FloatingActionButton android:layout_gravity="0x00800015" android:id="@id/sd_fab" android:layout_width="-2" android:layout_height="-2" app:fabSize="1" app:tint="@null" app:useCompatPadding="true">
+  </com.google.android.material.floatingactionbutton.FloatingActionButton>
+</merge>

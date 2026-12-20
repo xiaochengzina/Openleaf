@@ -1,0 +1,2 @@
+<com.google.android.material.materialswitch.MaterialSwitch android:layout_gravity="0x00000010" android:id="@id/switch_v" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="-2" android:layout_height="-2">
+</com.google.android.material.materialswitch.MaterialSwitch>

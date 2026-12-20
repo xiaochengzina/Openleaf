@@ -1,0 +1,2 @@
+<androidx.appcompat.view.menu.ActionMenuItemView android:textAppearance="?attr/actionMenuTextAppearance" android:textColor="?attr/actionMenuTextColor" android:gravity="0x00000011" android:layout_gravity="0x00000011" android:paddingLeft="8dip" android:paddingTop="4dip" android:paddingRight="8dip" android:paddingBottom="4dip" android:focusable="true" android:layout_width="-2" android:layout_height="-2" style="?attr/actionButtonStyle">
+</androidx.appcompat.view.menu.ActionMenuItemView>

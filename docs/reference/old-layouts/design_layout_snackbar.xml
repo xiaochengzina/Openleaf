@@ -1,0 +1,2 @@
+<view android:theme="@style/ThemeOverlay.AppCompat.Dark" android:layout_gravity="0x00000050" android:layout_width="-1" android:layout_height="-2" class="com.google.android.material.snackbar.Snackbar$SnackbarLayout" style="@style/Widget.Design.Snackbar">
+</view>

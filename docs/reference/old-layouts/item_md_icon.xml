@@ -1,0 +1,2 @@
+<androidx.appcompat.widget.AppCompatImageView android:layout_gravity="0x00000010" android:id="@id/ic_iv" android:visibility="2" android:layout_width="24dip" android:layout_height="24dip" android:layout_marginEnd="@dimen/padding_large">
+</androidx.appcompat.widget.AppCompatImageView>

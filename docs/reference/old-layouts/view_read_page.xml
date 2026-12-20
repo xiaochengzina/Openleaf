@@ -1,0 +1,4 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="0x00000050" android:layout_width="-1" android:layout_height="50dip" android:paddingHorizontal="@dimen/padding_large_large">
+  <com.mhdh.mh_ark.widget.view.MHStrokedTextView android:ellipsize="3" android:id="@id/page_tv" android:layout_width="-2" android:layout_height="-2" android:maxLines="1" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.TitleSmall.Emphasized">
+  </com.mhdh.mh_ark.widget.view.MHStrokedTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

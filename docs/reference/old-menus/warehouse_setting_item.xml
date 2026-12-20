@@ -1,0 +1,8 @@
+<menu>
+  <item android:id="@id/remove_loc" android:title="@string/warehouse_setting_item_remove_loc" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/config_loc" android:title="@string/warehouse_setting_item_config_loc" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/hide_loc" android:title="@string/warehouse_setting_item_hide_loc" app:showAsAction="0x00000000">
+  </item>
+</menu>

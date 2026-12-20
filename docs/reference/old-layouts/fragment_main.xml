@@ -1,0 +1,12 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1">
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000010" android:id="@id/list_title_tv" android:layout_width="-2" android:layout_height="@dimen/toolBarHeight" android:includeFontPadding="false" android:layout_marginStart="@dimen/padding_large" app:layout_constraintEnd_toStartOf="@id/count_tv" app:layout_constraintHorizontal_bias="0" app:layout_constraintHorizontal_chainStyle="2" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/TextAppearance.Material3.TitleLarge">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:id="@id/count_tv" android:background="@drawable/count_background" android:padding="@dimen/padding_small" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:includeFontPadding="false" android:layout_marginStart="@dimen/padding_medium" app:layout_constraintBottom_toBottomOf="@id/list_title_tv" app:layout_constraintEnd_toStartOf="@id/list_more_bt" app:layout_constraintStart_toEndOf="@id/list_title_tv" app:layout_constraintTop_toTopOf="@id/list_title_tv" style="@style/TextAppearance.Material3.BodyMedium">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.button.MaterialButton android:id="@id/list_more_bt" android:layout_width="-2" android:layout_height="-2" android:layout_marginEnd="20dip" app:icon="@drawable/ic_more" app:iconTint="?attr/colorControlNormal" app:layout_constraintBottom_toBottomOf="@id/list_title_tv" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="@id/list_title_tv" style="?attr/materialIconButtonStyle">
+  </com.google.android.material.button.MaterialButton>
+  <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/refresh_ly" android:layout_width="-1" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintTop_toBottomOf="@id/list_title_tv">
+    <com.mhdh.mh_ark.widget.view.comic.BaseComicListView android:id="@id/list_view" android:layout_width="-1" android:layout_height="-1" app:isInitShowType="false">
+    </com.mhdh.mh_ark.widget.view.comic.BaseComicListView>
+  </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

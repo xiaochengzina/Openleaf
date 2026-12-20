@@ -1,0 +1,2 @@
+<View android:id="@id/badge_v" android:layout_width="30dip" android:layout_height="-1">
+</View>

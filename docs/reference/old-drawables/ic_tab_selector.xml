@@ -1,0 +1,6 @@
+<selector>
+  <item android:state_checked="false" android:drawable="@drawable/ic_tab">
+  </item>
+  <item android:state_checked="true" android:drawable="@drawable/ic_tab_f">
+  </item>
+</selector>

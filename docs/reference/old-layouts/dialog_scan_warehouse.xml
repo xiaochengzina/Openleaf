@@ -1,0 +1,10 @@
+<RadioGroup android:orientation="1" android:paddingTop="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.radiobutton.MaterialRadioButton android:id="@id/scan_level_1_bt" android:layout_width="-1" android:layout_height="-2" android:checked="true" android:text="@string/warehouse_scan_level_1" android:layout_marginHorizontal="@dimen/padding_large">
+  </com.google.android.material.radiobutton.MaterialRadioButton>
+  <com.google.android.material.radiobutton.MaterialRadioButton android:id="@id/scan_level_2_bt" android:layout_width="-1" android:layout_height="-2" android:text="@string/warehouse_scan_level_2" android:layout_marginHorizontal="@dimen/padding_large" android:layout_marginVertical="@dimen/padding_medium">
+  </com.google.android.material.radiobutton.MaterialRadioButton>
+  <com.google.android.material.radiobutton.MaterialRadioButton android:id="@id/scan_level_3_bt" android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_large" android:text="@string/warehouse_scan_level_3" android:layout_marginHorizontal="@dimen/padding_large">
+  </com.google.android.material.radiobutton.MaterialRadioButton>
+  <com.google.android.material.divider.MaterialDivider android:layout_width="-1" android:layout_height="-2">
+  </com.google.android.material.divider.MaterialDivider>
+</RadioGroup>

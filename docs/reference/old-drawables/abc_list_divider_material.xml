@@ -1,0 +1,6 @@
+<shape android:tint="?0x01010030">
+  <solid android:color="#1F000000">
+  </solid>
+  <size android:height="1dip" android:width="1dip">
+  </size>
+</shape>

@@ -1,0 +1,2 @@
+<com.google.android.material.internal.CheckableImageButton android:layout_gravity="0x00800013" android:id="@id/text_input_start_icon" android:background="?attr/actionBarItemBackground" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:minWidth="@dimen/mtrl_min_touch_target_size" android:minHeight="@dimen/mtrl_min_touch_target_size" android:layout_marginEnd="@dimen/mtrl_textinput_start_icon_margin_end">
+</com.google.android.material.internal.CheckableImageButton>

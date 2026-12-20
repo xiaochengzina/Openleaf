@@ -1,0 +1,2 @@
+<TextView android:textAppearance="?attr/textAppearanceBodyLarge" android:ellipsize="3" android:paddingLeft="16dip" android:paddingTop="13dip" android:paddingRight="16dip" android:paddingBottom="13dip" android:layout_width="-1" android:layout_height="-2" android:maxLines="1">
+</TextView>

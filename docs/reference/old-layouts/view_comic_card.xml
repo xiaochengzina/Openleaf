@@ -1,0 +1,10 @@
+<com.google.android.material.card.MaterialCardView android:id="@id/root_card" android:focusable="true" android:clickable="true" android:layout_width="-1" android:layout_height="-2" android:checkable="true" app:cardForegroundColor="@color/mh_m3_card_foreground_color" app:checkedIconTint="?attr/colorOnSecondary" style="?attr/materialCardViewFilledStyle">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+    <com.mhdh.mh_ark.widget.view.MHImageView android:id="@id/cover_iv" android:layout_width="0dip" android:layout_height="@dimen/linear_cards_height_small" app:layout_constraintDimensionRatio="0.69:1" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+    </com.mhdh.mh_ark.widget.view.MHImageView>
+    <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:id="@id/name_tv" android:layout_width="0dip" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" android:maxLines="2" android:layout_marginHorizontal="@dimen/padding_medium" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/cover_iv" app:layout_constraintTop_toTopOf="@id/cover_iv" style="?attr/textAppearanceTitleSmall">
+    </com.google.android.material.textview.MaterialTextView>
+    <TextView android:ellipsize="3" android:id="@id/history_tv" android:layout_width="0dip" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_medium" android:maxLines="1" app:layout_constraintBottom_toBottomOf="@id/cover_iv" app:layout_constraintEnd_toEndOf="@id/name_tv" app:layout_constraintStart_toStartOf="@id/name_tv" style="?attr/textAppearanceBodySmall">
+    </TextView>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

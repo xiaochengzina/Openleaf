@@ -1,0 +1,4 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?attr/colorSurfaceContainer" android:layout_width="-1" android:layout_height="-1">
+  <androidx.fragment.app.FragmentContainerView android:name="androidx.navigation.fragment.NavHostFragment" android:id="@id/setting_frame_ly" android:layout_width="-1" android:layout_height="-1" app:defaultNavHost="true" app:navGraph="@navigation/config">
+  </androidx.fragment.app.FragmentContainerView>
+</androidx.constraintlayout.widget.ConstraintLayout>

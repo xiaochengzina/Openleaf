@@ -1,0 +1,16 @@
+<menu>
+  <item android:id="@id/action_edit_name" android:title="@string/comic_name" app:showAsAction="0x00000000">
+  </item>
+  <item android:title="@string/cover" app:showAsAction="0x00000000">
+    <menu>
+      <item android:id="@id/action_update_cover" android:title="@string/update_cover" app:showAsAction="0x00000000">
+      </item>
+      <item android:id="@id/action_selected_cover" android:title="@string/selected_cover" app:showAsAction="0x00000000">
+      </item>
+    </menu>
+  </item>
+  <item android:id="@id/action_edit_summary" android:title="@string/comic_detail" app:showAsAction="0x00000000">
+  </item>
+  <item android:id="@id/action_edit_tag" android:title="@string/main_setting_tag" app:showAsAction="0x00000000">
+  </item>
+</menu>

@@ -1,0 +1,24 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:layout_width="-1" android:layout_height="-1">
+  <com.mhdh.mhview.MHView android:id="@id/mh_view" android:layout_width="-1" android:layout_height="-1">
+  </com.mhdh.mhview.MHView>
+  <com.mhdh.mh_ark.widget.view.MHReadPageView android:id="@id/read_page_view" android:layout_width="-1" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0">
+  </com.mhdh.mh_ark.widget.view.MHReadPageView>
+  <com.mhdh.mh_ark.widget.view.MHClickFlipTipView android:id="@id/click_flip_tip_view" android:visibility="2" android:layout_width="-1" android:layout_height="-1">
+  </com.mhdh.mh_ark.widget.view.MHClickFlipTipView>
+  <com.mhdh.mh_ark.widget.view.MHReadUtilView android:id="@id/read_util_view" android:layout_width="-1" android:layout_height="-2" android:layout_marginHorizontal="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="0">
+  </com.mhdh.mh_ark.widget.view.MHReadUtilView>
+  <com.google.android.material.appbar.AppBarLayout android:id="@id/bar_layout" android:fitsSystemWindows="true" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@id/tool_bar" android:layout_width="-1" android:layout_height="?attr/actionBarSize" app:navigationIcon="@drawable/ic_back" app:navigationIconTint="?attr/colorOnSurface">
+    </com.google.android.material.appbar.MaterialToolbar>
+  </com.google.android.material.appbar.AppBarLayout>
+  <com.google.android.material.floatingtoolbar.FloatingToolbarLayout android:id="@id/floating_toolbar" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_large" app:layout_constraintBottom_toBottomOf="@id/mh_view" app:layout_constraintStart_toStartOf="@id/mh_view" app:layout_constraintTop_toTopOf="@id/mh_view">
+    <com.google.android.material.overflow.OverflowLinearLayout android:layout_gravity="0x00000011" android:orientation="1" android:id="@id/floating_toolbar_child" android:layout_width="-2" android:layout_height="-2">
+      <com.google.android.material.button.MaterialButton android:id="@id/lock_btn" android:layout_width="-2" android:layout_height="-2" android:checkable="true" app:icon="@drawable/ic_lock_open" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+    </com.google.android.material.overflow.OverflowLinearLayout>
+  </com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
+  <androidx.constraintlayout.widget.Group android:id="@id/ui_group" android:visibility="2" android:layout_width="-2" android:layout_height="-2" app:constraint_referenced_ids="bar_layout,read_util_view">
+  </androidx.constraintlayout.widget.Group>
+  <androidx.constraintlayout.widget.Guideline android:orientation="0" android:id="@id/info_ly_guide_line" android:layout_width="-2" android:layout_height="-2" app:layout_constraintGuide_percent="0.85">
+  </androidx.constraintlayout.widget.Guideline>
+</androidx.constraintlayout.widget.ConstraintLayout>

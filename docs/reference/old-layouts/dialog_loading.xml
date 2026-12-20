@@ -1,0 +1,4 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.loadingindicator.LoadingIndicator android:layout_width="-2" android:layout_height="-2" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="@style/Widget.Material3.LoadingIndicator.Contained">
+  </com.google.android.material.loadingindicator.LoadingIndicator>
+</androidx.constraintlayout.widget.ConstraintLayout>

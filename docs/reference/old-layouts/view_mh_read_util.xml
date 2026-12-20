@@ -1,0 +1,18 @@
+<com.google.android.material.card.MaterialCardView android:clipChildren="false" android:layout_width="-1" android:layout_height="-2" app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" style="@style/Widget.Material3.CardView.Outlined">
+  <LinearLayout android:orientation="1" android:clipChildren="false" android:layout_width="-1" android:layout_height="-2">
+    <com.google.android.material.slider.Slider android:id="@id/slider" android:layout_width="-1" android:layout_height="-2" android:stepSize="1">
+    </com.google.android.material.slider.Slider>
+    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="0" android:layout_width="-1" android:layout_height="-2">
+      <com.google.android.material.button.MaterialButton android:id="@id/pre_page_bt" android:layout_width="-2" android:layout_height="-2" android:layout_marginStart="@dimen/padding_large" app:icon="@drawable/ic_first_page" app:iconTint="?attr/colorOnSurface" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:id="@id/next_page_bt" android:layout_width="-2" android:layout_height="-2" android:layout_marginEnd="@dimen/padding_large" app:icon="@drawable/ic_last_page" app:iconTint="?attr/colorOnSurface" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:id="@id/setting_bt" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_setting" app:iconTint="?attr/colorOnSurface" app:layout_constraintEnd_toStartOf="@id/add_bookmark_bt" app:layout_constraintStart_toEndOf="@id/pre_page_bt" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:id="@id/add_bookmark_bt" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_add_bookmark" app:iconTint="?attr/colorOnSurface" app:layout_constraintEnd_toStartOf="@id/child_list_bt" app:layout_constraintStart_toEndOf="@id/setting_bt" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+      <com.google.android.material.button.MaterialButton android:id="@id/child_list_bt" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_comic_list" app:iconTint="?attr/colorOnSurface" app:layout_constraintEnd_toStartOf="@id/next_page_bt" app:layout_constraintStart_toEndOf="@id/add_bookmark_bt" app:layout_constraintTop_toTopOf="0" style="?attr/materialIconButtonStyle">
+      </com.google.android.material.button.MaterialButton>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

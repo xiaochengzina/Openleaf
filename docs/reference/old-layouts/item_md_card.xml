@@ -1,0 +1,12 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large">
+  <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.divider.MaterialDivider>
+  <com.google.android.material.button.MaterialButtonToggleGroup android:gravity="0x00000010" android:id="@id/split_btn" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" app:innerCornerSize="@dimen/padding_medium" app:layout_constraintEnd_toEndOf="0" app:layout_constraintTop_toBottomOf="@id/line_v">
+    <com.google.android.material.button.MaterialButton android:id="@id/left_btn" android:layout_width="-2" android:layout_height="-2" style="?attr/materialSplitButtonLeadingFilledStyle">
+    </com.google.android.material.button.MaterialButton>
+    <com.google.android.material.button.MaterialButton android:id="@id/more_btn" android:layout_width="-2" android:layout_height="-2" app:icon="@drawable/ic_more" style="?attr/materialSplitButtonLeadingFilledStyle">
+    </com.google.android.material.button.MaterialButton>
+  </com.google.android.material.button.MaterialButtonToggleGroup>
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/icon_iv" android:visibility="2" android:layout_width="-2" android:layout_height="0dip" app:layout_constraintBottom_toBottomOf="@id/split_btn" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="@id/split_btn">
+  </androidx.appcompat.widget.AppCompatImageView>
+</androidx.constraintlayout.widget.ConstraintLayout>

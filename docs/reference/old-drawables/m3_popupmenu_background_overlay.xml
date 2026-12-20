@@ -1,0 +1,8 @@
+<shape>
+  <solid android:color="?attr/colorSurfaceContainer">
+  </solid>
+  <corners android:topLeftRadius="4dip" android:topRightRadius="4dip" android:bottomLeftRadius="4dip" android:bottomRightRadius="4dip">
+  </corners>
+  <padding android:top="8dip" android:bottom="8dip">
+  </padding>
+</shape>

@@ -1,0 +1,6 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?0x0101030e" android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/list_item_margin_horizontal" android:paddingVertical="@dimen/padding_large">
+  <com.google.android.material.textview.MaterialTextView android:textAppearance="?0x0101039e" android:ellipsize="4" android:id="@id/title_tv" android:layout_width="-1" android:layout_height="-2" android:singleLine="true" app:layout_constraintTop_toTopOf="0">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:textColor="?0x01010038" android:layout_gravity="0x00800003" android:id="@id/summary_tv" android:layout_width="-1" android:layout_height="-2" android:maxLines="10" android:layout_below="@0x01020016" android:textAlignment="5" android:layout_alignStart="@0x01020016" app:layout_constraintTop_toBottomOf="@id/title_tv" style="@style/PreferenceSummaryTextStyle">
+  </com.google.android.material.textview.MaterialTextView>
+</androidx.constraintlayout.widget.ConstraintLayout>

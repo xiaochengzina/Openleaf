@@ -1,0 +1,16 @@
+<LinearLayout android:orientation="1" android:paddingBottom="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/drag_handle" android:layout_width="-1" android:layout_height="-2">
+  </com.google.android.material.bottomsheet.BottomSheetDragHandleView>
+  <com.mhdh.mh_ark.widget.view.MHComicCard android:id="@id/comic_card" android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large">
+  </com.mhdh.mh_ark.widget.view.MHComicCard>
+  <com.google.android.material.divider.MaterialDivider android:id="@id/line_v" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large">
+  </com.google.android.material.divider.MaterialDivider>
+  <androidx.recyclerview.widget.RecyclerView android:id="@id/list_v" android:padding="@dimen/padding_large" android:layout_width="-1" android:layout_height="0dip" android:layout_weight="1">
+  </androidx.recyclerview.widget.RecyclerView>
+  <com.google.android.material.button.MaterialButtonGroup android:layout_gravity="0x00800005" android:layout_width="-2" android:layout_height="-2" android:layout_marginEnd="@dimen/padding_large">
+    <com.google.android.material.button.MaterialButton android:id="@id/delete_comic_history_btn" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:text="@string/delete_comic_history" style="@style/Widget.Material3Expressive.Button.OutlinedButton">
+    </com.google.android.material.button.MaterialButton>
+    <com.google.android.material.button.MaterialButton android:id="@id/delete_comic_btn" android:layout_width="-2" android:layout_height="-2" android:text="@string/delete_comic" style="@style/Widget.Material3Expressive.Button">
+    </com.google.android.material.button.MaterialButton>
+  </com.google.android.material.button.MaterialButtonGroup>
+</LinearLayout>

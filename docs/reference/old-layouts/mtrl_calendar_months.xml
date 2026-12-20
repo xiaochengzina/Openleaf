@@ -1,0 +1,2 @@
+<androidx.recyclerview.widget.RecyclerView android:id="@id/mtrl_calendar_months" android:layout_width="-1" android:layout_height="-1" android:listSelector="@android:color/transparent">
+</androidx.recyclerview.widget.RecyclerView>

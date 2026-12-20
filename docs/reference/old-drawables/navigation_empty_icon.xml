@@ -1,0 +1,6 @@
+<shape android:shape="0">
+  <solid android:color="@android:color/transparent">
+  </solid>
+  <size android:height="@dimen/design_navigation_icon_size" android:width="@dimen/design_navigation_icon_size">
+  </size>
+</shape>

@@ -53,6 +53,18 @@ Then:
 ./gradlew :app:assembleDebug
 ```
 
+## Documentation
+
+| File | What it holds |
+|---|---|
+| [`docs/HANDOVER.md`](docs/HANDOVER.md) | Everything a new maintainer needs that is not derivable from the code: build-environment quirks, the verification standard used below, tooling, deliberate refusals, known gaps |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md) | Per-feature verification log, with the measured numbers behind each claim, plus the pitfalls already fixed |
+| [`docs/UI_PARITY.md`](docs/UI_PARITY.md) | Design tokens and screen structure extracted from the original app, and the deviations kept on purpose |
+| [`docs/RELEASE.md`](docs/RELEASE.md) | Release build, signing, and what still needs a human |
+| [`docs/UX_SPEC.md`](docs/UX_SPEC.md) | Behaviour checklist for the reading experience |
+| `docs/reference/` | Decoded layouts, menus and vector drawables from the original APK — the ground truth behind `UI_PARITY.md` |
+| `tools/` | Scripts that produced all of the above, plus the on-device regression harness |
+
 ## Layout of the source tree
 
 ```
@@ -61,7 +73,9 @@ app/src/main/java/com/openleaf/reader/
   reader/   Reading configuration and the page engine
   scan/     Library scanning (folder trees, archives)
   ui/       Compose screens: home, detail, settings, reader
-docs/       UX parity checklist and extracted design tokens
+tools/      Resource decoders, geometry measurement, device regression scripts
+docs/       Handover, verification log, UI parity, release notes
+docs/reference/  Decoded layouts / menus / drawables from the original APK
 ```
 
 ## Licence

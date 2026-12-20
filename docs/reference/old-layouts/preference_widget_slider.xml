@@ -1,0 +1,8 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:gravity="0x00000010" android:background="?0x0101030e" android:clipChildren="false" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2" android:baselineAligned="false" android:minHeight="?0x01010387">
+  <TextView android:textAppearance="?0x0101039e" android:ellipsize="4" android:id="@0x01020016" android:layout_width="0dip" android:layout_height="-2" android:layout_marginTop="8dip" android:singleLine="true" android:layout_marginStart="?0x010103bd" android:layout_marginEnd="?0x010103be" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+  </TextView>
+  <TextView android:textColor="?0x01010038" android:layout_gravity="0x00800003" android:id="@0x01020010" android:layout_width="0dip" android:layout_height="-2" android:maxLines="4" android:textAlignment="5" app:layout_constraintEnd_toEndOf="@0x01020016" app:layout_constraintStart_toStartOf="@0x01020016" app:layout_constraintTop_toBottomOf="@0x01020016" style="@style/PreferenceSummaryTextStyle">
+  </TextView>
+  <com.google.android.material.slider.Slider android:id="@id/slider_view" android:background="@null" android:paddingTop="@dimen/preference_seekbar_padding_vertical" android:paddingBottom="@dimen/preference_seekbar_padding_vertical" android:layout_width="-1" android:layout_height="-2" android:paddingStart="@dimen/preference_seekbar_padding_horizontal" android:paddingEnd="@dimen/preference_seekbar_padding_horizontal" app:layout_constraintTop_toBottomOf="@0x01020010">
+  </com.google.android.material.slider.Slider>
+</androidx.constraintlayout.widget.ConstraintLayout>

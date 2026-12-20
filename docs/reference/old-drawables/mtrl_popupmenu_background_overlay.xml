@@ -1,0 +1,20 @@
+<layer-list>
+  <item>
+    <shape>
+      <solid android:color="?attr/colorSurface">
+      </solid>
+      <corners android:topLeftRadius="4dip" android:topRightRadius="4dip" android:bottomLeftRadius="4dip" android:bottomRightRadius="4dip">
+      </corners>
+    </shape>
+  </item>
+  <item>
+    <shape>
+      <solid android:color="@color/mtrl_popupmenu_overlay_color">
+      </solid>
+      <corners android:topLeftRadius="4dip" android:topRightRadius="4dip" android:bottomLeftRadius="4dip" android:bottomRightRadius="4dip">
+      </corners>
+      <padding android:top="8dip" android:bottom="8dip">
+      </padding>
+    </shape>
+  </item>
+</layer-list>

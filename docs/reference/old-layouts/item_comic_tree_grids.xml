@@ -1,0 +1,10 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+  <com.google.android.material.card.MaterialCardView android:id="@id/card_v" android:focusable="true" android:clickable="true" android:layout_width="-1" android:layout_height="-2" android:checkable="true" app:cardForegroundColor="@color/mh_m3_card_foreground_color" app:checkedIconTint="?attr/colorOnSecondary" app:layout_constraintTop_toTopOf="0" style="@style/Widget.Material3.CardView.Filled">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+      <com.mhdh.mh_ark.widget.view.MHImageView android:id="@id/cover_iv" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0" app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Medium">
+      </com.mhdh.mh_ark.widget.view.MHImageView>
+      <com.google.android.material.textview.MaterialTextView android:ellipsize="4" android:gravity="0x00000011" android:id="@id/name_tv" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="-1" android:layout_height="45dip" android:maxLines="1" android:singleLine="true" android:includeFontPadding="false" android:marqueeRepeatLimit="1" android:paddingHorizontal="@dimen/padding_small" app:layout_constraintTop_toBottomOf="@id/cover_iv" style="?attr/textAppearanceTitleSmall">
+      </com.google.android.material.textview.MaterialTextView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

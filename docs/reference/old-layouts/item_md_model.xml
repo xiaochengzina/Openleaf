@@ -1,0 +1,18 @@
+<com.google.android.material.listitem.ListItemLayout android:layout_width="-1" android:layout_height="-2" android:layout_marginBottom="@dimen/padding_large">
+  <com.google.android.material.listitem.ListItemCardView android:layout_width="-1" android:layout_height="-2" style="?attr/listItemCardViewSegmentedStyle">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-2">
+      <com.google.android.material.card.MaterialCardView android:id="@id/left_card" android:layout_width="80dip" android:layout_height="160dip" android:layout_marginEnd="@dimen/padding_large_large" app:cardCornerRadius="16dip" app:cardElevation="0dip" app:layout_constraintEnd_toStartOf="@id/right_card" app:layout_constraintHorizontal_chainStyle="2" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:layout_goneMarginEnd="0dip" app:strokeColor="?attr/colorOutline" app:strokeWidth="@dimen/padding_small">
+        <FrameLayout android:id="@id/left_show_ly" android:layout_width="-1" android:layout_height="-1">
+        </FrameLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.card.MaterialCardView android:id="@id/right_card" android:visibility="2" android:layout_width="80dip" android:layout_height="160dip" app:cardCornerRadius="16dip" app:cardElevation="0dip" app:layout_constraintBottom_toBottomOf="@id/left_card" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@id/left_card" app:layout_constraintTop_toTopOf="@id/left_card" app:strokeColor="?attr/colorOutline" app:strokeWidth="@dimen/padding_small">
+        <FrameLayout android:id="@id/right_show_ly" android:layout_width="-1" android:layout_height="-1">
+        </FrameLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.textview.MaterialTextView android:gravity="0x00000001" android:id="@id/left_tv" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:layout_constraintEnd_toEndOf="@id/left_card" app:layout_constraintStart_toStartOf="@id/left_card" app:layout_constraintTop_toBottomOf="@id/left_card" style="@style/TextAppearance.Material3.BodySmall">
+      </com.google.android.material.textview.MaterialTextView>
+      <com.google.android.material.textview.MaterialTextView android:gravity="0x00000001" android:id="@id/right_tv" android:visibility="2" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" app:layout_constraintEnd_toEndOf="@id/right_card" app:layout_constraintStart_toStartOf="@id/right_card" app:layout_constraintTop_toBottomOf="@id/right_card" style="@style/TextAppearance.Material3.BodySmall">
+      </com.google.android.material.textview.MaterialTextView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+  </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

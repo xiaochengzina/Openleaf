@@ -1,0 +1,12 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:paddingTop="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2" android:paddingHorizontal="@dimen/padding_large">
+  <com.mhdh.mh_ark.widget.view.MHComicCard android:id="@id/comic_card" android:layout_width="-1" android:layout_height="-2" app:layout_constraintTop_toTopOf="0">
+  </com.mhdh.mh_ark.widget.view.MHComicCard>
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv" android:layout_width="54dip" android:layout_height="54dip" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/comic_card">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.card.MaterialCardView android:id="@id/tab_cv" android:layout_width="-1" android:layout_height="-2" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/iv" style="@style/Widget.Material3.CardView.Filled">
+    <LinearLayout android:orientation="1" android:padding="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2">
+      <com.google.android.material.textview.MaterialTextView android:ellipsize="3" android:gravity="0x00000001" android:id="@id/tab_tv" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" style="?attr/textAppearanceTitleSmall">
+      </com.google.android.material.textview.MaterialTextView>
+    </LinearLayout>
+  </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

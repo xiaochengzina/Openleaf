@@ -1,0 +1,2 @@
+<TextView android:textAppearance="@style/TextAppearance.AppCompat.Caption" android:textColor="?attr/colorPrimary" android:gravity="0x00800013" android:id="@id/title_tv" android:padding="@dimen/padding_large" android:layout_width="-1" android:layout_height="-2" android:minHeight="?attr/minTouchTargetSize" android:maxLines="1" android:textAlignment="5">
+</TextView>

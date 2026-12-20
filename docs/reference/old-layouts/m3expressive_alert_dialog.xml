@@ -1,0 +1,26 @@
+<androidx.appcompat.widget.AlertDialogLayout android:gravity="0x00800033" android:orientation="1" android:id="@id/parentPanel" android:clipChildren="true" android:layout_width="-1" android:layout_height="-2" android:filterTouchesWhenObscured="true">
+  <include layout="@layout/m3expressive_alert_dialog_title">
+  </include>
+  <FrameLayout android:id="@id/contentPanel" android:layout_width="-1" android:layout_height="-2" android:minHeight="48dip">
+    <ImageView android:layout_gravity="0x00000030" android:id="@id/scrollIndicatorUp" android:background="#1F000000" android:visibility="2" android:layout_width="-1" android:layout_height="1dip" android:contentDescription="@null" app:backgroundTint="?0x01010030">
+    </ImageView>
+    <androidx.core.widget.NestedScrollView android:id="@id/scrollView" android:clipToPadding="false" android:layout_width="-1" android:layout_height="-2">
+      <LinearLayout android:orientation="1" android:layout_width="-1" android:layout_height="-2">
+        <android.widget.Space android:id="@id/textSpacerNoTitle" android:visibility="2" android:layout_width="-1" android:layout_height="@dimen/m3expressive_alert_dialog_top_padding">
+        </android.widget.Space>
+        <TextView android:id="@0x0102000b" android:paddingLeft="?attr/dialogPreferredPadding" android:paddingRight="?attr/dialogPreferredPadding" android:layout_width="-1" android:layout_height="-2" style="?attr/materialAlertDialogBodyTextStyle">
+        </TextView>
+        <android.widget.Space android:id="@id/textSpacerNoButtons" android:visibility="2" android:layout_width="-1" android:layout_height="@dimen/m3expressive_alert_dialog_bottom_padding">
+        </android.widget.Space>
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <ImageView android:layout_gravity="0x00000050" android:id="@id/scrollIndicatorDown" android:background="#1F000000" android:visibility="2" android:layout_width="-1" android:layout_height="1dip" android:contentDescription="@null" app:backgroundTint="?0x01010030">
+    </ImageView>
+  </FrameLayout>
+  <FrameLayout android:id="@id/customPanel" android:layout_width="-1" android:layout_height="-2" android:minHeight="48dip">
+    <FrameLayout android:id="@id/custom" android:layout_width="-1" android:layout_height="-2">
+    </FrameLayout>
+  </FrameLayout>
+  <include android:layout_width="-1" android:layout_height="-2" layout="@layout/m3_alert_dialog_actions">
+  </include>
+</androidx.appcompat.widget.AlertDialogLayout>

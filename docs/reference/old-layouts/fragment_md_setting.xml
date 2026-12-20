@@ -1,0 +1,2 @@
+<androidx.recyclerview.widget.RecyclerView android:id="@id/setting_list_v" android:paddingTop="@dimen/padding_medium" android:layout_width="-1" android:layout_height="-1" android:paddingHorizontal="@dimen/padding_large">
+</androidx.recyclerview.widget.RecyclerView>

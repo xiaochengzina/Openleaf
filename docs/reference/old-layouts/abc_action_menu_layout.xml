@@ -1,0 +1,2 @@
+<androidx.appcompat.widget.ActionMenuView android:gravity="0x00000010" android:layout_width="-2" android:layout_height="-2" app:divider="?attr/actionBarDivider" app:dividerPadding="12dip">
+</androidx.appcompat.widget.ActionMenuView>

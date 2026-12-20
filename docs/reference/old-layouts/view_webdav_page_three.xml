@@ -1,0 +1,16 @@
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="-1" android:layout_height="-1" android:paddingHorizontal="@dimen/padding_large">
+  <androidx.appcompat.widget.AppCompatImageView android:id="@id/icon_iv" android:layout_width="72dip" android:layout_height="72dip" android:layout_marginTop="@dimen/padding_large_large" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0" app:srcCompat="@drawable/ic_user">
+  </androidx.appcompat.widget.AppCompatImageView>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000001" android:id="@id/tip_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:text="@string/webdav_login_tip" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/icon_iv" style="@style/TextAppearance.Material3.TitleMedium.Emphasized">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textview.MaterialTextView android:gravity="0x00000001" android:id="@id/tip_two_tv" android:layout_width="-2" android:layout_height="-2" android:layout_marginTop="@dimen/padding_medium" android:text="@string/webdav_login_two_tip" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toBottomOf="@id/tip_tv" style="@style/TextAppearance.Material3.BodySmall.Emphasized">
+  </com.google.android.material.textview.MaterialTextView>
+  <com.google.android.material.textfield.TextInputLayout android:id="@id/user_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large_large" android:hint="@string/user_name" app:endIconMode="2" app:layout_constraintTop_toBottomOf="@id/tip_two_tv">
+    <com.google.android.material.textfield.TextInputEditText android:id="@id/user_et" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" android:maxLength="50" android:inputType="0x00000001">
+    </com.google.android.material.textfield.TextInputEditText>
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:enabled="false" android:id="@id/pw_input_layout" android:layout_width="-1" android:layout_height="-2" android:layout_marginTop="@dimen/padding_large" android:hint="@string/password" app:layout_constraintTop_toBottomOf="@id/user_input_layout" app:passwordToggleEnabled="true">
+    <com.google.android.material.textfield.TextInputEditText android:id="@id/pw_et" android:layout_width="-1" android:layout_height="-2" android:maxLines="1" android:maxLength="50" android:inputType="0x00000081">
+    </com.google.android.material.textfield.TextInputEditText>
+  </com.google.android.material.textfield.TextInputLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
