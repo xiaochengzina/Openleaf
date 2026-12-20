@@ -7,7 +7,7 @@
 | 能力 | 验证方式 |
 |---|---|
 | 构建链 | JDK 17 (Corretto) + Gradle 8.9 + SDK 35 + build-tools 35.0.0；`assembleDebug` 通过 |
-| 单元测试 | `:app:testDebugUnitTest` 37 项全绿（视口/翻页/裁剪/分屏/边距/缩放锚点与钳位/缓存淘汰） |
+| 单元测试 | `:app:testDebugUnitTest` 38 项全绿（视口/翻页/裁剪/分屏/边距/缩放锚点与钳位/1x 平移/缓存淘汰） |
 | 添加本地仓库 | SAF 选目录 → 提示"已导入 N 部漫画"，书架出现卡片 |
 | 图片目录漫画 | `testcomic` 打开后 `1 / 8`，页面真实解码渲染 |
 | CBZ 压缩包 | `ziptest/comic.cbz` 打开后 `1 / 8`（见下方坑） |
@@ -38,6 +38,10 @@
 | 跳过漫画详情界面 | 打开后点卡片直接是 `1 / 8`（不再停在详情）；关掉后恢复进详情 |
 | 缓存统计与清理 | 面板显示 `压缩包缓存：448 KB`、`图片缓存：0 B`；点「清空」→ `0 B`；重开该 CBZ 后副本自动重建回 `448 KB` |
 | 缓存上限钳位 | `ArchiveCache.trim(dir, budget)` 3 项单测（保留最新到预算、预算 0 清空、目录不存在不报错）；打开压缩包章节时按「最大缓存(G)」触发 |
+| 仓库管理 | 设置面板列出 `MHTEST` + 「更新」/「删除」；点更新后新放进来的 `pdftest.pdf` 出现在书架 |
+| PDF 章节 | 3 页 PDF 打开即 `1 / 3`，滑动 `-> 2 / 3`、点击 `-> 3 / 3`；按目标宽度渲染（72dpi 点阵放大），白底填充 |
+| 分页模式拖到页尾 | 长页 1920x2880 在 1x 下纵向拖动：下拖 2 次看到页首边框与 `PDF PAGE 1`，上拖 3 次看到页尾边框，之后 delta=0（钳位生效），页码始终 `1 / 3` |
+| 缩放回归 | 改动后重跑：放大 vs 锚点预测 9.56（原图 vs 预测 21.17）、放大后拖动第 2 次钳住、单击复位 0.00 |
 | 垂直连贯翻页 | 每页内容高 2880px > 视口 1038px，点 3 下才进下一页（`1/8 → 2/8`），符合"一次滚一屏"而非"一次翻一页" |
 
 ## 踩到并已修的坑（别再犯）
@@ -47,6 +51,7 @@
 - **`Signature.toCharsString()` 在 Android 14 返回整张证书 DER 的 hex**，不是 MD5（本项目已不涉及，但记录以免再查）。
 - **uiautomator 在 Compose FAB / documentsui 动画期间会返回空 text**：驱动要轮询，且点击优先精确匹配再退子串（否则"允许"会命中"要允许X访问…"标题）。
 - **`Image(Modifier.fillMaxWidth())` 的布局高度是"位图像素 / density"，不是按宽铺满后的高度**：800x1200 的页在 280dpi 上只占 872px 高，画面被裁掉一截；放大时 `graphicsLayer` 放大的是这个已经裁过的窗口，拖两下就整屏黑。必须按 `width * bmpH / bmpW` 用 `requiredSize` 显式布局（`size` 会被翻页容器的视口高度夹回去）。
+- **`graphicsLayer` 的 transform 要绑当前页而不是绑放大页**：写成 `zoomedPage == page` 会让 1x 的平移被静默忽略，症状是「拖得动、画面不动」；应写 `page == pagerState.currentPage`。
 - **`graphicsLayer` 以节点中心为缩放原点**：锚点解算必须相对视口中心，用左上角会在 2 倍时漂掉半屏（`ZoomMath.contentPoint` / `screenPoint` 是这套约定的唯一出口）。
 - **`adb shell input tap` 连点两次不算双击**：两次注入间隔 ~250ms 已超过 Compose 的双击窗口，会被判成两次单击。用 `input motionevent DOWN/UP` 连发，或中间 `sleep 0.1`；间隔 0（不加 sleep）反而会被并成一个手势。
 - **uiautomator 节点里 `text=""` 会把同一标签的 `content-desc` 吃掉**：`(text|content-desc)="..."[^>]*?bounds=` 这种正则对图标一律失配。要逐 `<node>` 标签解析属性，再取 `text or content-desc`。
@@ -74,7 +79,7 @@
 - [ ] 主题色（`themeAccent` 字段已存，未接配色方案）
 
 ### P3 格式与打磨
-- [ ] PDF（`PdfRenderer`）
+- [x] PDF（`PdfRenderer`，串行锁；分页模式可拖到页尾）
 - [ ] EPUB
 - [ ] 裁剪白边接入解码链路（算法已有单测，尚未在 `PageImage` 调用）
 - [ ] 长图分屏接入（`splitRanges` 已有单测）
