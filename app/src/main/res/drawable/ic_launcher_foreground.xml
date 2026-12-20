@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 前景只在 108x108 的中央 66x66 安全区内作画，边缘会被系统蒙版裁掉 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,27 C67,36 72,50 67,64 C63,75 45,75 41,64 C36,50 41,36 54,27 Z" />
+    <path
+        android:fillColor="#6750A4"
+        android:pathData="M52.6,33 h2.8 v36 h-2.8 z" />
+    <path
+        android:fillColor="#6750A4"
+        android:pathData="M54,44 C49,42 46,39 44.5,35.5 L46.8,34.4 C48.4,37.4 51,39.6 54,41 Z" />
+    <path
+        android:fillColor="#6750A4"
+        android:pathData="M54,54 C49,52 46,49 44.5,45.5 L46.8,44.4 C48.4,47.4 51,49.6 54,51 Z" />
+    <path
+        android:fillColor="#6750A4"
+        android:pathData="M54,44 C59,42 62,39 63.5,35.5 L61.2,34.4 C59.6,37.4 57,39.6 54,41 Z" />
+    <path
+        android:fillColor="#6750A4"
+        android:pathData="M54,54 C59,52 62,49 63.5,45.5 L61.2,44.4 C59.6,47.4 57,49.6 54,51 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.6,68 h2.8 v12 h-2.8 z" />
+</vector>

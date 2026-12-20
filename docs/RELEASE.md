@@ -48,5 +48,5 @@ RSA 2048，有效期 30 年）。签名证书 SHA-256：
 ## 发版前还需要人工做的
 
 - 换 `versionCode` / `versionName`（`app/build.gradle.kts`）。
-- 应用图标目前只有矢量 `ic_launcher.xml`，缺 `mipmap-*` 各密度位图与自适应图标的背景层。
+- 自适应图标已就位（`mipmap-anydpi-v26` + 前景/背景/monochrome 三层）；minSdk 29 不需要各密度位图。若要上 Google Play 的 512x512 图标位图，需另行导出。
 - README 的截图。
