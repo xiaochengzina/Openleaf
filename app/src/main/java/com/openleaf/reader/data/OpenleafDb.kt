@@ -21,6 +21,7 @@ abstract class OpenleafDb : RoomDatabase() {
     abstract fun bookmarkDao(): BookmarkDao
     abstract fun shelfDao(): ShelfDao
     abstract fun tagDao(): TagDao
+    abstract fun favoriteDao(): FavoriteDao
 
     companion object {
         @Volatile private var instance: OpenleafDb? = null

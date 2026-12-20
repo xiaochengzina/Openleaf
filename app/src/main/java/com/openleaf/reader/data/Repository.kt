@@ -1,0 +1,123 @@
+package com.openleaf.reader.data
+
+import android.content.Context
+import android.net.Uri
+import androidx.documentfile.provider.DocumentFile
+import com.openleaf.reader.scan.LibraryScanner
+import com.openleaf.reader.util.NaturalSort
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** 首页需要的数据。 */
+data class HomeUiState(
+    val libraries: List<Library> = emptyList(),
+    val comics: List<Comic> = emptyList(),
+    val loading: Boolean = false,
+    val message: String? = null,
+)
+
+class Repository(private val context: Context, private val db: OpenleafDb) {
+
+    private val settings = SettingsStore(context)
+
+    fun appSettings() = settings.appSettings
+    fun readerConfig(comicId: Long?) = settings.readerConfig(comicId)
+    suspend fun saveReaderConfig(comicId: Long?, c: com.openleaf.reader.reader.ReaderConfig) =
+        settings.setReaderConfig(comicId, c)
+
+    /**
+     * 绑定一个 SAF 目录树并入库。持久化 URI 权限由调用方（Activity）在
+     * 拿到返回结果时 takePersistableUriPermission 完成。
+     */
+    suspend fun addLibrary(treeUri: Uri): Result<Int> = runCatching {
+        val doc = DocumentFile.fromTreeUri(context, treeUri)
+            ?: error("无法访问该目录")
+        val name = doc.name ?: "未命名仓库"
+        val id = db.libraryDao().insert(
+            Library(name = name, uri = treeUri.toString()),
+        )
+        val comics = LibraryScanner(context).scan(treeUri)
+        comics.forEach { sc ->
+            val comicId = db.comicDao().insert(
+                Comic(
+                    libraryId = id,
+                    state = 1,
+                    uri = sc.uri,
+                    name = sc.name,
+                    sortName = sc.sortName,
+                    cover = sc.coverUri,
+                    updateDate = System.currentTimeMillis(),
+                ),
+            )
+            if (comicId == -1L) return@forEach
+            sc.chapters.forEach { ch ->
+                db.chapterDao().insert(
+                    Chapter(
+                        comicId = comicId,
+                        type = ch.type,
+                        path = ch.path,
+                        name = ch.name,
+                        imageCount = ch.imageCount,
+                    ),
+                )
+            }
+        }
+        db.libraryDao().markScanned(id, System.currentTimeMillis())
+        comics.size
+    }
+
+    /** 重新扫描某个仓库：清掉旧的漫画与章节再重建。 */
+    suspend fun refreshLibrary(libraryId: Long): Result<Int> = runCatching {
+        val lib = db.libraryDao().byId(libraryId) ?: error("仓库不存在")
+        db.comicDao().clearLibrary(libraryId)
+        db.libraryDao().delete(lib)
+        addLibrary(Uri.parse(lib.uri)).getOrThrow()
+    }
+
+    suspend fun removeLibrary(libraryId: Long) {
+        db.libraryDao().byId(libraryId)?.let { db.libraryDao().delete(it) }
+    }
+
+    fun observeLibraries() = db.libraryDao().observeAll()
+    fun observeComics(libraryId: Long) = db.comicDao().observeByLibrary(libraryId)
+    fun observeRecent(limit: Int = 60) = db.comicDao().observeRecent(limit)
+    fun observeChapters(comicId: Long) = db.chapterDao().observeByComic(comicId)
+    fun observeShelves() = db.shelfDao().observeAll()
+    fun observeTags() = db.tagDao().observeAll()
+    fun observeBookmarks(comicId: Long) = db.bookmarkDao().observeByComic(comicId)
+
+    suspend fun comic(id: Long) = db.comicDao().byId(id)
+    suspend fun chapters(comicId: Long) = db.chapterDao().listByComic(comicId)
+    suspend fun progress(comicId: Long) = db.progressDao().byComic(comicId)
+
+    suspend fun saveProgress(comicId: Long, chapterId: Long, page: Int, startLoc: Int) {
+        db.progressDao().save(
+            Progress(comicId = comicId, chapterId = chapterId, page = page,
+                startLoc = startLoc, date = System.currentTimeMillis()),
+        )
+    }
+
+    suspend fun addBookmark(comicId: Long, chapterId: Long, page: Int, startLoc: Int, image: String?) {
+        db.bookmarkDao().insert(
+            Bookmark(comicId = comicId, chapterId = chapterId, page = page,
+                startLoc = startLoc, image = image, date = System.currentTimeMillis()),
+        )
+    }
+
+    /** 收藏切换：已收藏则取消，否则记录时间。 */
+    suspend fun toggleFavorite(comicId: Long): Boolean {
+        if (db.comicDao().byId(comicId) == null) return false
+        val dao = db.favoriteDao()
+        return if (dao.find(comicId) != null) {
+            dao.remove(comicId); false
+        } else {
+            dao.add(Favorite(comicId = comicId, date = System.currentTimeMillis())); true
+        }
+    }
+
+    fun observeFavorites() = db.favoriteDao().observeFavorites()
+
+    companion object {
+        fun sortKey(name: String) = NaturalSort.key(name)
+    }
+}

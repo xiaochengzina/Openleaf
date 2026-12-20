@@ -98,6 +98,21 @@ interface ShelfDao {
 }
 
 @Dao
+interface FavoriteDao {
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
+    suspend fun add(favorite: Favorite)
+
+    @Query("DELETE FROM favorite WHERE comicId = :comicId")
+    suspend fun remove(comicId: Long)
+
+    @Query("SELECT comicId FROM favorite WHERE comicId = :comicId LIMIT 1")
+    suspend fun find(comicId: Long): Long?
+
+    @Query("SELECT comic.* FROM comic INNER JOIN favorite ON favorite.comicId = comic.id ORDER BY favorite.date DESC")
+    fun observeFavorites(): kotlinx.coroutines.flow.Flow<List<Comic>>
+}
+
+@Dao
 interface TagDao {
     @Insert suspend fun insert(tag: Tag): Long
     @Delete suspend fun delete(tag: Tag)
