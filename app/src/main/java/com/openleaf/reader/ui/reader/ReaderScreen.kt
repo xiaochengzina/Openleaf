@@ -1,7 +1,9 @@
 package com.openleaf.reader.ui.reader
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -20,6 +22,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +37,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -46,6 +54,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.openleaf.reader.reader.AutoFlipLength
+import com.openleaf.reader.reader.ClickFlip
 import com.openleaf.reader.reader.PageRef
 import com.openleaf.reader.reader.Pager
 import com.openleaf.reader.reader.ReaderBackground
@@ -53,6 +62,7 @@ import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.reader.ScrollMode
 import com.openleaf.reader.reader.ZoomMath
 import androidx.compose.animation.core.tween
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -87,10 +97,18 @@ private fun Center(content: @Composable () -> Unit) {
 private fun VerticalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
+    var showRegions by remember(state.chapter?.id) { mutableStateOf(state.config.showClickRegionsOnOpen) }
     val listState = rememberLazyListState()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
     val width = contentWidth(viewport.width, marginPx)
+
+    LaunchedEffect(showRegions, state.chapter?.id) {
+        if (showRegions) {
+            delay(1600)
+            showRegions = false
+        }
+    }
 
     // 恢复已保存位置：等列表真正布局完再跳，且只消费一次
     LaunchedEffect(state.chapter?.id, state.loading, state.pageCount) {
@@ -122,6 +140,7 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
             .pointerInput(state.pageCount, state.config.clickFlip, viewport.width, viewport.height) {
                 detectTapGestures { pos ->
                     if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                    showRegions = false
                     if (inCenterBand(pos.x, pos.y, viewport.width, viewport.height)) {
                         onEdgeTap(); return@detectTapGestures
                     }
@@ -161,6 +180,13 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
                 }
             }
         }
+            if (showRegions) {
+                ClickRegionOverlay(
+                    mode = state.config.clickFlip,
+                    rtl = state.config.scrollMode == ScrollMode.HorizontalLeft,
+                    swap = state.config.clickFlipSwapVertical,
+                )
+            }
         PageNumber(state, Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -169,6 +195,7 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
 private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
+    var showRegions by remember(state.chapter?.id) { mutableStateOf(state.config.showClickRegionsOnOpen) }
     val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var transform by remember { mutableStateOf(ZoomMath.Transform(1f, 0f, 0f)) }
@@ -187,6 +214,13 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
             }
             contentSize = IntSize.Zero
             controller.onPage(p, 0)
+        }
+    }
+
+    LaunchedEffect(showRegions, state.chapter?.id) {
+        if (showRegions) {
+            delay(1600)
+            showRegions = false
         }
     }
 
@@ -246,6 +280,7 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
                 detectTapGestures(
                     onTap = { pos ->
                         if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                        showRegions = false
                         // 放大状态下第一下用来复位，避免和点击翻页抢手势
                         if (transform.scale > 1.01f) {
                             transform = ZoomMath.Transform(1f, 0f, 0f)
@@ -314,7 +349,14 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
                 }
             }
         }
-        PageNumber(state, Modifier.align(Alignment.BottomCenter))
+            if (showRegions) {
+                ClickRegionOverlay(
+                    mode = state.config.clickFlip,
+                    rtl = state.config.scrollMode == ScrollMode.HorizontalLeft,
+                    swap = state.config.clickFlipSwapVertical,
+                )
+            }
+            PageNumber(state, Modifier.align(Alignment.BottomCenter))
     }
 }
 
@@ -387,6 +429,72 @@ private fun PageNumber(state: ReaderUiState, modifier: Modifier) {
         text = "${(state.page + 1).coerceAtMost(state.pageCount)} / ${state.pageCount}",
         color = if (state.config.readerBackground == ReaderBackground.White) Color.DarkGray else Color.White.copy(alpha = 0.7f),
         modifier = modifier.padding(12.dp),
+    )
+}
+
+/**
+ * 打开漫画时短暂显示点击翻页范围（旧包 config_item_203）。几何必须和
+ * `Pager.pageForTap` 一致，否则提示就是骗人的。
+ *
+ * 用黑色半透明而不是白色：漫画页底色常常接近白，白叠白看不见。
+ */
+@Composable
+private fun ClickRegionOverlay(mode: ClickFlip, rtl: Boolean, swap: Boolean) {
+    if (mode == ClickFlip.Off) return
+    val nextColor = Color(0x59000000)
+    val prevColor = Color(0x1F000000)
+    // 默认"下一页"落在右侧 / 右下 / 右上，与 Pager.pageForTap 同侧
+    val forwardRight = when (mode) {
+        ClickFlip.LeftRight -> if (rtl) false else true
+        else -> true
+    }
+    val (right, left) = if (swap) prevColor to nextColor else nextColor to prevColor
+    val (nextSide, prevSide) = if (forwardRight) right to left else left to right
+    Box(Modifier.fillMaxSize()) {
+        Canvas(Modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            when (mode) {
+                ClickFlip.LeftRight -> {
+                    drawRect(prevSide, size = Size(w / 2f, h))
+                    drawRect(nextSide, topLeft = Offset(w / 2f, 0f), size = Size(w / 2f, h))
+                }
+                // 线从左下到右上：右下半是 nextSide
+                ClickFlip.DiagonalBL_TR -> {
+                    drawPath(Path().apply { moveTo(w, 0f); lineTo(w, h); lineTo(0f, h); close() }, nextSide)
+                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(0f, h); close() }, prevSide)
+                }
+                // 线从左上到右下：右上半是 nextSide
+                ClickFlip.DiagonalTL_BR -> {
+                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h); close() }, nextSide)
+                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, h); lineTo(0f, h); close() }, prevSide)
+                }
+                ClickFlip.Off -> Unit
+            }
+        }
+        when (mode) {
+            ClickFlip.LeftRight -> {
+                RegionLabel("上一页", Modifier.align(Alignment.CenterStart))
+                RegionLabel("下一页", Modifier.align(Alignment.CenterEnd))
+            }
+            else -> {
+                RegionLabel("上一页", Modifier.align(if (forwardRight) Alignment.TopStart else Alignment.BottomEnd))
+                RegionLabel("下一页", Modifier.align(if (forwardRight) Alignment.BottomEnd else Alignment.TopStart))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RegionLabel(text: String, modifier: Modifier) {
+    Text(
+        text = text,
+        color = Color.White,
+        style = MaterialTheme.typography.labelLarge,
+        modifier = modifier
+            .padding(28.dp)
+            .background(Color(0x99000000), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
     )
 }
 
