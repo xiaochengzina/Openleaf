@@ -33,9 +33,13 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
         val doc = DocumentFile.fromTreeUri(context, treeUri)
             ?: error("无法访问该目录")
         val name = doc.name ?: "未命名仓库"
-        val id = db.libraryDao().insert(
-            Library(name = name, uri = treeUri.toString()),
+        val uriText = treeUri.toString()
+        // 同一目录重复选择时按刷新处理，否则会插出第二个仓库和一份重复书架
+        val existing = db.libraryDao().findByUri(uriText)
+        val id = existing?.id ?: db.libraryDao().insert(
+            Library(name = name, uri = uriText),
         )
+        if (existing != null) db.comicDao().clearLibrary(id)
         val comics = LibraryScanner(context).scan(treeUri)
         comics.forEach { sc ->
             val comicId = db.comicDao().insert(

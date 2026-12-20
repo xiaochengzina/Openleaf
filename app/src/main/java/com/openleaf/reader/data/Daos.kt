@@ -21,6 +21,9 @@ interface LibraryDao {
     @Query("SELECT * FROM library WHERE id = :id")
     suspend fun byId(id: Long): Library?
 
+    @Query("SELECT * FROM library WHERE uri = :uri LIMIT 1")
+    suspend fun findByUri(uri: String): Library?
+
     @Query("UPDATE library SET scanDate = :ts WHERE id = :id")
     suspend fun markScanned(id: Long, ts: Long)
 }

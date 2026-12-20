@@ -57,25 +57,24 @@ class LibraryScanner(
 
         val chapters = mutableListOf<ScannedChapter>()
 
-        if (subDirs.isNotEmpty()) {
-            for (sub in subDirs) {
-                val pages = collectImages(sub)
-                if (pages.isNotEmpty()) {
-                    chapters += ScannedChapter(sub.name ?: "", ChapterType.Folder.id,
-                        sub.uri.toString(), pages)
-                }
+        val archives = children.filter { it.isFile && isArchiveLike(it.name) }
+            .sortedWith(compareBy { NaturalSort.key(it.name ?: "") })
+
+        for (sub in subDirs) {
+            val pages = collectImages(sub)
+            if (pages.isNotEmpty()) {
+                chapters += ScannedChapter(sub.name ?: "", ChapterType.Folder.id,
+                    sub.uri.toString(), pages)
             }
-            // 目录下的压缩包也是章节
-            children.filter { it.isFile && isArchiveLike(it.name) }
-                .sortedWith(compareBy { NaturalSort.key(it.name ?: "") })
-                .forEach { f ->
-                    chapters += ScannedChapter(
-                        baseName(f.name ?: ""),
-                        ChapterType.of(ext(f.name ?: "")).id,
-                        f.uri.toString(),
-                        listOf(f.uri.toString()),
-                    )
-                }
+        }
+        // 压缩包既可能和子目录并存（多章节），也可能独占目录（单章节）
+        archives.forEach { f ->
+            chapters += ScannedChapter(
+                baseName(f.name ?: ""),
+                ChapterType.of(ext(f.name ?: "")).id,
+                f.uri.toString(),
+                listOf(f.uri.toString()),
+            )
         }
         if (chapters.isEmpty() && looseImages.isNotEmpty()) {
             chapters += ScannedChapter(dirName, ChapterType.Folder.id,

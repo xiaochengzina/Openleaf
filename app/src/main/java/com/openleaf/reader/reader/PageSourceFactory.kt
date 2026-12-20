@@ -25,7 +25,7 @@ object PageSourceFactory {
         loadNestedImages: Boolean = false,
     ): PageSource = when (type) {
         TYPE_FOLDER -> FolderPageSource(context, pagesOfFolder(context, path, loadNestedImages))
-        TYPE_ARCHIVE -> ArchivePageSource(context, path)
+        TYPE_ARCHIVE -> ArchivePageSource(context, path) ?: FolderPageSource(context, emptyList())
         // PDF / EPUB 在后续阶段接入，先给出空源而不是崩溃
         else -> FolderPageSource(context, emptyList())
     }

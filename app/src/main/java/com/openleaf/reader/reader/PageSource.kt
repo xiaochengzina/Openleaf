@@ -55,24 +55,17 @@ class FolderPageSource(
 }
 
 /**
- * 压缩包章节（zip / cbz）。SAF 只给 content uri，这里借 `/proc/self/fd/N`
- * 把文件描述符交给 ZipFile，避免整包拷贝到缓存。
+ * 压缩包章节（zip / cbz）。
+ *
+ * 不能直接用 /proc/self/fd/N 交给 ZipFile：Android 10 起该路径对应用自身
+ * 返回 EACCES，SAF 走 FUSE 时更明显。这里首次访问把包落到缓存目录，
+ * 之后按真实文件做随机访问，重复翻页不再重复解压。
  */
-class ArchivePageSource(
-    context: Context,
-    private val archiveUri: String,
+class ArchivePageSource private constructor(
+    private val zip: ZipFile,
+    private val owned: ParcelFileDescriptor?,
+    private val entries: List<ZipEntry>,
 ) : PageSource {
-
-    private val pfd: ParcelFileDescriptor? =
-        context.contentResolver.openFileDescriptor(Uri.parse(archiveUri), "r")
-
-    private val zip: ZipFile? = pfd?.let { ZipFile("/proc/self/fd/${it.fd}") }
-
-    /** 已排序的图片条目 */
-    val entries: List<ZipEntry> = zip?.entries()?.asSequence()
-        ?.filter { !it.isDirectory && it.name.substringAfterLast('.', "").lowercase() in IMAGE_EXTS }
-        ?.sortedWith(compareBy { naturalKey(it.name) })
-        ?.toList() ?: emptyList()
 
     override val pageCount: Int get() = entries.size
 
@@ -85,19 +78,27 @@ class ArchivePageSource(
     override suspend fun decode(page: Int, reqWidth: Int, sub: Rect?): Bitmap? =
         entryStream(page)?.use { readBitmap(it, reqWidth, sub) }
 
-    private fun entryStream(page: Int): InputStream? {
-        val z = zip ?: return null
-        val e = entries.getOrNull(page) ?: return null
-        return z.getInputStream(e)
-    }
+    private fun entryStream(page: Int): InputStream? =
+        entries.getOrNull(page)?.let { runCatching { zip.getInputStream(it) }.getOrNull() }
 
     override fun close() {
-        try { zip?.close() } catch (_: Exception) { }
-        try { pfd?.close() } catch (_: Exception) { }
+        try { zip.close() } catch (_: Exception) { }
+        owned?.let { try { it.close() } catch (_: Exception) { } }
     }
 
-    private companion object {
-        val IMAGE_EXTS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "avif")
+    companion object {
+        operator fun invoke(context: Context, archiveUri: String): ArchivePageSource? {
+            val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
+            val zip = runCatching { ZipFile(file) }.getOrNull() ?: return null
+            val entries = zip.entries().asSequence()
+                .filter { !it.isDirectory && it.name.substringAfterLast('.', "").lowercase() in IMAGE_EXTS }
+                .sortedWith(compareBy { naturalKey(it.name) })
+                .toList()
+            return ArchivePageSource(zip, null, entries)
+        }
+
+        private val IMAGE_EXTS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "avif")
+
         fun naturalKey(s: String): String {
             val name = s.substringAfterLast('/')
             val sb = StringBuilder()
