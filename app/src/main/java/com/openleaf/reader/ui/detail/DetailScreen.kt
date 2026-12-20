@@ -52,7 +52,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
+import com.openleaf.reader.ui.ComicCoverImage
 import com.openleaf.reader.data.Chapter
 
 /**
@@ -239,14 +239,9 @@ private fun Header(state: DetailUiState) {
             Modifier.size(width = 96.dp, height = 132.dp).clip(RoundedCornerShape(6.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
-            val cover = state.comic?.cover
-            if (cover != null) {
-                AsyncImage(
-                    model = Uri.parse(cover),
-                    contentDescription = "封面",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                )
+            val comic = state.comic
+            if (comic != null) {
+                ComicCoverImage(comic = comic, modifier = Modifier.fillMaxSize())
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

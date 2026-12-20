@@ -66,7 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.BasicTextField
-import coil.compose.AsyncImage
+import com.openleaf.reader.ui.ComicCoverImage
 import com.openleaf.reader.R
 import com.openleaf.reader.data.Comic
 import com.openleaf.reader.data.Shelf
@@ -538,19 +538,7 @@ private fun ComicListCard(comic: Comic, onClick: () -> Unit) {
 
 @Composable
 private fun Cover(comic: Comic) {
-    val cover = comic.cover
-    if (cover != null) {
-        AsyncImage(
-            model = Uri.parse(cover),
-            contentDescription = comic.name,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-    } else {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(comic.name.take(1), style = MaterialTheme.typography.headlineMedium)
-        }
-    }
+    ComicCoverImage(comic = comic, modifier = Modifier.fillMaxSize())
 }
 
 @Composable
