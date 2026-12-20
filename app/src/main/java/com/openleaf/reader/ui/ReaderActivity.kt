@@ -49,8 +49,11 @@ class ReaderActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val comicId = intent.getLongExtra(EXTRA_COMIC_ID, 0L)
         val chapterId = intent.getLongExtra(EXTRA_CHAPTER_ID, -1L).takeIf { it >= 0 }
+        // 没传就是"接着上次读"，用 -1 区分"传了 0 页"和"没传"
+        val page = intent.getIntExtra(EXTRA_PAGE, -1).takeIf { it >= 0 }
+        val offset = intent.getIntExtra(EXTRA_OFFSET, -1).takeIf { it >= 0 }
         if (comicId == 0L) { finish(); return }
-        controller.open(comicId, chapterId)
+        controller.open(comicId, chapterId, page, offset)
 
         setContent {
             MaterialTheme {
@@ -129,5 +132,7 @@ class ReaderActivity : ComponentActivity() {
     companion object {
         const val EXTRA_COMIC_ID = "comic_id"
         const val EXTRA_CHAPTER_ID = "chapter_id"
+        const val EXTRA_PAGE = "page"
+        const val EXTRA_OFFSET = "offset"
     }
 }

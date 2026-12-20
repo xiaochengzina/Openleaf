@@ -45,6 +45,15 @@ interface ComicDao {
     @Query("SELECT * FROM comic WHERE libraryId = :libraryId AND uri = :uri LIMIT 1")
     suspend fun findByUri(libraryId: Long, uri: String): Comic?
 
+    @Query(
+        "SELECT * FROM comic WHERE name LIKE '%' || :query || '%' OR sortName LIKE '%' || :query || '%' " +
+            "ORDER BY updateDate DESC LIMIT 200",
+    )
+    fun search(query: String): Flow<List<Comic>>
+
+    @Query("DELETE FROM comic WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
     @Query("DELETE FROM comic WHERE libraryId = :libraryId")
     suspend fun clearLibrary(libraryId: Long)
 }
@@ -88,6 +97,12 @@ interface BookmarkDao {
 
     @Query("SELECT * FROM bookmark WHERE comicId = :comicId ORDER BY chapterId, page")
     fun observeByComic(comicId: Long): Flow<List<Bookmark>>
+
+    @Query("DELETE FROM bookmark WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("SELECT COUNT(*) FROM bookmark WHERE comicId = :comicId")
+    fun countByComic(comicId: Long): Flow<Int>
 }
 
 @Dao

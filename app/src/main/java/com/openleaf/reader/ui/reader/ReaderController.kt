@@ -88,7 +88,7 @@ class ReaderController(private val repo: Repository) : ViewModel() {
         "${c.trimWhiteEdges}|${c.trimBlur}|${c.trimIgnoreSides}|${c.trimProtect}" +
             "|${c.showOriginalImage}|${c.splitWideImages}|${c.scrollMode}"
 
-    fun open(comicId: Long, chapterId: Long? = null) {
+    fun open(comicId: Long, chapterId: Long? = null, page: Int? = null, offset: Int? = null) {
         this.comicId = comicId
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true, error = null)
@@ -110,8 +110,9 @@ class ReaderController(private val repo: Repository) : ViewModel() {
                 comic = comic,
                 chapters = chapters,
                 chapterIndex = idx,
-                page = saved?.page ?: 0,
-                offset = saved?.startLoc ?: 0,
+                // 书签/章节跳转传进来的位置优先于历史记录
+                page = page ?: saved?.page ?: 0,
+                offset = offset ?: saved?.startLoc ?: 0,
             )
             loadChapter()
         }

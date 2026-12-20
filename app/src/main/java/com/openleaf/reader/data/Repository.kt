@@ -120,6 +120,22 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
     }
 
     fun observeFavorites() = db.favoriteDao().observeFavorites()
+    fun observeBookmarkCount(comicId: Long) = db.bookmarkDao().countByComic(comicId)
+    fun searchComics(query: String) = db.comicDao().search(query)
+
+    suspend fun deleteBookmark(id: Long) = db.bookmarkDao().deleteById(id)
+
+    /** 只删库里的记录，不动磁盘上的文件——离线阅读器的"删除漫画"就该是这个语义 */
+    suspend fun deleteComic(comicId: Long) {
+        db.chapterDao().clearComic(comicId)
+        db.progressDao().clear(comicId)
+        db.favoriteDao().remove(comicId)
+        db.comicDao().deleteById(comicId)
+    }
+
+    suspend fun clearProgress(comicId: Long) = db.progressDao().clear(comicId)
+
+    suspend fun isFavorite(comicId: Long) = db.favoriteDao().find(comicId) != null
 
     companion object {
         fun sortKey(name: String) = NaturalSort.key(name)
