@@ -51,14 +51,19 @@ object ArchiveCache {
     }.getOrNull()
 
     /** 缓存上限（GB），超过时按最久未用删除 */
-    fun enforceLimit(context: Context, maxGb: Int) {
-        val dir = File(context.cacheDir, DIR)
+    fun enforceLimit(context: Context, maxGb: Int) =
+        trim(File(context.cacheDir, DIR), maxGb.coerceAtLeast(1) * 1024L * 1024L * 1024L)
+
+    /**
+     * 保留最近的文件直到累计不超过预算，超出的删掉。当前正在读的那个包刚被
+     * 访问过、lastModified 最新，所以不会被自己挤掉。
+     */
+    fun trim(dir: File, budgetBytes: Long) {
         val files = dir.listFiles()?.sortedByDescending { it.lastModified() } ?: return
-        val budget = maxGb.coerceAtLeast(1) * 1024L * 1024L * 1024L
         var used = 0L
         for (f in files) {
             used += f.length()
-            if (used > budget) f.delete()
+            if (used > budgetBytes) f.delete()
         }
     }
 }

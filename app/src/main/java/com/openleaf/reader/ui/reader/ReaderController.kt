@@ -71,7 +71,13 @@ class ReaderController(private val repo: Repository) : ViewModel() {
     private val _scrollTarget = MutableStateFlow<Int?>(null)
     val scrollTarget: StateFlow<Int?> = _scrollTarget.asStateFlow()
 
+    /** 压缩包落盘上限，来自应用级设置 */
+    private var maxArchiveCacheGb = 2
+
     init {
+        viewModelScope.launch {
+            repo.appSettings().collect { maxArchiveCacheGb = it.maxCacheGb }
+        }
         // v1 只用全局阅读配置。按漫画覆盖需要"以全局为基底再叠加"的合并语义，
         // 直接切到 per-comic 会让没配过的书退回默认值，反而丢全局设置。
         viewModelScope.launch {
@@ -140,6 +146,7 @@ class ReaderController(private val repo: Repository) : ViewModel() {
             type = ch.type,
             path = ch.path,
             loadNestedImages = cfg.loadNestedImages,
+            maxArchiveCacheGb = maxArchiveCacheGb,
         )
         source?.close()
         source = src

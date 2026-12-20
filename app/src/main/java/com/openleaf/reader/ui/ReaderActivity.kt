@@ -9,6 +9,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import com.openleaf.reader.data.AppSettings
+import com.openleaf.reader.ui.theme.OpenleafTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,11 +36,13 @@ import kotlinx.coroutines.launch
 
 class ReaderActivity : ComponentActivity() {
 
+    private val repo: Repository by lazy { Repository(application, OpenleafApp.of().db) }
+
     private val controller: ReaderController by lazy {
         ViewModelProvider(
             this,
             viewModelFactory {
-                initializer { ReaderController(Repository(application, OpenleafApp.of().db)) }
+                initializer { ReaderController(repo) }
             },
         )[ReaderController::class.java]
     }
@@ -55,8 +61,11 @@ class ReaderActivity : ComponentActivity() {
         if (comicId == 0L) { finish(); return }
         controller.open(comicId, chapterId, page, offset)
 
+        var appSettings by mutableStateOf(AppSettings())
+        lifecycleScope.launch { repo.appSettings().collect { appSettings = it } }
+
         setContent {
-            MaterialTheme {
+            OpenleafTheme(darkMode = appSettings.darkMode) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val state by controller.state.collectAsStateWithLifecycle()
                     applyWindowFlags(state.config.keepScreenOn, state.config.screenOrientation)

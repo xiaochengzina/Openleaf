@@ -25,6 +25,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import com.openleaf.reader.ui.settings.AppSettingsSheet
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -40,7 +44,6 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,6 +65,7 @@ import com.openleaf.reader.data.Comic
 @Composable
 fun HomeScreen(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
     var search by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
     // 提示条由状态直接驱动：SnackbarHost 的挂起 API 在 material3 各版本里改过名
     // (showSnackbar -> showMessage)，用状态渲染可以避开这种版本耦合。
     Scaffold(
@@ -92,6 +96,9 @@ fun HomeScreen(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
                         IconButton(onClick = { search = true }) {
                             Icon(Icons.Filled.Search, contentDescription = "搜索")
                         }
+                        IconButton(onClick = { showSettings = true }) {
+                            Icon(Icons.Filled.Settings, contentDescription = "设置")
+                        }
                     }
                 },
             )
@@ -112,6 +119,18 @@ fun HomeScreen(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
             )
         },
     ) { padding ->
+        if (showSettings) {
+            ModalBottomSheet(onDismissRequest = { showSettings = false }) {
+                AppSettingsSheet(
+                    settings = state.appSettings,
+                    archiveBytes = state.archiveBytes,
+                    imageBytes = state.imageBytes,
+                    onChange = { onEvent(HomeEvent.UpdateAppSettings(it)) },
+                    onClearArchives = { onEvent(HomeEvent.ClearArchives) },
+                    onClearImages = { onEvent(HomeEvent.ClearImages) },
+                )
+            }
+        }
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             ShelfBar(state = state, onEvent = onEvent)
             Box(Modifier.fillMaxSize()) {

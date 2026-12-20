@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.openleaf.reader.OpenleafApp
+import com.openleaf.reader.data.AppSettings
+import com.openleaf.reader.util.CacheStats
 import com.openleaf.reader.data.Comic
 import com.openleaf.reader.data.Library
 import com.openleaf.reader.data.Repository
@@ -30,6 +32,9 @@ sealed interface HomeEvent {
     data class DeleteShelf(val id: Long) : HomeEvent
     data class MoveToShelf(val comicId: Long, val shelfId: Long?) : HomeEvent
     data class DeleteComic(val comicId: Long) : HomeEvent
+    data class UpdateAppSettings(val settings: AppSettings) : HomeEvent
+    data object ClearArchives : HomeEvent
+    data object ClearImages : HomeEvent
     data object DismissMessage : HomeEvent
 }
 
@@ -42,6 +47,9 @@ data class HomeUiModel(
     val query: String = "",
     val favoritesOnly: Boolean = false,
     val shelfId: Long? = null,
+    val appSettings: AppSettings = AppSettings(),
+    val archiveBytes: Long = 0L,
+    val imageBytes: Long = 0L,
 ) {
     val filtering: Boolean get() = query.isNotBlank() || favoritesOnly || shelfId != null
 }
@@ -57,7 +65,9 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
     init {
         viewModelScope.launch { repo.observeLibraries().collect { l -> _state.value = _state.value.copy(libraries = l) } }
         viewModelScope.launch { repo.observeShelves().collect { s -> _state.value = _state.value.copy(shelves = s) } }
+        viewModelScope.launch { repo.appSettings().collect { a -> _state.value = _state.value.copy(appSettings = a) } }
         applyFilter()
+        refreshCacheStats()
     }
 
     fun on(event: HomeEvent) {
@@ -93,10 +103,34 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 repo.setComicTab(event.comicId, event.shelfId)
                 _state.value = _state.value.copy(message = if (event.shelfId == null) "已移出分栏" else "已移入分栏")
             }
+            HomeEvent.ClearArchives -> viewModelScope.launch {
+                val n = CacheStats.clearArchives(OpenleafApp.of())
+                _state.value = _state.value.copy(message = "已释放 ${n / 1024 / 1024} MB 压缩包缓存")
+                refreshCacheStats()
+            }
+            HomeEvent.ClearImages -> viewModelScope.launch {
+                val n = CacheStats.clearImages(OpenleafApp.of())
+                _state.value = _state.value.copy(message = "已释放 ${n / 1024 / 1024} MB 图片缓存")
+                refreshCacheStats()
+            }
+            is HomeEvent.UpdateAppSettings -> viewModelScope.launch {
+                repo.saveAppSettings(event.settings)
+                refreshCacheStats()
+            }
             is HomeEvent.DeleteComic -> viewModelScope.launch {
                 repo.deleteComic(event.comicId)
                 _state.value = _state.value.copy(message = "已从书架删除")
             }
+        }
+    }
+
+    fun refreshCacheStats() {
+        viewModelScope.launch {
+            val ctx = OpenleafApp.of()
+            _state.value = _state.value.copy(
+                archiveBytes = CacheStats.archiveBytes(ctx),
+                imageBytes = CacheStats.imageBytes(ctx),
+            )
         }
     }
 

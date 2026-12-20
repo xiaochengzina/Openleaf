@@ -21,6 +21,7 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
     private val settings = SettingsStore(context)
 
     fun appSettings() = settings.appSettings
+    suspend fun saveAppSettings(s: AppSettings) = settings.setAppSettings(s)
     fun readerConfig(comicId: Long?) = settings.readerConfig(comicId)
     suspend fun saveReaderConfig(comicId: Long?, c: com.openleaf.reader.reader.ReaderConfig) =
         settings.setReaderConfig(comicId, c)

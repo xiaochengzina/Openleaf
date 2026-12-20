@@ -87,8 +87,9 @@ class ArchivePageSource private constructor(
     }
 
     companion object {
-        operator fun invoke(context: Context, archiveUri: String): ArchivePageSource? {
+        operator fun invoke(context: Context, archiveUri: String, maxCacheGb: Int = 2): ArchivePageSource? {
             val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
+            ArchiveCache.enforceLimit(context, maxCacheGb)
             val zip = runCatching { ZipFile(file) }.getOrNull() ?: return null
             val entries = zip.entries().asSequence()
                 .filter { !it.isDirectory && it.name.substringAfterLast('.', "").lowercase() in IMAGE_EXTS }

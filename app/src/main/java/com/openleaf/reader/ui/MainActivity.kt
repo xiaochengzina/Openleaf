@@ -25,6 +25,7 @@ import com.openleaf.reader.ui.detail.DetailScreen
 import com.openleaf.reader.ui.home.HomeEvent
 import com.openleaf.reader.ui.home.HomeScreen
 import com.openleaf.reader.ui.home.HomeViewModel
+import com.openleaf.reader.ui.theme.OpenleafTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -62,7 +63,8 @@ class MainActivity : ComponentActivity() {
                 .collect { skipDetail = it.skipDetail }
         }
         setContent {
-            MaterialTheme {
+            val home by vm.state.collectAsStateWithLifecycle()
+            OpenleafTheme(darkMode = home.appSettings.darkMode) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val open = detailComicId
                     if (open != null) {
@@ -75,9 +77,8 @@ class MainActivity : ComponentActivity() {
                         )
                     } else {
                         BackHandler { finish() }
-                        val state by vm.state.collectAsStateWithLifecycle()
                         HomeScreen(
-                            state = state,
+                            state = home,
                             onEvent = { event ->
                                 when (event) {
                                     HomeEvent.PickLibrary -> pickTree.launch(null)
