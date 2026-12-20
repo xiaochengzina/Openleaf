@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.openleaf.reader.data.AppSettings
+import com.openleaf.reader.data.Library
 
 /** 应用级设置面板（对应旧包 app_config_item_*）。未接线的项一律不列，避免"能改不生效"。 */
 @Composable
@@ -24,9 +25,12 @@ fun AppSettingsSheet(
     settings: AppSettings,
     archiveBytes: Long,
     imageBytes: Long,
+    libraries: List<Library>,
     onChange: (AppSettings) -> Unit,
     onClearArchives: () -> Unit,
     onClearImages: () -> Unit,
+    onRefreshLibrary: (Long) -> Unit,
+    onRemoveLibrary: (Long) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -35,6 +39,20 @@ fun AppSettingsSheet(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        Text("仓库", style = MaterialTheme.typography.titleSmall)
+        if (libraries.isEmpty()) Text("还没有仓库", style = MaterialTheme.typography.bodySmall)
+        libraries.forEach { lib ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(lib.name, maxLines = 1, modifier = Modifier.weight(1f))
+                OutlinedButton(onClick = { onRefreshLibrary(lib.id) }) { Text("更新") }
+                OutlinedButton(onClick = { onRemoveLibrary(lib.id) }) { Text("删除") }
+            }
+        }
+
         Text("亮暗样式", style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(0 to "跟随系统", 1 to "常亮", 2 to "常暗").forEach { (v, label) ->

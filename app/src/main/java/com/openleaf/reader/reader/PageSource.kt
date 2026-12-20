@@ -2,11 +2,15 @@ package com.openleaf.reader.reader
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.graphics.Rect
 import android.net.Uri
 import android.os.ParcelFileDescriptor
+import android.graphics.pdf.PdfRenderer
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.InputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -52,6 +56,73 @@ class FolderPageSource(
     }
 
     override fun close() = Unit
+}
+
+/**
+ * PDF 章节。`PdfRenderer` 不是线程安全的，而且同一时刻只允许开一页，
+ * 所以预取和当前页解码都要过一把锁。
+ */
+class PdfPageSource private constructor(
+    private val renderer: PdfRenderer,
+    private val owned: ParcelFileDescriptor,
+) : PageSource {
+
+    private val mutex = Mutex()
+
+    override val pageCount: Int get() = renderer.pageCount
+
+    override suspend fun bounds(page: Int): Pair<Int, Int>? = mutex.withLock {
+        val p = openSafely(page) ?: return@withLock null
+        try {
+            p.width to p.height
+        } finally {
+            p.close()
+        }
+    }
+
+    override suspend fun decode(page: Int, reqWidth: Int, sub: Rect?): Bitmap? = mutex.withLock {
+        val p = openSafely(page) ?: return@withLock null
+        try {
+            // PdfRenderer 的宽高是 72dpi 的点，直接渲染会糊，按目标宽度放大
+            val w = if (reqWidth > 0) reqWidth else p.width * 2
+            val h = (p.height.toFloat() * w / p.width).toInt().coerceAtLeast(1)
+            val full = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            full.eraseColor(Color.WHITE)
+            p.render(full, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+            if (sub == null || sub.isEmpty) full
+            else {
+                val r = Rect(sub)
+                if (!r.intersect(0, 0, full.width, full.height) || r.width() <= 0 || r.height() <= 0) full
+                else Bitmap.createBitmap(full, r.left, r.top, r.width(), r.height())
+                    .also { if (it !== full) full.recycle() }
+            }
+        } finally {
+            p.close()
+        }
+    }
+
+    private fun openSafely(page: Int): PdfRenderer.Page? =
+        if (page < 0 || page >= renderer.pageCount) null
+        else runCatching { renderer.openPage(page) }.getOrNull()
+
+    override fun close() {
+        runCatching { renderer.close() }
+        runCatching { owned.close() }
+    }
+
+    companion object {
+        operator fun invoke(context: Context, uriText: String): PdfPageSource? {
+            val fd = runCatching {
+                context.contentResolver.openFileDescriptor(Uri.parse(uriText), "r")
+            }.getOrNull() ?: return null
+            return try {
+                PdfPageSource(PdfRenderer(fd), fd)
+            } catch (_: Exception) {
+                runCatching { fd.close() }
+                null
+            }
+        }
+    }
 }
 
 /**

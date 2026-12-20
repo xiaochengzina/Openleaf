@@ -165,8 +165,8 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
 
     LaunchedEffect(pagerState, state.pageCount) {
         snapshotFlow { pagerState.currentPage }.collect { p ->
-            // 翻页时丢弃放大状态：放大的是这一页，不是下一页
-            if (zoomedPage != null && zoomedPage != p) {
+            // 放大/拖动都是这一页的状态，翻页后一律清零
+            if (zoomedPage != null || transform != ZoomMath.Transform(1f, 0f, 0f)) {
                 transform = ZoomMath.Transform(1f, 0f, 0f)
                 zoomedPage = null
             }
@@ -240,13 +240,15 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
             }
             .pointerInput(viewport.width, viewport.height) {
                 detectDragGestures { change, drag ->
-                    if (transform.scale <= 1.01f) return@detectDragGestures
-                    transform = ZoomMath.pan(
+                    // 1x 也允许拖：长页纵向超出视口时，拖不到页尾就读不完。
+                    // 内容刚好铺满视口时钳位把位移压成 0，等于没有这个手势。
+                    val moved = ZoomMath.pan(
                         transform, drag.x, drag.y,
                         viewport.width.toFloat(), viewport.height.toFloat(),
                         contentW(), contentH(),
                     )
-                    change.consume()
+                    if (moved != transform) change.consume()
+                    transform = moved
                 }
             },
     ) {
@@ -260,7 +262,9 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
         ) { page ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 state.layout.getOrNull(page)?.let { ref ->
-                    val active = if (zoomedPage == page) transform else ZoomMath.Transform(1f, 0f, 0f)
+                    // 位移/放大只作用于当前页；预取页保持原样
+                    val active = if (page == pagerState.currentPage) transform
+                    else ZoomMath.Transform(1f, 0f, 0f)
                     PageImage(
                         controller = controller,
                         ref = ref,

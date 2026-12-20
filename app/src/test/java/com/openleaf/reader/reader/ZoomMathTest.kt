@@ -73,6 +73,18 @@ class ZoomMathTest {
         assertEquals(0f, dragged.x, 0.001f)
     }
 
+    /** 1x 下也要能纵向拖到页尾；内容不超高时位移被钳成 0 */
+    @Test
+    fun tallContentPansAtOneTimes() {
+        val one = ZoomMath.Transform(1f, 0f, 0f)
+        val panned = ZoomMath.pan(one, 0f, -600f, vpW, vpH, contentW = vpW, contentH = 4000f)
+        assertEquals(-600f, panned.y, 0.5f)
+        assertEquals(1f, panned.scale, 0.001f)
+
+        val fits = ZoomMath.pan(one, 0f, -600f, vpW, vpH)
+        assertEquals(0f, fits.y, 0.001f)
+    }
+
     @Test
     fun returningToOneClearsTranslation() {
         val t = ZoomMath.Transform(1.0001f, 120f, 300f)

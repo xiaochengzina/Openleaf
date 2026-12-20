@@ -71,6 +71,10 @@ object ZoomMath {
     fun toggleScale(current: Float, factor: Float): Float =
         if (current > 1.01f) 1f else factor.coerceIn(1f, 6f)
 
+    /**
+     * 拖动平移。不在回到 1x 时自动归零：长页在 1x 下也要能纵向拖到页尾，
+     * 钳位本身已经保证拖不出黑边。
+     */
     fun pan(
         t: Transform,
         dx: Float,
@@ -79,7 +83,7 @@ object ZoomMath {
         viewportH: Float,
         contentW: Float = viewportW,
         contentH: Float = viewportH,
-    ): Transform = resetIfIdentity(
-        clamp(t.copy(x = t.x + dx, y = t.y + dy), viewportW, viewportH, contentW, contentH),
+    ): Transform = clamp(
+        t.copy(x = t.x + dx, y = t.y + dy), viewportW, viewportH, contentW, contentH,
     )
 }
