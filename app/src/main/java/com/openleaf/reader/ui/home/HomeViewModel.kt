@@ -28,6 +28,7 @@ sealed interface HomeEvent {
     data object ToggleFavorites : HomeEvent
     /** null 表示回到"全部" */
     data class SelectShelf(val id: Long?) : HomeEvent
+    data class SelectTag(val id: Long?) : HomeEvent
     data class CreateShelf(val name: String) : HomeEvent
     data class DeleteShelf(val id: Long) : HomeEvent
     data class MoveToShelf(val comicId: Long, val shelfId: Long?) : HomeEvent
@@ -47,11 +48,12 @@ data class HomeUiModel(
     val query: String = "",
     val favoritesOnly: Boolean = false,
     val shelfId: Long? = null,
+    val tagId: Long? = null,
     val appSettings: AppSettings = AppSettings(),
     val archiveBytes: Long = 0L,
     val imageBytes: Long = 0L,
 ) {
-    val filtering: Boolean get() = query.isNotBlank() || favoritesOnly || shelfId != null
+    val filtering: Boolean get() = query.isNotBlank() || favoritesOnly || shelfId != null || tagId != null
 }
 
 class HomeViewModel(private val repo: Repository) : ViewModel() {
@@ -86,7 +88,11 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                 applyFilter()
             }
             is HomeEvent.SelectShelf -> {
-                _state.value = _state.value.copy(shelfId = event.id)
+                _state.value = _state.value.copy(shelfId = event.id, tagId = null)
+                applyFilter()
+            }
+            is HomeEvent.SelectTag -> {
+                _state.value = _state.value.copy(tagId = event.id, shelfId = null)
                 applyFilter()
             }
             is HomeEvent.CreateShelf -> if (event.name.isNotBlank()) viewModelScope.launch {
@@ -142,6 +148,7 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
             val flow = when {
                 s.query.isNotBlank() -> repo.searchComics(s.query.trim())
                 s.favoritesOnly -> repo.observeFavorites()
+                s.tagId != null -> repo.observeTaggedComics(s.tagId)
                 s.shelfId != null -> repo.observeShelfComics(s.shelfId)
                 else -> repo.observeRecent(200)
             }

@@ -210,6 +210,17 @@ private fun ShelfBar(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
         item {
             FilterChip(selected = false, onClick = { creating = true }, label = { Text("新建分栏") })
         }
+        // 标签筛选是从详情页点进来的，得有个地方退出去
+        if (state.tagId != null) {
+            item {
+                FilterChip(
+                    selected = true,
+                    onClick = { onEvent(HomeEvent.SelectTag(null)) },
+                    label = { Text("标签筛选") },
+                    trailingIcon = { Icon(Icons.Filled.Close, contentDescription = "退出标签筛选") },
+                )
+            }
+        }
     }
     if (creating) {
         AlertDialog(

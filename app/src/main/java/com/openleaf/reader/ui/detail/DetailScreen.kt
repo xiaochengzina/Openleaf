@@ -3,6 +3,7 @@ package com.openleaf.reader.ui.detail
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -28,10 +30,12 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -61,6 +65,7 @@ fun DetailScreen(
     controller: DetailController,
     onBack: () -> Unit,
     onRead: (chapterId: Long, page: Int, offset: Int) -> Unit,
+    onOpenTag: (Long) -> Unit = {},
 ) {
     val state by controller.state.collectAsStateWithLifecycle()
     var menu by remember { mutableStateOf(false) }
@@ -107,6 +112,7 @@ fun DetailScreen(
                     OutlinedButton(onClick = onBack) { Text("返回") }
                 }
             }
+            item { TagBlock(state = state, controller = controller, onOpenTag = onOpenTag) }
             state.comic?.summary?.takeIf { it.isNotBlank() }?.let { sum ->
                 item { SectionTitle("简介"); Text(sum, style = MaterialTheme.typography.bodyMedium) }
             }
@@ -150,6 +156,66 @@ fun DetailScreen(
             body = "仅从书架移除本漫画的记录，不会删除磁盘上的文件。",
             onDismiss = { confirmDelete = false },
             onConfirm = { confirmDelete = false; controller.deleteComic(); onBack() },
+        )
+    }
+}
+
+@Composable
+private fun TagBlock(state: DetailUiState, controller: DetailController, onOpenTag: (Long) -> Unit) {
+    var adding by remember { mutableStateOf(false) }
+    var text by remember { mutableStateOf("") }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SectionTitle("标签")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            state.tags.forEach { tag ->
+                FilterChip(
+                    selected = false,
+                    onClick = { onOpenTag(tag.id) },
+                    label = { Text(tag.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    trailingIcon = {
+                        Icon(
+                            Icons.Filled.Close,
+                            contentDescription = "移除标签",
+                            modifier = Modifier.size(16.dp).clickable { controller.removeTag(tag.id) },
+                        )
+                    },
+                )
+            }
+            OutlinedButton(onClick = { adding = true }) { Text("添加标签") }
+        }
+        if (state.tags.isEmpty()) {
+            Text("还没有标签", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    if (adding) {
+        AlertDialog(
+            onDismissRequest = { adding = false },
+            title = { Text("添加标签") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(value = text, onValueChange = { text = it }, singleLine = true, label = { Text("名称") })
+                    val suggestions = state.allTags.filter { it.id !in state.tags.map { t -> t.id } }.take(8)
+                    if (suggestions.isNotEmpty()) {
+                        Text("已有", style = MaterialTheme.typography.bodySmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            suggestions.forEach { t ->
+                                FilterChip(selected = false, onClick = { text = t.name }, label = { Text(t.name) })
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (text.isNotBlank()) controller.addTag(text)
+                    text = ""; adding = false
+                }) { Text("添加") }
+            },
+            dismissButton = { TextButton(onClick = { text = ""; adding = false }) { Text("取消") } },
         )
     }
 }

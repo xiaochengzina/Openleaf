@@ -139,6 +139,26 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
     suspend fun isFavorite(comicId: Long) = db.favoriteDao().find(comicId) != null
 
     fun observeShelfComics(tabId: Long) = db.comicDao().observeByTab(tabId)
+    fun observeComicTags(comicId: Long) = db.tagDao().observeByComic(comicId)
+    fun observeTaggedComics(tagId: Long) = db.tagDao().observeComicsByTag(tagId)
+
+    /** 同名标签复用，不重复建 */
+    suspend fun addTagToComic(comicId: Long, name: String): Boolean {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return false
+        val dao = db.tagDao()
+        val tag = dao.byName(trimmed) ?: Tag(name = trimmed).let {
+            it.copy(id = dao.insert(it))
+        }
+        dao.link(TagLink(tagId = tag.id, comicId = comicId))
+        return true
+    }
+
+    /** 标签不再挂任何漫画时顺手删掉，免得筛选条里出现空标签 */
+    suspend fun removeTagFromComic(tagId: Long, comicId: Long) {
+        db.tagDao().unlink(tagId, comicId)
+        if (db.tagDao().linkCount(tagId) == 0) db.tagDao().deleteById(tagId)
+    }
 
     /** tabId == null 表示"移出分栏"，回到全部列表 */
     suspend fun setComicTab(comicId: Long, tabId: Long?) = db.comicDao().setTab(comicId, tabId)

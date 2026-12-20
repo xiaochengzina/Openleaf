@@ -147,8 +147,20 @@ interface TagDao {
     @Insert suspend fun insert(tag: Tag): Long
     @Delete suspend fun delete(tag: Tag)
 
+    @Query("DELETE FROM tag WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
     @Query("SELECT * FROM tag ORDER BY name")
     fun observeAll(): Flow<List<Tag>>
+
+    @Query("SELECT * FROM tag WHERE name = :name LIMIT 1")
+    suspend fun byName(name: String): Tag?
+
+    @Query("SELECT tag.* FROM tag INNER JOIN tag_link ON tag_link.tagId = tag.id WHERE tag_link.comicId = :comicId ORDER BY tag.name")
+    fun observeByComic(comicId: Long): Flow<List<Tag>>
+
+    @Query("SELECT COUNT(*) FROM tag_link WHERE tagId = :tagId")
+    suspend fun linkCount(tagId: Long): Int
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun link(link: TagLink)
 

@@ -74,6 +74,10 @@ class MainActivity : ComponentActivity() {
                             controller = detailVm,
                             onBack = { detailComicId = null },
                             onRead = { chapterId, page, offset -> openReader(open, chapterId, page, offset) },
+                            onOpenTag = {
+                                detailComicId = null
+                                vm.on(HomeEvent.SelectTag(it))
+                            },
                         )
                     } else {
                         BackHandler { finish() }
