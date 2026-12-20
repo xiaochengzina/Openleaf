@@ -9,6 +9,11 @@
     <string name="empty_library_sub">支持 图片目录 / ZIP / CBZ，后续支持 PDF、EPUB</string>
 
     <!-- 书架 / 详情 -->
+    <string name="home_title">首页</string>
+    <string name="search_hint">搜索</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_favorite">收藏</string>
+    <string name="empty_filtered">这里还没有漫画</string>
     <string name="update">更新</string>
     <string name="read">阅读</string>
     <string name="unread">未读</string>

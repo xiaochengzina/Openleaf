@@ -54,6 +54,15 @@ interface ComicDao {
     @Query("DELETE FROM comic WHERE id = :id")
     suspend fun deleteById(id: Long)
 
+    @Query("SELECT * FROM comic WHERE tabId = :tabId ORDER BY updateDate DESC")
+    fun observeByTab(tabId: Long): Flow<List<Comic>>
+
+    @Query("UPDATE comic SET tabId = :tabId WHERE id = :id")
+    suspend fun setTab(id: Long, tabId: Long?)
+
+    @Query("UPDATE comic SET tabId = NULL WHERE tabId = :tabId")
+    suspend fun clearTab(tabId: Long)
+
     @Query("DELETE FROM comic WHERE libraryId = :libraryId")
     suspend fun clearLibrary(libraryId: Long)
 }
@@ -113,6 +122,9 @@ interface ShelfDao {
 
     @Query("SELECT * FROM shelf ORDER BY id")
     fun observeAll(): Flow<List<Shelf>>
+
+    @Query("DELETE FROM shelf WHERE id = :id")
+    suspend fun deleteById(id: Long)
 }
 
 @Dao

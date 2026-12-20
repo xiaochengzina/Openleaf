@@ -8,6 +8,8 @@ import com.openleaf.reader.OpenleafApp
 import com.openleaf.reader.data.Comic
 import com.openleaf.reader.data.Library
 import com.openleaf.reader.data.Repository
+import com.openleaf.reader.data.Shelf
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,24 +22,42 @@ sealed interface HomeEvent {
     data class OpenComic(val comicId: Long) : HomeEvent
     data class RemoveLibrary(val id: Long) : HomeEvent
     data class RefreshLibrary(val id: Long) : HomeEvent
+    data class QueryChanged(val text: String) : HomeEvent
+    data object ToggleFavorites : HomeEvent
+    /** null 表示回到"全部" */
+    data class SelectShelf(val id: Long?) : HomeEvent
+    data class CreateShelf(val name: String) : HomeEvent
+    data class DeleteShelf(val id: Long) : HomeEvent
+    data class MoveToShelf(val comicId: Long, val shelfId: Long?) : HomeEvent
+    data class DeleteComic(val comicId: Long) : HomeEvent
     data object DismissMessage : HomeEvent
 }
 
 data class HomeUiModel(
     val libraries: List<Library> = emptyList(),
+    val shelves: List<Shelf> = emptyList(),
     val comics: List<Comic> = emptyList(),
     val busy: Boolean = false,
     val message: String? = null,
-)
+    val query: String = "",
+    val favoritesOnly: Boolean = false,
+    val shelfId: Long? = null,
+) {
+    val filtering: Boolean get() = query.isNotBlank() || favoritesOnly || shelfId != null
+}
 
 class HomeViewModel(private val repo: Repository) : ViewModel() {
 
     private val _state = MutableStateFlow(HomeUiModel(busy = true))
     val state: StateFlow<HomeUiModel> = _state.asStateFlow()
 
+    /** 筛选条件一变就要换数据源，用可取消的 Job 而不是三个并列的 collect */
+    private var listJob: Job? = null
+
     init {
-        viewModelScope.launch { repo.observeLibraries().collect { libs -> _state.value = _state.value.copy(libraries = libs) } }
-        viewModelScope.launch { repo.observeRecent(120).collect { rows -> _state.value = _state.value.copy(comics = rows, busy = false) } }
+        viewModelScope.launch { repo.observeLibraries().collect { l -> _state.value = _state.value.copy(libraries = l) } }
+        viewModelScope.launch { repo.observeShelves().collect { s -> _state.value = _state.value.copy(shelves = s) } }
+        applyFilter()
     }
 
     fun on(event: HomeEvent) {
@@ -50,6 +70,48 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
             }
             is HomeEvent.RefreshLibrary -> runLibraryJob(event.id, refreshing = true)
             is HomeEvent.Picked -> runLibraryJob(null, refreshing = false, uri = event.uri)
+            is HomeEvent.QueryChanged -> { _state.value = _state.value.copy(query = event.text); applyFilter() }
+            HomeEvent.ToggleFavorites -> {
+                _state.value = _state.value.copy(favoritesOnly = !_state.value.favoritesOnly)
+                applyFilter()
+            }
+            is HomeEvent.SelectShelf -> {
+                _state.value = _state.value.copy(shelfId = event.id)
+                applyFilter()
+            }
+            is HomeEvent.CreateShelf -> if (event.name.isNotBlank()) viewModelScope.launch {
+                repo.createShelf(event.name.trim())
+            }
+            is HomeEvent.DeleteShelf -> viewModelScope.launch {
+                repo.deleteShelf(event.id)
+                if (_state.value.shelfId == event.id) {
+                    _state.value = _state.value.copy(shelfId = null)
+                    applyFilter()
+                }
+            }
+            is HomeEvent.MoveToShelf -> viewModelScope.launch {
+                repo.setComicTab(event.comicId, event.shelfId)
+                _state.value = _state.value.copy(message = if (event.shelfId == null) "已移出分栏" else "已移入分栏")
+            }
+            is HomeEvent.DeleteComic -> viewModelScope.launch {
+                repo.deleteComic(event.comicId)
+                _state.value = _state.value.copy(message = "已从书架删除")
+            }
+        }
+    }
+
+    private fun applyFilter() {
+        listJob?.cancel()
+        val s = _state.value
+        listJob = viewModelScope.launch {
+            _state.value = _state.value.copy(busy = true)
+            val flow = when {
+                s.query.isNotBlank() -> repo.searchComics(s.query.trim())
+                s.favoritesOnly -> repo.observeFavorites()
+                s.shelfId != null -> repo.observeShelfComics(s.shelfId)
+                else -> repo.observeRecent(200)
+            }
+            flow.collect { rows -> _state.value = _state.value.copy(comics = rows, busy = false) }
         }
     }
 
@@ -67,6 +129,7 @@ class HomeViewModel(private val repo: Repository) : ViewModel() {
                         busy = false,
                         message = if (refreshing) "更新完成，$n 部漫画" else "已导入 $n 部漫画",
                     )
+                    applyFilter()
                 }
                 .onFailure { e ->
                     _state.value = _state.value.copy(busy = false, message = "失败：${e.message ?: "未知错误"}")

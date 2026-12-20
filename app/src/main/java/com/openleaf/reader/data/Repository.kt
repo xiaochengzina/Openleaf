@@ -137,6 +137,20 @@ class Repository(private val context: Context, private val db: OpenleafDb) {
 
     suspend fun isFavorite(comicId: Long) = db.favoriteDao().find(comicId) != null
 
+    fun observeShelfComics(tabId: Long) = db.comicDao().observeByTab(tabId)
+
+    /** tabId == null 表示"移出分栏"，回到全部列表 */
+    suspend fun setComicTab(comicId: Long, tabId: Long?) = db.comicDao().setTab(comicId, tabId)
+
+    suspend fun createShelf(name: String): Long =
+        db.shelfDao().insert(Shelf(name = name))
+
+    /** 删分栏不删漫画：漫画记录还在，只是不再属于任何分栏 */
+    suspend fun deleteShelf(shelfId: Long) {
+        db.comicDao().clearTab(shelfId)
+        db.shelfDao().deleteById(shelfId)
+    }
+
     companion object {
         fun sortKey(name: String) = NaturalSort.key(name)
     }

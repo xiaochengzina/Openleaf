@@ -66,6 +66,8 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     val open = detailComicId
                     if (open != null) {
+                        // 不加这条，系统返回键会直接 finish 整个 Activity 而不是回书架
+                        BackHandler { detailComicId = null }
                         DetailScreen(
                             controller = detailVm,
                             onBack = { detailComicId = null },
