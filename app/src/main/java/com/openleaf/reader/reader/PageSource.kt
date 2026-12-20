@@ -169,6 +169,22 @@ class ArchivePageSource private constructor(
             return ArchivePageSource(zip, null, entries)
         }
 
+        /** 按给定条目名顺序建源（EPUB 用 spine 定序，而不是按文件名排） */
+        fun fromEntries(
+            context: Context,
+            archiveUri: String,
+            entryNames: List<String>,
+            maxCacheGb: Int = 2,
+        ): ArchivePageSource? {
+            if (entryNames.isEmpty()) return null
+            val file = ArchiveCache.localCopy(context, archiveUri) ?: return null
+            ArchiveCache.enforceLimit(context, maxCacheGb)
+            val zip = runCatching { ZipFile(file) }.getOrNull() ?: return null
+            val entries = entryNames.mapNotNull { zip.getEntry(it) }
+            if (entries.isEmpty()) { runCatching { zip.close() }; return null }
+            return ArchivePageSource(zip, null, entries)
+        }
+
         private val IMAGE_EXTS = setOf("jpg", "jpeg", "png", "webp", "gif", "bmp", "avif")
 
         fun naturalKey(s: String): String {

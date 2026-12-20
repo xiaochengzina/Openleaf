@@ -29,7 +29,8 @@ object PageSourceFactory {
         TYPE_ARCHIVE -> ArchivePageSource(context, path, maxArchiveCacheGb)
             ?: FolderPageSource(context, emptyList())
         TYPE_PDF -> PdfPageSource(context, path) ?: FolderPageSource(context, emptyList())
-        // EPUB 在后续阶段接入，先给出空源而不是崩溃
+        TYPE_EPUB -> EpubPageSource(context, path, maxArchiveCacheGb)
+            ?: FolderPageSource(context, emptyList())
         else -> FolderPageSource(context, emptyList())
     }
 
