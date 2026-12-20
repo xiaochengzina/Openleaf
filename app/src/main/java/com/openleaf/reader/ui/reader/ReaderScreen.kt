@@ -30,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,6 +82,15 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
     val width = contentWidth(viewport.width, marginPx)
+
+    // 恢复已保存位置：等列表真正布局完再跳，且只消费一次
+    LaunchedEffect(state.chapter?.id, state.loading, state.pageCount) {
+        if (state.loading || state.pageCount == 0) return@LaunchedEffect
+        snapshotFlow { listState.layoutInfo.visibleItemsInfo.isNotEmpty() }
+            .first { it }
+        val target = controller.takeRestoreTarget() ?: return@LaunchedEffect
+            listState.scrollToItem(target.first.coerceIn(0, state.pageCount - 1), target.second.coerceAtLeast(0))
+    }
 
     LaunchedEffect(listState, state.pageCount) {
         snapshotFlow {

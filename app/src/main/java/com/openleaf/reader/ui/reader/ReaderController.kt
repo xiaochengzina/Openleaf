@@ -142,6 +142,8 @@ class ReaderController(private val repo: Repository) : ViewModel() {
         source?.close()
         source = src
         val page = _state.value.page.coerceIn(0, maxOf(0, src.pageCount - 1))
+        val offset = _state.value.offset
+        restoreTarget = (page to offset).takeIf { page > 0 || offset > 0 }
         _state.value = _state.value.copy(
             loading = false,
             pageCount = src.pageCount,
@@ -178,6 +180,14 @@ class ReaderController(private val repo: Repository) : ViewModel() {
 
     private fun cacheKey(page: Int, reqWidth: Int, cfg: ReaderConfig): String =
         "$page@$reqWidth#${if (cfg.trimWhiteEdges) "t${cfg.trimBlur}_${cfg.trimIgnoreSides}${cfg.trimProtect}" else "0"}"
+
+    /**
+     * 一次性恢复目标。不能用 state.page 驱动恢复：列表首次布局会先上报
+     * (0, 0)，把待恢复的页码覆盖掉，实测会跳到错误的深度。
+     */
+    private var restoreTarget: Pair<Int, Int>? = null
+
+    fun takeRestoreTarget(): Pair<Int, Int>? = restoreTarget.also { restoreTarget = null }
 
     /** 换配置或换章节时清掉位图缓存，避免旧裁剪结果占着预算 */
     fun invalidateBitmaps() = cache.clear()
