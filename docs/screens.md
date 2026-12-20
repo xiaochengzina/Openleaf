@@ -1,0 +1,86 @@
+# 屏幕与组件清单（从旧包提取）
+
+## Manifest 声明
+- com.mhdh.mh_ark.App
+- com.mhdh.mh_ark.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+- com.mhdh.mh_ark.ui.ComicActivity
+- com.mhdh.mh_ark.ui.MainActivity
+- com.mhdh.mh_ark.ui.activity.RebirthActivity
+- com.mhdh.mh_ark.ui.activity.SearchComicActivity
+- com.mhdh.mh_ark.ui.activity.SplashScreenActivity
+- com.mhdh.mh_ark.ui.activity.cache.CacheActivity
+- com.mhdh.mh_ark.ui.activity.config.ConfigActivity
+- com.mhdh.mh_ark.ui.activity.manage.ManageComicActivity
+- com.mhdh.mh_ark.ui.activity.setting.SettingActivity
+- com.mhdh.mhview.MHScanService
+
+## dex 中的 Activity/Fragment 类名（含被 R8 保留的）
+
+## 阅读配置项（来自 string 资源 mh_config_item_*）
+- app_config_item_1 = 亮暗样式
+- app_config_item_2 = 触摸震动反馈
+- app_config_item_4 = 同步时间线路
+- app_config_item_5 = 软件缓存
+- app_config_item_6 = 跳过漫画详情界面
+- app_config_item_7 = 最大缓存(G)
+- app_config_item_8 = 主题颜色
+- app_config_item_9 = 打开漫画时默认弹出工具栏UI
+- config_null = 获取阅读配置失败
+- config_options = 配置项
+- config_setting_default_h_config = 设为默认横屏配置
+- config_setting_default_h_config_for_apply_all = 所有漫画
+- config_setting_default_h_config_for_apply_null = 未设置横屏配置的漫画
+- config_setting_default_h_config_message = 作为横屏配置使用时将忽略此配置中关于屏幕方向相关配置项
+- config_setting_remove_config = 删除配置
+- config_setting_remove_default_h_config = 移除默认横屏配置
+- mh_config_item_1 = 滑动模式
+- mh_config_item_100 = 上张图片预加载系数
+- mh_config_item_100_summary = 预加载系数以屏幕尺寸的百分比表示,1 代表预加载一屏,0 代表不预加载
+- mh_config_item_101 = 下张图片预加载系数
+- mh_config_item_150 = 裁剪白边
+- mh_config_item_151 = 算法类型
+- mh_config_item_152 = 白边识别强度
+- mh_config_item_152_summary = 数值越大,识别白边时的模糊度越大,越容易将内容识别为白边
+- mh_config_item_153 = 检测白边时忽略左右两侧
+- mh_config_item_153_summary = 此设置防止垂直阅读条漫时,裁剪两侧白边后图片内容对不齐
+- mh_config_item_154 = 裁剪保护
+- mh_config_item_154_summary = 开启后裁剪的单边长度不超过图片长度的百分之十,防止图片裁剪过小
+- mh_config_item_2 = 双击放大
+- mh_config_item_200 = 音量键翻页
+- mh_config_item_201 = 垂直滑动时翻页高度
+- mh_config_item_202 = 点击翻页
+- mh_config_item_203 = 开始阅读时显示点击翻页范围
+- mh_config_item_204 = 鼠标滚轮翻页
+- mh_config_item_205 = 点击翻页区域上下页互换
+- mh_config_item_206 = 翻页动画
+- mh_config_item_206_summary = 非滑动触发的翻页是否显示动画
+- mh_config_item_207 = 翻页动画时长
+- mh_config_item_250 = PDF加载质量
+- mh_config_item_250_summary = 此配置项用于计算PDF渲染时的图片宽高,如果PDF内图片像素原本就不高,提高此配置项也不会提升清晰度
+- mh_config_item_251 = EPUB快速解析
+- mh_config_item_251_summary = 如遇到不规范EPUB漫画文件,请关闭此选项,关闭后将影响打开速度,尤其是远程仓库中EPUB流式阅读
+- mh_config_item_3 = 惯性滑动动力
+- mh_config_item_300 = 文件内目录加载所有图片
+- mh_config_item_300_summary = 存在文件内目录时,开启此配置项将加载所有目录内图片同时显示,否则只加载当前目录下图片
+- mh_config_item_3_summary = 滑动手势松手后,数值越大,惯性滑动动力越大
+- mh_config_item_4 = 触发翻页时垂直方向阻力
+- mh_config_item_4_summary = 水平滑动松手时,垂直方向阻力越大,滑动手势越必须趋于水平才能触发翻页
+- mh_config_item_5 = 长按放大
+- mh_config_item_50 = 页数显示
+- mh_config_item_51 = 阅读时屏幕常亮
+- mh_config_item_53 = 原图显示
+- mh_config_item_53_summary = 关闭后,软件会将宽度大于屏幕宽度的图片缩放为屏幕宽度,更节省内存
+- mh_config_item_54 = 启用32位颜色解码
+- mh_config_item_54_summary = 颜色质量更高,但内存占用也更高
+- mh_config_item_55 = 阅读时屏幕方向
+- mh_config_item_56 = 阅读时图片两侧边距
+- mh_config_item_57 = 阅读时背景
+- mh_config_item_58 = 图片缩放模式
+- mh_config_item_59 = 首张图片显示类型
+- mh_config_item_6 = 图片放大倍数
+- mh_config_item_60 = 图片显示类型
+- mh_config_item_62 = 跳过空白页
+- mh_config_item_63_summary = 选择首张空白页页数,自身及其之后每隔一张图片都将跳过显示,为0时关闭此功能
+- mh_config_item_7 = 滑动速度放大倍数
+- mh_config_item_8 = 放大后焦点位置
+- mh_config_item_9 = 放大倍数

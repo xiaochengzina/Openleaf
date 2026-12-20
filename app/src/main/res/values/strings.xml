@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name 是自拟的；其余措辞沿用旧包提取结果（docs/strings.xml 共 608 条），
+         以保证"看起来、用起来是同一个东西" -->
+    <string name="app_name">Openleaf</string>
+
+    <string name="add_local_library">添加本地仓库</string>
+    <string name="empty_library_hint">还没有仓库，点右下角添加一个本地目录</string>
+    <string name="empty_library_sub">支持 图片目录 / ZIP / CBZ，后续支持 PDF、EPUB</string>
+
+    <!-- 书架 / 详情 -->
+    <string name="update">更新</string>
+    <string name="read">阅读</string>
+    <string name="unread">未读</string>
+    <string name="catalog">目录</string>
+    <string name="just_now">刚刚</string>
+
+    <!-- 阅读页 -->
+    <string name="loading_child_tip">章节加载中, 请稍后…</string>
+    <string name="loading_image_tip">图片加载中, 请稍后…</string>
+    <string name="reload">重新加载</string>
+    <string name="next_child_tip">加载完毕, 进入下一章</string>
+    <string name="before_child_tip">加载完毕, 进入上一章</string>
+
+    <!-- 设置：应用级 -->
+    <string name="app_config_dark_mode">亮暗样式</string>
+    <string name="app_config_haptic">触摸震动反馈</string>
+    <string name="app_config_cache">软件缓存</string>
+    <string name="app_config_skip_detail">跳过漫画详情界面</string>
+    <string name="app_config_max_cache">最大缓存(G)</string>
+    <string name="app_config_theme">主题颜色</string>
+    <string name="app_config_toolbar_on_open">打开漫画时默认弹出工具栏UI</string>
+
+    <!-- 设置：阅读级（与 ReaderConfig 字段一一对应） -->
+    <string name="cfg_scroll_mode">滑动模式</string>
+    <string name="cfg_fling_power">惯性滑动动力</string>
+    <string name="cfg_fling_power_sub">滑动手势松手后,数值越大,惯性滑动动力越大</string>
+    <string name="cfg_cross_resist">触发翻页时垂直方向阻力</string>
+    <string name="cfg_cross_resist_sub">水平滑动松手时,垂直方向阻力越大,滑动手势越必须趋于水平才能触发翻页</string>
+    <string name="cfg_flip_anim">翻页动画</string>
+    <string name="cfg_flip_anim_sub">非滑动触发的翻页是否显示动画</string>
+    <string name="cfg_flip_anim_ms">翻页动画时长</string>
+    <string name="cfg_volume_flip">音量键翻页</string>
+    <string name="cfg_wheel_flip">鼠标滚轮翻页</string>
+    <string name="cfg_auto_flip_length">垂直滑动时翻页高度</string>
+    <string name="cfg_click_flip">点击翻页</string>
+    <string name="cfg_click_flip_show">开始阅读时显示点击翻页范围</string>
+    <string name="cfg_click_flip_swap">点击翻页区域上下页互换</string>
+    <string name="cfg_double_tap_zoom">双击放大</string>
+    <string name="cfg_long_press_zoom">长按放大</string>
+    <string name="cfg_zoom_factor">图片放大倍数</string>
+    <string name="cfg_zoom_anchor">放大锚点</string>
+    <string name="cfg_trim">裁剪白边</string>
+    <string name="cfg_trim_algorithm">算法类型</string>
+    <string name="cfg_trim_blur">白边识别强度</string>
+    <string name="cfg_trim_blur_sub">数值越大,识别白边时的模糊度越大,越容易将内容识别为白边</string>
+    <string name="cfg_trim_ignore_sides">检测白边时忽略左右两侧</string>
+    <string name="cfg_trim_ignore_sides_sub">此设置防止垂直阅读条漫时,裁剪两侧白边后图片内容对不齐</string>
+    <string name="cfg_trim_protect">裁剪保护</string>
+    <string name="cfg_trim_protect_sub">开启后裁剪的单边长度不超过图片长度的百分之十,防止图片裁剪过小</string>
+    <string name="cfg_prefetch_up">上张图片预加载系数</string>
+    <string name="cfg_prefetch_down">下张图片预加载系数</string>
+    <string name="cfg_prefetch_sub">预加载系数以屏幕尺寸的百分比表示,1 代表预加载一屏,0 代表不预加载</string>
+    <string name="cfg_original">原图显示</string>
+    <string name="cfg_original_sub">关闭后,软件会将宽度大于屏幕宽度的图片缩放为屏幕宽度,更节省内存</string>
+    <string name="cfg_32bit">启用32位颜色解码</string>
+    <string name="cfg_32bit_sub">颜色质量更高,但内存占用也更高</string>
+    <string name="cfg_split_wide">宽度大于高度的图片才会被分割</string>
+    <string name="cfg_page_number">页数显示</string>
+    <string name="cfg_keep_screen_on">阅读时屏幕常亮</string>
+    <string name="cfg_orientation">阅读时屏幕方向</string>
+    <string name="cfg_side_margin">阅读时图片两侧边距</string>
+    <string name="cfg_background">阅读时背景</string>
+    <string name="cfg_image_scale">图片缩放模式</string>
+    <string name="cfg_first_image">首张图片显示类型</string>
+    <string name="cfg_nested_images">文件内目录加载所有图片</string>
+    <string name="cfg_nested_images_sub">存在文件内目录时,开启此配置项将加载所有目录内图片同时显示,否则只加载当前目录下图片</string>
+    <string name="cfg_pdf_quality">PDF加载质量</string>
+
+    <!-- 选项值 -->
+    <string name="scroll_type_1">垂直连贯</string>
+    <string name="scroll_type_2">水平左滑</string>
+    <string name="scroll_type_3">水平右滑</string>
+    <string name="click_flip_type_2">左右</string>
+    <string name="click_flip_type_3">对角(左下-右上)</string>
+    <string name="click_flip_type_4">对角(左上-右下)</string>
+    <string name="auto_flip_length_type_1">图片高度</string>
+    <string name="auto_flip_length_type_2">半屏高度</string>
+    <string name="auto_flip_length_type_3">一屏高度</string>
+    <string name="image_read_scale_type_1">填充屏幕宽度</string>
+    <string name="image_read_scale_type_2">居中</string>
+    <string name="scale_type_1">点击坐标</string>
+    <string name="scale_type_2">点击坐标尽量移动到屏幕中心</string>
+    <string name="scale_type_3">屏幕中心</string>
+    <string name="scale_type_4">图片左上角</string>
+    <string name="scale_type_5">图片右上角</string>
+    <string name="trim_type_1">速度优先</string>
+</resources>
