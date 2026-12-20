@@ -11,7 +11,7 @@
     <!-- 书架 / 详情 -->
     <!-- 首页外壳（措辞取自旧包 docs/strings.xml） -->
     <string name="home">首页</string>
-    <string name="tab">书架</string>
+    <string name="shelf_tab">书架</string>
     <string name="all">全部</string>
     <string name="favorite">收藏</string>
     <string name="tag_filter_title">标签</string>

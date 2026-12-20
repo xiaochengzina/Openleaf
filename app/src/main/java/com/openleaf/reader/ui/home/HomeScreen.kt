@@ -129,7 +129,7 @@ fun HomeScreen(
                     selected = page == 1,
                     onClick = { page = 1 },
                     icon = { Icon(painterResource(R.drawable.ic_tab), null) },
-                    label = { Text(stringResource(R.string.tab)) },
+                    label = { Text(stringResource(R.string.shelf_tab)) },
                     alwaysShowLabel = false,
                 )
             }
@@ -337,7 +337,7 @@ private fun ComicPage(
         state.favoritesOnly -> stringResource(R.string.favorite)
         state.tagId != null -> stringResource(R.string.tag_filter_title)
         state.shelfId != null ->
-            state.shelves.firstOrNull { it.id == state.shelfId }?.name ?: stringResource(R.string.tab)
+            state.shelves.firstOrNull { it.id == state.shelfId }?.name ?: stringResource(R.string.shelf_tab)
         else -> stringResource(R.string.all)
     }
     Column(Modifier.fillMaxSize()) {
@@ -569,7 +569,7 @@ private fun ShelfPage(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
     var creating by remember { mutableStateOf(state.creatingShelf) }
     var name by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize()) {
-        TitleRow(title = stringResource(R.string.tab), count = state.shelves.size, onEvent = onEvent)
+        TitleRow(title = stringResource(R.string.shelf_tab), count = state.shelves.size, onEvent = onEvent)
         LazyColumn(
             contentPadding = PaddingValues(Spacing.paddingLarge),
             verticalArrangement = Arrangement.spacedBy(Spacing.paddingMedium),
