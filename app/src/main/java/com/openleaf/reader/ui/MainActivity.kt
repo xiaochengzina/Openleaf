@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.ViewModelProvider
 import com.openleaf.reader.R
 import com.openleaf.reader.ui.home.HomeEvent
 import com.openleaf.reader.ui.home.HomeScreen
@@ -21,7 +21,7 @@ import com.openleaf.reader.ui.home.HomeViewModel
 class MainActivity : ComponentActivity() {
 
     private val vm: HomeViewModel by lazy {
-        viewModel(factory = HomeViewModel.factory())
+        ViewModelProvider(this, HomeViewModel.factory())[HomeViewModel::class.java]
     }
 
     private val pickTree = registerForActivityResult(

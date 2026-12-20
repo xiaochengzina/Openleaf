@@ -90,15 +90,23 @@ class Pager(
     fun next(): Int? = if (hasNext) ++page else null
     fun prev(): Int? = if (hasPrev) --page else null
 
-    /** 点击区域判定：左右两半，或对角切分（旧包 click_flip_type 2/3/4） */
+    /**
+     * 点击区域判定。对角模式的命名指**分割线经过的两个角**：
+     *  - DiagonalBL_TR: 线从左下到右上，划出「左上三角」与「右下三角」
+     *  - DiagonalTL_BR: 线从左上到右下，划出「右上三角」与「左下三角」
+     * 约定靠右下/右上的那一侧为下一页（与 LTR 阅读方向一致）。
+     */
     fun pageForTap(x: Int, y: Int, w: Int, h: Int, mode: ClickFlip, swapVertical: Boolean): Int? {
         if (mode == ClickFlip.Off || w <= 0 || h <= 0) return null
-        val forward: Boolean = when (mode) {
+        var forward: Boolean = when (mode) {
             ClickFlip.LeftRight -> if (rtl) x < w / 2 else x >= w / 2
-            ClickFlip.DiagonalBL_TR -> (x >= w / 2) xor (y < h / 2)
-            ClickFlip.DiagonalTL_BR -> (x >= w / 2) xor (y >= h / 2)
+            // x/w + y/h > 1 等价于点在左下-右上连线的右下方
+            ClickFlip.DiagonalBL_TR -> x.toLong() * h + y.toLong() * w > w.toLong() * h
+            // x/w > y/h 等价于点在左上-右下连线的右上方
+            ClickFlip.DiagonalTL_BR -> x.toLong() * h > y.toLong() * w
             ClickFlip.Off -> return null
         }
+        if (rtl && mode == ClickFlip.LeftRight) forward = forward
         val dir = if (swapVertical) !forward else forward
         return if (dir) page + 1 else page - 1
     }

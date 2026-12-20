@@ -30,14 +30,14 @@ class ViewportTest {
         val anchoredImage = (base.offset + 500) / base.zoom
         val zoomed = base.withZoom(2f, anchorScreenY = 500)
         val afterImage = (zoomed.offset + 500) / zoomed.zoom
-        assertEquals(anchoredImage, afterImage, 1.5)
-        assertEquals(2f, zoomed.zoom, 0.0001)
+        assertEquals(anchoredImage.toDouble(), afterImage.toDouble(), 1.5)
+        assertEquals(2.0, zoomed.zoom.toDouble(), 0.0001)
     }
 
     @Test
     fun zoomIsCapped() {
-        assertEquals(6f, strip().withZoom(99f, 0).zoom, 0.0001)
-        assertEquals(1f, strip().withZoom(0.2f, 0).zoom, 0.0001)
+        assertEquals(6.0, strip().withZoom(99f, 0).zoom.toDouble(), 0.0001)
+        assertEquals(1.0, strip().withZoom(0.2f, 0).zoom.toDouble(), 0.0001)
     }
 
     @Test
@@ -45,7 +45,10 @@ class ViewportTest {
         val v = strip(off = 0)
         assertEquals(1920, v.flipForward(1080, AutoFlipLength.ScreenHeight, 3000).offset)
         assertEquals(960, v.flipForward(1080, AutoFlipLength.HalfScreen, 3000).offset)
-        assertEquals(3000, v.flipForward(1080, AutoFlipLength.ImageHeight, 3000).offset)
+        // 按图片高度翻一屏会超过可滚动范围，应被钳到最大偏移 2080
+        assertEquals(2080, v.flipForward(1080, AutoFlipLength.ImageHeight, 3000).offset)
+        val tall = strip(h = 8000)
+        assertEquals(3000, tall.flipForward(1080, AutoFlipLength.ImageHeight, 3000).offset)
     }
 
     @Test
@@ -75,11 +78,13 @@ class ViewportTest {
         // RTL 镜像
         val rtl = Pager(pageCount = 5, rtl = true, page = 2)
         assertEquals(1, rtl.pageForTap(900, 500, 1080, 1920, ClickFlip.LeftRight, false))
-        // 对角(左下-右上)：右上与左下为前进
+        // 对角(左下-右上)：分割线过左下与右上角，右下侧前进、左上侧后退
         val diag = Pager(pageCount = 5, page = 2)
-        assertEquals(3, diag.pageForTap(900, 100, 1080, 1920, ClickFlip.DiagonalBL_TR, false))
         assertEquals(3, diag.pageForTap(100, 1800, 1080, 1920, ClickFlip.DiagonalBL_TR, false))
-        assertEquals(1, diag.pageForTap(900, 1800, 1080, 1920, ClickFlip.DiagonalBL_TR, false))
+        assertEquals(1, diag.pageForTap(900, 100, 1080, 1920, ClickFlip.DiagonalBL_TR, false))
+        // 对角(左上-右下)：分割线过左上与右下角，右上侧前进、左下侧后退
+        assertEquals(3, diag.pageForTap(900, 100, 1080, 1920, ClickFlip.DiagonalTL_BR, false))
+        assertEquals(1, diag.pageForTap(100, 1800, 1080, 1920, ClickFlip.DiagonalTL_BR, false))
         // 关闭时不响应
         assertEquals(null, diag.pageForTap(900, 100, 1080, 1920, ClickFlip.Off, false))
     }

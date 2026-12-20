@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,8 +25,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,17 +37,17 @@ import com.openleaf.reader.data.Comic
 
 @Composable
 fun HomeScreen(state: HomeUiModel, onEvent: (HomeEvent) -> Unit) {
-    val snackbar = remember { SnackbarHostState() }
-
-    LaunchedEffect(state.message) {
-        state.message?.let {
-            snackbar.showText(it)
-            onEvent(HomeEvent.DismissMessage)
-        }
-    }
-
+    // 提示条由状态直接驱动：SnackbarHost 的挂起 API 在 material3 各版本里改过名
+    // (showSnackbar -> showMessage)，用状态渲染可以避开这种版本耦合。
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = {
+            state.message?.let { msg ->
+                Snackbar {
+                    Text(msg, maxLines = 2)
+                    TextButton(onClick = { onEvent(HomeEvent.DismissMessage) }) { Text("知道了") }
+                }
+            }
+        },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { onEvent(HomeEvent.PickLibrary) },

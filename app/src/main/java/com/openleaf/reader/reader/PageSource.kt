@@ -92,8 +92,8 @@ class ArchivePageSource(
     }
 
     override fun close() {
-        runCatching { zip?.close() }
-        runCatching { pfd?.close() }
+        try { zip?.close() } catch (_: Exception) { }
+        try { pfd?.close() } catch (_: Exception) { }
     }
 
     private companion object {
@@ -155,7 +155,7 @@ private object BitmapRegionDecoderCompat {
         } catch (_: Exception) {
             null
         } finally {
-            runCatching { decoder.close() }
+            try { decoder.recycle() } catch (_: Exception) { }
         }
     }
 }

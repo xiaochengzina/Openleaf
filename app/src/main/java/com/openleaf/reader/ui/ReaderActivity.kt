@@ -2,6 +2,11 @@ package com.openleaf.reader.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,9 +28,13 @@ class ReaderActivity : ComponentActivity() {
 
         // TODO: 从 DataStore 读取该漫画/全局配置
         setContent {
-            val view = LocalView.current
-            view.keepScreenOn = config.keepScreenOn
-            // TODO: ReaderCanvas(comicId, chapterId, config)
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    val view = LocalView.current
+                    view.keepScreenOn = config.keepScreenOn
+                    // TODO: ReaderScreen(comicId, chapterId, config)
+                }
+            }
         }
     }
 

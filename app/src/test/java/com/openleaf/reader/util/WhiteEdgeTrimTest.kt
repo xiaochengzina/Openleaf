@@ -75,8 +75,8 @@ class WhiteEdgeTrimTest {
 
     @Test
     fun splitWideOnlyForLandscapeImages() {
-        assertTrue(WhiteEdgeTrim.shouldSplit(1080, 4000, enabled = true))   // 宽>高
-        assertFalse(WhiteEdgeTrim.shouldSplit(1080, 1600, enabled = true))  // 竖图不分
+        assertTrue(WhiteEdgeTrim.shouldSplit(4000, 1080, enabled = true))   // 宽>高才分
+        assertFalse(WhiteEdgeTrim.shouldSplit(1080, 4000, enabled = true))  // 竖图不分
         assertFalse(WhiteEdgeTrim.shouldSplit(1080, 400, enabled = false))  // 开关关掉
     }
 
