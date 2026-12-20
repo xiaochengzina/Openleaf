@@ -1,8 +1,0 @@
-<shape android:shape="0">
-  <size android:height="@dimen/m3_comp_sheet_bottom_docked_drag_handle_height" android:width="@dimen/m3_comp_sheet_bottom_docked_drag_handle_width">
-  </size>
-  <corners android:radius="2dip">
-  </corners>
-  <solid android:color="@color/m3_bottom_sheet_drag_handle_color">
-  </solid>
-</shape>

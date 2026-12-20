@@ -1,8 +1,0 @@
-<inset android:insetLeft="16dip" android:insetRight="16dip" android:insetTop="16dip" android:insetBottom="16dip">
-  <shape android:shape="0">
-    <corners android:radius="?attr/dialogCornerRadius">
-    </corners>
-    <solid android:color="@android:color/black">
-    </solid>
-  </shape>
-</inset>

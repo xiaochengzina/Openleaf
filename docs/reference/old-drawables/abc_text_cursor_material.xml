@@ -1,6 +1,0 @@
-<shape android:shape="0">
-  <size android:height="2dip" android:width="2dip">
-  </size>
-  <solid android:color="@android:color/black">
-  </solid>
-</shape>

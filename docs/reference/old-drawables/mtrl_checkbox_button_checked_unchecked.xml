@@ -1,8 +1,0 @@
-<animated-vector android:drawable="@drawable/mtrl_ic_checkbox_checked">
-  <target android:name="@string/mtrl_checkbox_button_path_group_name" android:animation="@drawable/$mtrl_checkbox_button_checked_unchecked__0">
-  </target>
-  <target android:name="@string/mtrl_checkbox_button_path_group_name" android:animation="@drawable/$mtrl_checkbox_button_checked_unchecked__1">
-  </target>
-  <target android:name="@string/mtrl_checkbox_button_path_name" android:animation="@drawable/$mtrl_checkbox_button_checked_unchecked__2">
-  </target>
-</animated-vector>

@@ -1,2 +1,0 @@
-<objectAnimator android:duration="@integer/mtrl_switch_thumb_post_morphing_duration" android:valueFrom="@string/mtrl_switch_thumb_path_unchecked" android:valueTo="@string/mtrl_switch_thumb_path_morphing" android:valueType="2" android:propertyName="pathData">
-</objectAnimator>

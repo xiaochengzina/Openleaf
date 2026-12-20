@@ -7,7 +7,7 @@
 |---|---|---|
 | `old-layouts/` | 布局 XML（属性名、`@dimen/@color/@style` 引用都已还原） | 172 |
 | `old-menus/` | 导航栏 / 搜索条 / 工具栏菜单定义 | 15 |
-| `old-drawables/` | 矢量 drawable（其中 36 个被新包直接复用为 `app/src/main/res/drawable/ic_*.xml`） | 246 |
+| `old-drawables/` | 旧包自己的矢量 drawable（其中 36 个被新包直接复用为 `app/src/main/res/drawable/ic_*.xml`）；Material 库自带的那 170 个没存，依赖里就有 | 76 |
 | `old-config-items.md` | 旧包功能面：38 个阅读配置项 + 8 个应用级配置 + 分组与双页/排序文案 | 83 条 |
 
 ## 为什么需要它
@@ -21,6 +21,8 @@
 MH_APK=/path/to/base.apk python tools/axmldump.py dumpall docs/reference/old-layouts
 MH_APK=/path/to/base.apk python tools/axmldump.py dumpall docs/reference/old-menus menu
 MH_APK=/path/to/base.apk python tools/axmldump.py dumpdraw docs/reference/old-drawables
+# dumpdraw 会连 Material 库的资源一起解出来（246 个），只保留旧包自己的：
+cd docs/reference/old-drawables && rm -f '$'* abc_* mtrl_* m3_* material_* design_*   notification_* btn_* tooltip_frame_* navigation_empty_icon.xml scroll_bar.xml   avd_hide_password.xml avd_show_password.xml compat_splash_screen* support_spinner*
 ```
 
 需要 `tools/arscparse.py` 在同 PYTHONPATH 下（脚本里是 `from arscparse import Arsc`）。

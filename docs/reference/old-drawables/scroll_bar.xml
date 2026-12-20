@@ -1,6 +1,0 @@
-<shape>
-  <solid android:color="?attr/colorPrimary">
-  </solid>
-  <corners android:radius="4dip">
-  </corners>
-</shape>

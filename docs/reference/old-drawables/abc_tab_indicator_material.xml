@@ -1,6 +1,0 @@
-<selector>
-  <item android:state_selected="true" android:drawable="@drawable/abc_tab_indicator_mtrl_alpha">
-  </item>
-  <item android:drawable="@android:color/transparent">
-  </item>
-</selector>

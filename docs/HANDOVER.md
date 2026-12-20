@@ -129,7 +129,7 @@ git update-ref refs/remotes/origin/main <sha>                     # 否则 statu
 
 - `old-layouts/` —— 172 个布局，属性名和 `@dimen/@color/@style` 引用都还原成了可读形式
 - `old-menus/` —— 导航栏、搜索条、阅读工具栏的菜单定义
-- `old-drawables/` —— 246 个矢量 drawable（新包的 `ic_home`、`ic_play` 等 36 个图标就是从这里直接复用的，
+- `old-drawables/` —— 76 个旧包自己的矢量 drawable（新包的 `ic_home`、`ic_play` 等 36 个图标就是从这里直接复用的，
   不是重画的）
 - `old-config-items.md` —— 旧包 38 个阅读配置项 + 8 个应用级配置的完整清单，
   第 8 节的功能缺口就是照着它逐项对出来的
