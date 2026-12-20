@@ -1,9 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
+
+// 发布密钥不入库：路径与口令放 local.properties（已 gitignore）或环境变量。
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun signingProp(key: String): String? =
+    localProps.getProperty(key) ?: System.getenv(key.uppercase().replace('.', '_'))
 
 android {
     namespace = "com.openleaf.reader"
@@ -18,8 +28,21 @@ android {
         vectorDrawables { useSupportLibrary = true }
     }
 
+    signingConfigs {
+        val store = signingProp("OPENLEAF_KEYSTORE")
+        if (store != null) {
+            create("release") {
+                storeFile = file(store)
+                storePassword = signingProp("OPENLEAF_KEYSTORE_PASSWORD")
+                keyAlias = signingProp("OPENLEAF_KEY_ALIAS") ?: "openleaf"
+                keyPassword = signingProp("OPENLEAF_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
