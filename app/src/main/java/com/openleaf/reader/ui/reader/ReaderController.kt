@@ -6,6 +6,7 @@ import android.graphics.Rect
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.openleaf.reader.OpenleafApp
+import com.openleaf.reader.data.Bookmark
 import com.openleaf.reader.data.Chapter
 import com.openleaf.reader.data.Comic
 import com.openleaf.reader.data.Repository
@@ -39,6 +40,7 @@ data class ReaderUiState(
     /** 垂直长图模式的图片空间偏移 */
     val offset: Int = 0,
     val config: ReaderConfig = ReaderConfig(),
+    val bookmarks: List<Bookmark> = emptyList(),
     val error: String? = null,
 ) {
     val chapter: Chapter? get() = chapters.getOrNull(chapterIndex)
@@ -80,6 +82,11 @@ class ReaderController(private val repo: Repository) : ViewModel() {
         }
         // v1 只用全局阅读配置。按漫画覆盖需要"以全局为基底再叠加"的合并语义，
         // 直接切到 per-comic 会让没配过的书退回默认值，反而丢全局设置。
+        viewModelScope.launch {
+            repo.observeBookmarks(comicId).collect { b ->
+                _state.value = _state.value.copy(bookmarks = b)
+            }
+        }
         viewModelScope.launch {
             repo.readerConfig(null).collect { cfg ->
                 val changed = visualKey(_state.value.config) != visualKey(cfg)

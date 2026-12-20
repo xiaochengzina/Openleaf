@@ -71,6 +71,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        intent.getLongExtra(EXTRA_DETAIL_COMIC, -1L).takeIf { it >= 0 }?.let {
+            detailComicId = it
+            detailVm.open(it)
+        }
+
         setContent {
             val home by vm.state.collectAsStateWithLifecycle()
             OpenleafTheme(darkMode = home.appSettings.darkMode) {
@@ -116,6 +121,10 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         if (detailComicId != null) detailVm.reloadProgress()
+    }
+
+    companion object {
+        const val EXTRA_DETAIL_COMIC = "detail_comic"
     }
 
     private fun openReader(comicId: Long, chapterId: Long, page: Int, offset: Int) {

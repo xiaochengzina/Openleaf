@@ -1,6 +1,7 @@
 package com.openleaf.reader.ui
 
 import android.content.pm.ActivityInfo
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -85,6 +86,14 @@ class ReaderActivity : ComponentActivity() {
                             }
                         },
                         onSelectChapter = { controller.selectChapter(it) },
+                        onFirstPage = { controller.requestPage(0) },
+                        onLastPage = { controller.requestPage(controller.state.value.pageCount - 1) },
+                        onSeekPage = { controller.requestPage(it) },
+                        onDetail = {
+                            val id = controller.state.value.comic?.id ?: return@ReaderScaffold
+                            openDetail(id)
+                            finish()
+                        },
                     ) {
                         ReaderScreen(
                             controller = controller,
@@ -136,6 +145,15 @@ class ReaderActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         lifecycleScope.launch { controller.flushNow() }
+    }
+
+    /** 阅读页的「详情」键：回到书架并直接展开该漫画的详情页 */
+    private fun openDetail(comicId: Long) {
+        startActivity(
+            Intent(this, MainActivity::class.java)
+                .putExtra(MainActivity.EXTRA_DETAIL_COMIC, comicId)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        )
     }
 
     companion object {

@@ -33,6 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.res.stringResource
+import com.openleaf.reader.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -187,7 +190,6 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
                     swap = state.config.clickFlipSwapVertical,
                 )
             }
-        PageNumber(state, Modifier.align(Alignment.BottomCenter))
     }
 }
 
@@ -356,8 +358,7 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
                     swap = state.config.clickFlipSwapVertical,
                 )
             }
-            PageNumber(state, Modifier.align(Alignment.BottomCenter))
-    }
+        }
 }
 
 @Composable
@@ -422,85 +423,80 @@ private fun drawnSize(bmp: Bitmap, widthPx: Int, config: ReaderConfig): IntSize 
     return IntSize(w, h)
 }
 
-@Composable
-private fun PageNumber(state: ReaderUiState, modifier: Modifier) {
-    if (!state.config.showPageNumber || state.pageCount == 0) return
-    Text(
-        text = "${(state.page + 1).coerceAtMost(state.pageCount)} / ${state.pageCount}",
-        color = if (state.config.readerBackground == ReaderBackground.White) Color.DarkGray else Color.White.copy(alpha = 0.7f),
-        modifier = modifier.padding(12.dp),
-    )
-}
-
 /**
- * 打开漫画时短暂显示点击翻页范围（旧包 config_item_203）。几何必须和
- * `Pager.pageForTap` 一致，否则提示就是骗人的。
- *
- * 用黑色半透明而不是白色：漫画页底色常常接近白，白叠白看不见。
+ * 点击翻页范围提示。旧包 `view_click_flip_tip_left_and_right` 用的是
+ * 35% / 30% / 35% 三段，左右两块是 colorTertiary / colorPrimary 实色、
+ * alpha 0.95、文案 HeadlineMedium——不是半透明黑。
  */
 @Composable
 private fun ClickRegionOverlay(mode: ClickFlip, rtl: Boolean, swap: Boolean) {
     if (mode == ClickFlip.Off) return
-    val nextColor = Color(0x59000000)
-    val prevColor = Color(0x1F000000)
-    // 默认"下一页"落在右侧 / 右下 / 右上，与 Pager.pageForTap 同侧
-    val forwardRight = when (mode) {
-        ClickFlip.LeftRight -> if (rtl) false else true
-        else -> true
-    }
-    val (right, left) = if (swap) prevColor to nextColor else nextColor to prevColor
-    val (nextSide, prevSide) = if (forwardRight) right to left else left to right
+    val nextColor = if (rtl) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary
+    val prevColor = if (rtl) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+    val (left, right) = if (swap) nextColor to prevColor else prevColor to nextColor
     Box(Modifier.fillMaxSize()) {
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
             when (mode) {
                 ClickFlip.LeftRight -> {
-                    drawRect(prevSide, size = Size(w / 2f, h))
-                    drawRect(nextSide, topLeft = Offset(w / 2f, 0f), size = Size(w / 2f, h))
+                    drawRect(left, size = Size(w * 0.35f, h), alpha = 0.95f)
+                    drawRect(right, topLeft = Offset(w * 0.65f, 0f), size = Size(w * 0.35f, h), alpha = 0.95f)
                 }
-                // 线从左下到右上：右下半是 nextSide
+                // 线从左下-右上：右下半是"下一页"
                 ClickFlip.DiagonalBL_TR -> {
-                    drawPath(Path().apply { moveTo(w, 0f); lineTo(w, h); lineTo(0f, h); close() }, nextSide)
-                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(0f, h); close() }, prevSide)
+                    drawPath(
+                        Path().apply { moveTo(w, 0f); lineTo(w, h); lineTo(0f, h); close() },
+                        right, alpha = 0.95f,
+                    )
+                    drawPath(
+                        Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(0f, h); close() },
+                        left, alpha = 0.95f,
+                    )
                 }
-                // 线从左上到右下：右上半是 nextSide
+                // 线从左上-右下：右上半是"下一页"
                 ClickFlip.DiagonalTL_BR -> {
-                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h); close() }, nextSide)
-                    drawPath(Path().apply { moveTo(0f, 0f); lineTo(w, h); lineTo(0f, h); close() }, prevSide)
+                    drawPath(
+                        Path().apply { moveTo(0f, 0f); lineTo(w, 0f); lineTo(w, h); close() },
+                        right, alpha = 0.95f,
+                    )
+                    drawPath(
+                        Path().apply { moveTo(0f, 0f); lineTo(w, h); lineTo(0f, h); close() },
+                        left, alpha = 0.95f,
+                    )
                 }
                 ClickFlip.Off -> Unit
             }
         }
         when (mode) {
             ClickFlip.LeftRight -> {
-                RegionLabel("上一页", Modifier.align(Alignment.CenterStart))
-                RegionLabel("下一页", Modifier.align(Alignment.CenterEnd))
+                TipLabel(stringResource(R.string.before_page), Modifier.align(Alignment.CenterStart).padding(start = 24.dp), left)
+                TipLabel(stringResource(R.string.after_page), Modifier.align(Alignment.CenterEnd).padding(end = 24.dp), right)
             }
             else -> {
-                RegionLabel("上一页", Modifier.align(if (forwardRight) Alignment.TopStart else Alignment.BottomEnd))
-                RegionLabel("下一页", Modifier.align(if (forwardRight) Alignment.BottomEnd else Alignment.TopStart))
+                TipLabel(stringResource(R.string.before_page), Modifier.align(Alignment.TopStart).padding(24.dp), left)
+                TipLabel(stringResource(R.string.after_page), Modifier.align(Alignment.BottomEnd).padding(24.dp), right)
             }
         }
     }
 }
 
 @Composable
-private fun RegionLabel(text: String, modifier: Modifier) {
+private fun TipLabel(text: String, modifier: Modifier, background: Color) {
     Text(
         text = text,
-        color = Color.White,
-        style = MaterialTheme.typography.labelLarge,
-        modifier = modifier
-            .padding(28.dp)
-            .background(Color(0x99000000), RoundedCornerShape(14.dp))
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.headlineMedium,
+        color = onTopOf(background),
+        modifier = modifier,
     )
 }
 
-/** 屏幕中间 40% 区域用于唤出/隐藏工具栏，避免和点击翻页冲突 */
+private fun onTopOf(c: Color): Color =
+    if (0.299f * c.red + 0.587f * c.green + 0.114f * c.blue > 0.6f) Color.Black else Color.White
+
+/** 旧包的点击提示是 35% / 30% / 35%，中段留给唤出工具栏 */
 private fun inCenterBand(x: Float, y: Float, w: Int, h: Int): Boolean =
-    x > w * 0.3f && x < w * 0.7f && y > h * 0.3f && y < h * 0.7f
+    x > w * 0.35f && x < w * 0.65f && y > h * 0.3f && y < h * 0.7f
 
 /** 内容宽度 = 视口宽度 - 两侧边距；边距非正时回退为整个视口 */
 private fun contentWidth(viewportPx: Int, sideMarginPx: Int): Int {

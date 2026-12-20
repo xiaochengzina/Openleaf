@@ -339,10 +339,11 @@ private fun ChapterCard(state: DetailUiState, onRead: (chapterId: Long, page: In
                     bottom = Spacing.paddingMedium,
                 ),
             )
+            val resumeId = state.chapters.getOrNull(state.currentChapterIndex)?.id
             state.chapters.forEach { ch ->
                 ChapterRow(
                     chapter = ch,
-                    current = ch.id == state.progress?.chapterId,
+                    current = ch.id == resumeId,
                     onClick = { onRead(ch.id, 0, 0) },
                 )
             }
@@ -458,7 +459,7 @@ private fun DetailActionBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.paddingSmall),
         ) {
-            PillIcon(R.drawable.ic_setting, stringResource(R.string.search_bar_setting), onSettings)
+            PillIcon(R.drawable.ic_mhview_setting, stringResource(R.string.search_bar_setting), onSettings)
             PillIcon(R.drawable.ic_history, stringResource(R.string.delete_comic_history), onClearHistory)
             Surface(
                 onClick = onRead,
