@@ -43,6 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import com.openleaf.reader.reader.PageRef
 import com.openleaf.reader.reader.Pager
 import com.openleaf.reader.reader.ReaderBackground
 import com.openleaf.reader.reader.ReaderConfig
@@ -139,13 +140,15 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
     ) {
         LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
             items(count = state.pageCount) { page ->
-                PageImage(
-                    controller = controller,
-                    page = page,
-                    widthPx = width,
-                    config = state.config,
-                    horizontalPadding = state.config.sideMarginDp.dp,
-                )
+                state.layout.getOrNull(page)?.let { ref ->
+                    PageImage(
+                        controller = controller,
+                        ref = ref,
+                        widthPx = width,
+                        config = state.config,
+                        horizontalPadding = state.config.sideMarginDp.dp,
+                    )
+                }
             }
         }
         PageNumber(state, Modifier.align(Alignment.BottomCenter))
@@ -204,13 +207,15 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
             pageSpacing = state.config.sideMarginDp.dp,
         ) { page ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                PageImage(
-                    controller = controller,
-                    page = page,
-                    widthPx = width,
-                    config = state.config,
-                    horizontalPadding = 0.dp,
-                )
+                state.layout.getOrNull(page)?.let { ref ->
+                    PageImage(
+                        controller = controller,
+                        ref = ref,
+                        widthPx = width,
+                        config = state.config,
+                        horizontalPadding = 0.dp,
+                    )
+                }
             }
         }
         PageNumber(state, Modifier.align(Alignment.BottomCenter))
@@ -220,19 +225,20 @@ private fun HorizontalReader(controller: ReaderController, state: ReaderUiState,
 @Composable
 private fun PageImage(
     controller: ReaderController,
-    page: Int,
+    ref: PageRef,
     widthPx: Int,
     config: ReaderConfig,
     horizontalPadding: Dp,
 ) {
-    var bitmap by remember(page, widthPx) { mutableStateOf<Bitmap?>(null) }
+    var bitmap by remember(ref, widthPx) { mutableStateOf<Bitmap?>(null) }
     // reqWidth == 0 表示原图解码（旧包"原图显示"）
     val reqWidth = if (config.showOriginalImage) 0 else widthPx
 
-    LaunchedEffect(page, reqWidth, config.trimWhiteEdges, config.trimBlur, config.trimIgnoreSides, config.trimProtect) {
-        if (page < 0 || reqWidth < 0) return@LaunchedEffect
+    LaunchedEffect(ref, reqWidth, config.trimWhiteEdges, config.trimBlur,
+        config.trimIgnoreSides, config.trimProtect, config.splitWideImages) {
+        if (reqWidth < 0) return@LaunchedEffect
         if (reqWidth == 0 && widthPx == 0) return@LaunchedEffect
-        bitmap = controller.pageBitmap(page, reqWidth, config)
+        bitmap = controller.pageBitmap(ref, reqWidth, config)
     }
 
     val bmp = bitmap
