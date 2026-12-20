@@ -23,7 +23,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.openleaf.reader.OpenleafApp
 import com.openleaf.reader.data.Repository
 import com.openleaf.reader.ui.reader.ReaderController
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
 import com.openleaf.reader.ui.reader.ReaderScaffold
+import com.openleaf.reader.ui.settings.ReaderSettingsPanel
 import com.openleaf.reader.ui.reader.ReaderScreen
 import com.openleaf.reader.util.PageCache
 import kotlinx.coroutines.launch
@@ -45,6 +48,7 @@ class ReaderActivity : ComponentActivity() {
     private var lastKeepScreenOn: Boolean? = null
     private var lastOrientation: Int? = null
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val comicId = intent.getLongExtra(EXTRA_COMIC_ID, 0L)
@@ -58,12 +62,13 @@ class ReaderActivity : ComponentActivity() {
                     val state by controller.state.collectAsStateWithLifecycle()
                     applyWindowFlags(state.config.keepScreenOn, state.config.screenOrientation)
                     var toolbar by remember { mutableStateOf(state.config.showToolbarOnOpen) }
+                    var showSettings by remember { mutableStateOf(false) }
                     ReaderScaffold(
                         state = state,
                         toolbarVisible = toolbar,
                         onToggleToolbar = { toolbar = !toolbar },
                         onBack = { finish() },
-                        onOpenSettings = { toolbar = false },
+                        onOpenSettings = { showSettings = true },
                         onBookmark = {
                             val s = controller.state.value
                             lifecycleScope.launch {
@@ -80,6 +85,14 @@ class ReaderActivity : ComponentActivity() {
                             onBack = { finish() },
                             onEdgeTap = { toolbar = !toolbar },
                         )
+                    }
+                    if (showSettings) {
+                        ModalBottomSheet(onDismissRequest = { showSettings = false }) {
+                            ReaderSettingsPanel(
+                                config = state.config,
+                                onChange = { controller.updateConfig(it) },
+                            )
+                        }
                     }
                 }
             }

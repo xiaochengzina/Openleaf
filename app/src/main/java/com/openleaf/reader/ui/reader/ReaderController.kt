@@ -164,6 +164,12 @@ class ReaderController(private val repo: Repository) : ViewModel() {
     }
 
     /** 退到后台时立即落库，不等防抖窗口 */
+    /** 设置面板改动即写回全局配置；Flow 会把它推回 state */
+    fun updateConfig(c: ReaderConfig) {
+        _state.value = _state.value.copy(config = c)
+        viewModelScope.launch { repo.saveReaderConfig(null, c) }
+    }
+
     suspend fun flushNow() {
         saveJob?.cancel()
         val s = _state.value
