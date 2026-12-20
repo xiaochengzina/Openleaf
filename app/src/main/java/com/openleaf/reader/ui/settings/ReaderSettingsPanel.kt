@@ -81,6 +81,9 @@ fun ReaderSettingsPanel(
         ToggleRow("宽度大于高度的图片才分割", "长图分屏", config.splitWideImages) {
             onChange(config.copy(splitWideImages = it))
         }
+        ToggleRow("开始阅读时显示点击翻页范围", "", config.showClickRegionsOnOpen) {
+            onChange(config.copy(showClickRegionsOnOpen = it))
+        }
         ToggleRow("页数显示", "", config.showPageNumber) { onChange(config.copy(showPageNumber = it)) }
         ToggleRow("阅读时屏幕常亮", "", config.keepScreenOn) { onChange(config.copy(keepScreenOn = it)) }
         ToggleRow("音量键翻页", "", config.volumeKeysFlip) { onChange(config.copy(volumeKeysFlip = it)) }
