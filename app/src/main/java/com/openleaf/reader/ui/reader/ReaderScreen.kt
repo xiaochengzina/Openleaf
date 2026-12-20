@@ -3,14 +3,13 @@ package com.openleaf.reader.ui.reader
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.scrollBy
-import androidx.compose.runtime.rememberCoroutineScope
-import com.openleaf.reader.reader.AutoFlipLength
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,12 +29,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.first
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -43,11 +41,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.openleaf.reader.reader.AutoFlipLength
 import com.openleaf.reader.reader.PageRef
 import com.openleaf.reader.reader.Pager
 import com.openleaf.reader.reader.ReaderBackground
 import com.openleaf.reader.reader.ReaderConfig
 import com.openleaf.reader.reader.ScrollMode
+import com.openleaf.reader.reader.ZoomMath
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @Composable
@@ -74,11 +76,12 @@ fun ReaderScreen(
 
 @Composable
 private fun Center(content: @Composable () -> Unit) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center, content = { content() })
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { content() }
 }
 
 @Composable
 private fun VerticalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
+    val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
@@ -87,10 +90,9 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
     // 恢复已保存位置：等列表真正布局完再跳，且只消费一次
     LaunchedEffect(state.chapter?.id, state.loading, state.pageCount) {
         if (state.loading || state.pageCount == 0) return@LaunchedEffect
-        snapshotFlow { listState.layoutInfo.visibleItemsInfo.isNotEmpty() }
-            .first { it }
+        snapshotFlow { listState.layoutInfo.visibleItemsInfo.isNotEmpty() }.first { it }
         val target = controller.takeRestoreTarget() ?: return@LaunchedEffect
-            listState.scrollToItem(target.first.coerceIn(0, state.pageCount - 1), target.second.coerceAtLeast(0))
+        listState.scrollToItem(target.first.coerceIn(0, state.pageCount - 1), target.second.coerceAtLeast(0))
     }
 
     LaunchedEffect(listState, state.pageCount) {
@@ -100,14 +102,12 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
         }.collect { (index, offsetPx) -> controller.onPage(index, offsetPx) }
     }
 
-    val target by controller.scrollTarget.collectAsStateWithLifecycle()
-    LaunchedEffect(target) {
-        val t = target ?: return@LaunchedEffect
+    val scrollTarget by controller.scrollTarget.collectAsStateWithLifecycle()
+    LaunchedEffect(scrollTarget) {
+        val t = scrollTarget ?: return@LaunchedEffect
         listState.animateScrollToItem(t.coerceIn(0, (state.pageCount - 1).coerceAtLeast(0)))
         controller.consumeScrollTarget()
     }
-
-    val scope = rememberCoroutineScope()
 
     Box(
         Modifier
@@ -125,15 +125,11 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
                         AutoFlipLength.HalfScreen -> viewport.height / 2
                         AutoFlipLength.ScreenHeight -> viewport.height
                     }
-                    val forward = Pager(
-                        pageCount = state.pageCount,
-                        rtl = false,
-                        page = state.page,
-                    ).pageForTap(
+                    val target = Pager(state.pageCount, false, state.page).pageForTap(
                         pos.x.toInt(), pos.y.toInt(), viewport.width, viewport.height,
                         state.config.clickFlip, state.config.clickFlipSwapVertical,
                     ) ?: return@detectTapGestures
-                    val delta = if (forward > state.page) step else -step
+                    val delta = if (target > state.page) step else -step
                     scope.launch { listState.scrollBy(delta.toFloat()) }
                 }
             },
@@ -157,63 +153,127 @@ private fun VerticalReader(controller: ReaderController, state: ReaderUiState, o
 
 @Composable
 private fun HorizontalReader(controller: ReaderController, state: ReaderUiState, onEdgeTap: () -> Unit) {
-    val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     val scope = rememberCoroutineScope()
+    val pagerState = rememberPagerState(initialPage = state.page) { state.pageCount }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
+    var transform by remember { mutableStateOf(ZoomMath.Transform(1f, 0f, 0f)) }
+    var zoomedPage by remember { mutableStateOf<Int?>(null) }
+    /** 当前页内容在屏幕上的尺寸（未缩放），决定能平移多远 */
+    var contentSize by remember { mutableStateOf(IntSize.Zero) }
     val marginPx = with(LocalDensity.current) { state.config.sideMarginDp.dp.toPx().toInt() }
     val width = contentWidth(viewport.width, marginPx)
 
     LaunchedEffect(pagerState, state.pageCount) {
-        snapshotFlow { pagerState.currentPage }.collect { p -> controller.onPage(p, 0) }
+        snapshotFlow { pagerState.currentPage }.collect { p ->
+            // 翻页时丢弃放大状态：放大的是这一页，不是下一页
+            if (zoomedPage != null && zoomedPage != p) {
+                transform = ZoomMath.Transform(1f, 0f, 0f)
+                zoomedPage = null
+            }
+            contentSize = IntSize.Zero
+            controller.onPage(p, 0)
+        }
     }
 
-    val target by controller.scrollTarget.collectAsStateWithLifecycle()
-    LaunchedEffect(target, state.pageCount) {
-        val t = target ?: return@LaunchedEffect
+    val scrollTarget by controller.scrollTarget.collectAsStateWithLifecycle()
+    LaunchedEffect(scrollTarget, state.pageCount) {
+        val t = scrollTarget ?: return@LaunchedEffect
         if (t in 0 until state.pageCount) pagerState.animateScrollToPage(t)
         controller.consumeScrollTarget()
     }
+
+    /** 内容尺寸要等解码完才知道，未知时保守地按视口算 */
+    fun contentW() = if (contentSize.width > 0) contentSize.width.toFloat() else viewport.width.toFloat()
+    fun contentH() = if (contentSize.height > 0) contentSize.height.toFloat() else viewport.height.toFloat()
 
     Box(
         Modifier
             .fillMaxSize()
             .background(bg(state.config))
             .onSizeChanged { viewport = it }
-            .pointerInput(state.pageCount, state.config.clickFlip, viewport.width, viewport.height) {
-                detectTapGestures { pos ->
-                    if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
-                    if (inCenterBand(pos.x, pos.y, viewport.width, viewport.height)) {
-                        onEdgeTap(); return@detectTapGestures
-                    }
-                    val rtl = state.config.scrollMode == ScrollMode.HorizontalLeft
-                    val target = Pager(state.pageCount, rtl, pagerState.currentPage).pageForTap(
-                        x = pos.x.toInt(), y = pos.y.toInt(),
-                        w = viewport.width, h = viewport.height,
-                        mode = state.config.clickFlip,
-                        swapVertical = state.config.clickFlipSwapVertical,
-                    ) ?: return@detectTapGestures
-                    when {
-                        target in 0 until state.pageCount -> scope.launch { pagerState.animateScrollToPage(target) }
-                        target < 0 && state.canPrevChapter -> controller.prevChapter()
-                        target >= state.pageCount && state.canNextChapter -> controller.nextChapter()
-                    }
+            .pointerInput(
+                state.pageCount, state.config.clickFlip, state.config.doubleTapZoom,
+                state.config.zoomFactor, viewport.width, viewport.height,
+            ) {
+                detectTapGestures(
+                    onTap = { pos ->
+                        if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                        // 放大状态下第一下用来复位，避免和点击翻页抢手势
+                        if (transform.scale > 1.01f) {
+                            transform = ZoomMath.Transform(1f, 0f, 0f)
+                            zoomedPage = null
+                            return@detectTapGestures
+                        }
+                        if (inCenterBand(pos.x, pos.y, viewport.width, viewport.height)) {
+                            onEdgeTap(); return@detectTapGestures
+                        }
+                        val rtl = state.config.scrollMode == ScrollMode.HorizontalLeft
+                        val target = Pager(state.pageCount, rtl, pagerState.currentPage).pageForTap(
+                            pos.x.toInt(), pos.y.toInt(), viewport.width, viewport.height,
+                            state.config.clickFlip, state.config.clickFlipSwapVertical,
+                        ) ?: return@detectTapGestures
+                        when {
+                            target in 0 until state.pageCount -> scope.launch { pagerState.animateScrollToPage(target) }
+                            target < 0 && state.canPrevChapter -> controller.prevChapter()
+                            target >= state.pageCount && state.canNextChapter -> controller.nextChapter()
+                        }
+                    },
+                    onDoubleTap = { pos ->
+                        if (!state.config.doubleTapZoom) return@detectTapGestures
+                        if (viewport.width == 0 || viewport.height == 0) return@detectTapGestures
+                        val page = pagerState.currentPage
+                        val cur = if (zoomedPage == page) transform else ZoomMath.Transform(1f, 0f, 0f)
+                        val next = ZoomMath.toggleScale(cur.scale, state.config.zoomFactor)
+                        if (next <= 1.01f) {
+                            transform = ZoomMath.Transform(1f, 0f, 0f)
+                            zoomedPage = null
+                        } else {
+                            transform = ZoomMath.zoomAt(
+                                cur, next, pos.x, pos.y,
+                                viewport.width.toFloat(), viewport.height.toFloat(),
+                                contentW(), contentH(),
+                            )
+                            zoomedPage = page
+                        }
+                    },
+                )
+            }
+            .pointerInput(viewport.width, viewport.height) {
+                detectDragGestures { change, drag ->
+                    if (transform.scale <= 1.01f) return@detectDragGestures
+                    transform = ZoomMath.pan(
+                        transform, drag.x, drag.y,
+                        viewport.width.toFloat(), viewport.height.toFloat(),
+                        contentW(), contentH(),
+                    )
+                    change.consume()
                 }
             },
     ) {
         HorizontalPager(
             state = pagerState,
             modifier = Modifier.fillMaxSize(),
+            // 放大时让拖动走平移而不是翻页
+            userScrollEnabled = zoomedPage == null,
             beyondViewportPageCount = prefetchPages(state.config),
             pageSpacing = state.config.sideMarginDp.dp,
         ) { page ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 state.layout.getOrNull(page)?.let { ref ->
+                    val active = if (zoomedPage == page) transform else ZoomMath.Transform(1f, 0f, 0f)
                     PageImage(
                         controller = controller,
                         ref = ref,
                         widthPx = width,
                         config = state.config,
                         horizontalPadding = 0.dp,
+                        onContentSize = { if (page == pagerState.currentPage) contentSize = it },
+                        modifier = Modifier.graphicsLayer {
+                            scaleX = active.scale
+                            scaleY = active.scale
+                            translationX = active.x
+                            translationY = active.y
+                        },
                     )
                 }
             }
@@ -229,6 +289,8 @@ private fun PageImage(
     widthPx: Int,
     config: ReaderConfig,
     horizontalPadding: Dp,
+    modifier: Modifier = Modifier,
+    onContentSize: ((IntSize) -> Unit)? = null,
 ) {
     var bitmap by remember(ref, widthPx) { mutableStateOf<Bitmap?>(null) }
     // reqWidth == 0 表示原图解码（旧包"原图显示"）
@@ -242,25 +304,44 @@ private fun PageImage(
     }
 
     val bmp = bitmap
+    val contentSize = bmp?.let { drawnSize(it, widthPx, config) }
+    LaunchedEffect(contentSize) {
+        if (contentSize != null) onContentSize?.invoke(contentSize)
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = horizontalPadding),
         contentAlignment = Alignment.Center,
     ) {
-        if (bmp == null) {
+        if (bmp == null || contentSize == null) {
             Box(Modifier.fillMaxWidth().height(200.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(strokeWidth = 2.dp)
             }
         } else {
+            val (wp, hp) = with(LocalDensity.current) {
+                contentSize.width.toDp() to contentSize.height.toDp()
+            }
             Image(
                 bitmap = bmp.asImageBitmap(),
                 contentDescription = null,
-                contentScale = if (config.showOriginalImage) ContentScale.None else ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth(),
+                contentScale = ContentScale.FillWidth,
+                // 按内容真实尺寸布局：Image 默认的固有高度是"位图像素/density"，
+                // 比按宽铺满的高度小得多，会把整页裁掉一截（放大后就是黑边）。
+                // requiredSize 是为了不被翻页容器的视口高度夹回去。
+                modifier = modifier.requiredSize(wp, hp),
             )
         }
     }
+}
+
+/** 位图铺到屏幕上占的尺寸：原图模式按像素，否则按可用宽度等比放大 */
+private fun drawnSize(bmp: Bitmap, widthPx: Int, config: ReaderConfig): IntSize {
+    if (config.showOriginalImage) return IntSize(bmp.width, bmp.height)
+    val w = if (widthPx > 0) widthPx else bmp.width
+    val h = (w.toFloat() * bmp.height / bmp.width).toInt().coerceAtLeast(1)
+    return IntSize(w, h)
 }
 
 @Composable
@@ -291,10 +372,13 @@ private fun bg(config: ReaderConfig): Color = when (config.readerBackground) {
     else -> Color.Black
 }
 
-/** 预加载系数 -> 需要保留在视口两侧的页数 */
-private fun prefetchPages(config: ReaderConfig): Int = when {
-    maxOf(config.prefetchUpFactor, config.prefetchDownFactor) <= 0f -> 0
-    maxOf(config.prefetchUpFactor, config.prefetchDownFactor) <= 1f -> 1
-    maxOf(config.prefetchUpFactor, config.prefetchDownFactor) <= 2f -> 2
-    else -> 3
+/** 预加载系数 -> 视口两侧需要保留的页数 */
+private fun prefetchPages(config: ReaderConfig): Int {
+    val f = maxOf(config.prefetchUpFactor, config.prefetchDownFactor)
+    return when {
+        f <= 0f -> 0
+        f <= 1f -> 1
+        f <= 2f -> 2
+        else -> 3
+    }
 }
